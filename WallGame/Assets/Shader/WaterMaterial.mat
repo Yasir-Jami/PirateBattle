@@ -39,6 +39,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _BUILTIN_QueueControl: 0
+    - _RippleDensity: 10
     m_Colors:
     - _BaseColour: {r: 0, g: 0.2784314, b: 0.7058824, a: 0}
     - _RippleColour: {r: 0, g: 0.7970024, b: 1.0438253, a: 0}
