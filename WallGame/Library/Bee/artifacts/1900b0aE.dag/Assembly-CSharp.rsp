@@ -365,6 +365,7 @@
 "Assets/EPLWallPackage/Scripts/Tools/Constants.cs"
 "Assets/EPLWallPackage/Scripts/Tools/PositionWindow.cs"
 "Assets/EPLWallPackage/Scripts/Tools/Remapper.cs"
+"Assets/GameScript.cs"
 "Assets/TouchScript/Examples/Camera/Scripts/CameraController.cs"
 "Assets/TouchScript/Examples/Checkers/Scripts/Board.cs"
 "Assets/TouchScript/Examples/Checkers/Scripts/Exclusive.cs"
