@@ -6,9 +6,12 @@ EditorUserSettings:
   serializedVersion: 4
   m_ConfigSettings:
     RecentlyUsedSceneGuid-0:
-      value: 5a5757560101590a5d0c0e24427b5d44434e4c7a7b7a23677f2b4565b7b5353a
+      value: 5755570756065a090f59557b45205e4445164d7e2f7d74357f791c60b2e4653b
       flags: 0
     RecentlyUsedSceneGuid-1:
+      value: 5a5757560101590a5d0c0e24427b5d44434e4c7a7b7a23677f2b4565b7b5353a
+      flags: 0
+    RecentlyUsedSceneGuid-2:
       value: 5700575606045d5d59560f7315735d4445151d2c792e2066757a4d32b4e46c6f
       flags: 0
     UnityEditor.ShaderGraph.Blackboard:
