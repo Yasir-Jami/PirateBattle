@@ -6,6 +6,7 @@ public class BoatFSM : FSM
 {
      public enum FSMState {
         None,
+        Entry,
         Patrol,
         Chase,
         Attack,
@@ -21,7 +22,7 @@ public class BoatFSM : FSM
     //Boat Rotation Speed
     private float curRotSpeed = 2.0f;
 
-    //Bullet
+    //Cannonball
     public GameObject Cannonball;
 
     //Whether the NPC is destroyed or not
@@ -31,14 +32,16 @@ public class BoatFSM : FSM
     // We overwrite the deprecated built-in `rigidbody` variable.
     new private Rigidbody rigidbody;
 
-     //Player Transform
+    //Player Transform
     private Transform playerTransform;
 
     //Next destination position of the NPC Tank
     private Vector3 destPos;
+    private Vector3 entryPos;
 
-    //List of points for patrolling
+    //List of points for patrolling, spawning
     private GameObject[] pointList;
+    private GameObject[] entryList;
 
     //Cannonball shooting rate
     public float shootRate = 3.0f;
@@ -58,8 +61,11 @@ public class BoatFSM : FSM
     //Initialize the Finite state machine for the NPC tank
     protected override void Initialize() {
 
-        //Get the list of points
+        //Get the list of patrol points
         pointList = GameObject.FindGameObjectsWithTag("PatrolPoint");
+
+        //Get the list of entry points
+        entryList = GameObject.FindGameObjectsWithTag("SpawnPoint");
 
         //Set Random destination point first
         FindNextPoint();
@@ -79,6 +85,9 @@ public class BoatFSM : FSM
     //Update each frame
     protected override void FSMUpdate() {
         switch (curState) {
+            case FSMState.Entry:
+                UpdateEntryState();
+                break;
             case FSMState.Patrol:
                 UpdatePatrolState();
                 break;
@@ -99,6 +108,23 @@ public class BoatFSM : FSM
         //Go to dead state is no health left
         if (health <= 0)
             curState = FSMState.Dead;
+    }
+
+    /// Entry State
+    protected void UpdateEntryState() {
+
+        //Check if point is reached
+        if (Vector3.Distance(transform.position, destPos) <= 0) {
+            curState = FSMState.Chase;
+        }
+
+        //Rotate to the target point
+        Quaternion targetRotation = Quaternion.LookRotation(destPos - transform.position);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * curRotSpeed);
+
+        //Go Forward
+        transform.Translate(Vector3.forward * Time.deltaTime * curSpeed);
+
     }
 
     /// Patrol state
@@ -219,6 +245,20 @@ public class BoatFSM : FSM
         if (IsInCurrentRange(destPos)) {
             rndPosition = new Vector3(Random.Range(-rndRadius, rndRadius), 0.0f, Random.Range(-rndRadius, rndRadius));
             destPos = pointList[rndIndex].transform.position + rndPosition;
+        }
+    }
+
+    protected void FindClosestEntryPoint() {
+        float closest = 0;
+        for (int p = 0;p <= entryList.Length;p++) {
+            if (p == 0) {
+                entryPos = entryList[p].transform.position;
+                closest = Vector3.Distance(transform.position, entryList[p].transform.position); 
+            }
+            float dist = Vector3.Distance(transform.position, entryList[p].transform.position);
+            if (dist <= closest) {
+                entryPos = entryList[p].transform.position;
+            }
         }
     }
 
