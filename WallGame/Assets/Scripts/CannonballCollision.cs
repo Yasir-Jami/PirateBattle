@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,14 +19,15 @@ public class CannonballCollision : MonoBehaviour
         
     }
 
-    //Detect collisions between the GameObjects with Colliders attached
     void OnCollisionEnter(Collision collision)
     {
-        //Check for a match with the specific tag on any GameObject that collides with your GameObject
         if (collision.gameObject.tag == "Player")
         {
-            //If the GameObject has the same tag as specified, output this message in the 
-            owner.GetComponent<Player>().AddScore(owner, 1);
+            // Check if it hits a player besides own ship
+            if (collision.gameObject.name != owner.name)
+            {
+                owner.GetComponent<Player>().AddScore(owner, 1);
+            }
         }
     }
 }
