@@ -1,51 +1,140 @@
-using System.Collections;
-using System.Collections.Generic;
-using TouchScript.Gestures.TransformGestures;
 using UnityEngine;
+using TouchScript.Gestures.TransformGestures;
 
 public class PlayerMovement : MonoBehaviour
 {
-    private TransformGesture transformGesture;
-    private Plane dragPlane;  // A plane for the dragging movement
-    public float followSpeed = 5f; //speed for the boat
-    private Vector3 targetPosition; //target position for the boat
+    public float moveSpeed = 0.5f; // Speed at which the object moves
+    private Vector3 targetPosition; // The position we want the ship to move to
+    private TransformGesture transformGesture; // Gesture component that handles drag input
+    private bool isDragging = false; // Flag to indicate if the object is being dragged
+    private bool moveToTarget = false; // Flag for when the object should start moving
+    private Plane movementPlane; // The plane for the object to move on
+    private LineRenderer lineRenderer; // This is the line to show the drag
     
+    private void Start(){
+        targetPosition = transform.position; //set start position so it doesnt move automatically 
+
+        //get or add the LineRenderer component (this will add the component even if it doesnt have one)
+        lineRenderer = GetComponent<LineRenderer>();
+        if (lineRenderer == null)
+        {
+            lineRenderer = gameObject.AddComponent<LineRenderer>();
+        }
+
+        //configure the LineRenderer
+        lineRenderer.positionCount = 2; //2 points start and end of line
+        lineRenderer.startWidth = 1f;
+        lineRenderer.endWidth = 1f;
+        lineRenderer.enabled = false; //initially disable the line so it doesnt show up
+    }
     private void OnEnable()
     {
-        // Set the initial target position to the current position to avoid unwanted movement
-        targetPosition = transform.position;
-
-        // Create a new drag plane based on the initial position of the object and its orientation
-        dragPlane = new Plane(Vector3.up, transform.position);
-        
-        // Get the TransformGesture component and subscribe to the Transformed event
-        transformGesture = GetComponent<TransformGesture>();
-        transformGesture.Transformed += OnTransformed;
+        /*method for when object becomes active in the game
+        Get the TransformGesture component and subscribe to events*/
+        transformGesture = GetComponent<TransformGesture>(); //detect the drag gesture
+        transformGesture.TransformStarted += OnDragStart; //when drag starts 
+        transformGesture.TransformCompleted += OnDragEnd; //drag has ended
+        /*here we are creating the invisible plane the object is going to move on
+        vector3.up tells the direction of the plane, this means horizontally parallel
+        to the ground facing up, transform position is setting the plane to the object
+        location*/
+        movementPlane = new Plane(Vector3.up, transform.position);
     }
 
     private void OnDisable()
     {
-        // Unsubscribe from the Transformed event
-        transformGesture.Transformed -= OnTransformed;
+        //unsubscribe from events to prevent memory leaks
+        //resets it incase they were saved
+        transformGesture.TransformStarted -= OnDragStart;
+        transformGesture.TransformCompleted -= OnDragEnd;
+    }
+
+    private void OnDragStart(object sender, System.EventArgs e)
+    {
+        //indicate drag has started
+        Debug.Log("Drag started");
+        isDragging = true;
+        moveToTarget = false; //stop any previous movement, so you can change direction even during move
+        
+        //enable the line and set its initial position
+        if (lineRenderer != null)
+        {
+            lineRenderer.enabled = true;
+            lineRenderer.SetPosition(0, transform.position); //start point of the line
+            lineRenderer.SetPosition(1, transform.position); //end point initialized
+        }
+    
+    }
+
+    private void OnDragEnd(object sender, System.EventArgs e)
+    {
+        /*get the release position, ray is invisble line from camera to screen position
+        where the drag is happening, get the screen position then convert into ray*/
+        Ray ray = Camera.main.ScreenPointToRay(transformGesture.ScreenPosition);
+        if (movementPlane.Raycast(ray, out float distance)) //check if ray hits movementplane get distance from camera to where the ray hits plane
+        {
+            targetPosition = ray.GetPoint(distance); //if ray interesect plane get the position of where it should go
+        }
+        Debug.Log(distance);
+
+        isDragging = false;
+        moveToTarget = true;
+        Debug.Log("Drag ended");
+
+        //Disable the line once dragging ends
+        if (lineRenderer != null)
+        {
+            lineRenderer.enabled = false;
+        }
     }
 
     private void Update()
     {
-        // Smoothly move the object toward the target position at the given speed
-        transform.position = Vector3.Lerp(transform.position, targetPosition, followSpeed * Time.deltaTime);
-    }
 
-    // Handle drag/move event using screen-to-world position
-    private void OnTransformed(object sender, System.EventArgs e)
-    {
-        // We need to convert the touch positions from screen space to world space
-        Ray ray = Camera.main.ScreenPointToRay(transformGesture.ScreenPosition);
-        
-        float distance;
-        if (dragPlane.Raycast(ray, out distance))
+        //this is to constantly update the line and rotate the object
+        if (isDragging && lineRenderer != null)
         {
-            // Set the new target position for the object to move towards
-            targetPosition = ray.GetPoint(distance);
+            //update the line's end position to follow the drag
+            Ray ray = Camera.main.ScreenPointToRay(transformGesture.ScreenPosition);
+            if (movementPlane.Raycast(ray, out float distance))
+            {
+                Vector3 dragPosition = ray.GetPoint(distance);
+                lineRenderer.SetPosition(0, transform.position); //start point of the line
+                lineRenderer.SetPosition(1, dragPosition); //end point following the drag
+                
+                //calculate the direction and rotate the object to face it
+                Vector3 direction = (dragPosition - transform.position).normalized;
+                if (direction != Vector3.zero) //ensure direction is valid
+                {
+                    Quaternion targetRotation = Quaternion.LookRotation(direction); //create rotation that faces drag
+                    transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10 * Time.deltaTime); //smooth rotation
+                }
+            }
         }
+
+        //object move logic
+        if (moveToTarget && !isDragging)
+        {
+            //create the moveTargert position to tell object where it should move
+            //vector3 - data for 3d postion for x,y,z, create a new instance with target xz,TRANSFORM Y to keep it from going up and down
+            Vector3 moveTarget = new Vector3(targetPosition.x, transform.position.y, targetPosition.z);
+            //transform is current position, Lerp (liner interpolation) moves object from transform to target
+            //time.delta creates a consistent smooth speed
+            //transform.position = Vector3.Lerp(transform.position, moveTarget, moveSpeed * Time.deltaTime);
+            transform.position = Vector3.Lerp(transform.position, moveTarget, moveSpeed * Time.deltaTime);
+            //stop moving once the object reaches the target position
+            if (Vector3.Distance(transform.position, moveTarget) < 0.01f) //check is less than 0.01f
+            {
+                moveToTarget = false; //stop movement when target is reached
+            }
+        }
+
     }
 }
+
+
+
+
+
+
+
