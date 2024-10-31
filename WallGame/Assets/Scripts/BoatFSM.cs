@@ -17,7 +17,7 @@ public class BoatFSM : FSM
     public FSMState curState = FSMState.Patrol;
 
     //Speed of the boat
-    private float curSpeed = 150.0f;
+    private float curSpeed = 60.0f;
 
     //Boat Rotation Speed
     private float curRotSpeed = 2.0f;
@@ -65,7 +65,7 @@ public class BoatFSM : FSM
         pointList = GameObject.FindGameObjectsWithTag("PatrolPoint");
 
         //Get the list of entry points
-        entryList = GameObject.FindGameObjectsWithTag("SpawnPoint");
+        entryList = GameObject.FindGameObjectsWithTag("EntryPoint");
 
         //Set Random destination point first
         FindNextPoint();
@@ -134,7 +134,7 @@ public class BoatFSM : FSM
             print("Reached the destination point\ncalculating the next point");
             FindNextPoint();
         }
-        //Check the distance with player tank
+        //Check the distance with player ship
         //When the distance is near, transition to chase state
         else if (Vector3.Distance(transform.position, playerTransform.position) <= playerNearRadius) {
             print("Switch to Chase Position");

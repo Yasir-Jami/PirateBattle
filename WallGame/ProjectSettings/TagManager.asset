@@ -4,7 +4,11 @@
 TagManager:
   serializedVersion: 2
   tags:
-  - Cannonball
+  - EntryPoint
+  - CannonBall
+  - SpawnPoint
+  - PatrolPoint
+  - Bot
   layers:
   - Default
   - TransparentFX

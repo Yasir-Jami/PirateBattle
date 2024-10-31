@@ -5,11 +5,12 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 
-public class TimeScript : MonoBehaviour
+public class PrimaryGameScript : MonoBehaviour
 {
+    public GameObject PrimaryGame; 
     [SerializeField] Image circle;
     public int duration;
-    private int remaining;
+    public int remaining;
 
     private void Start() {
         Current(duration);
@@ -25,14 +26,13 @@ public class TimeScript : MonoBehaviour
     {
         while (remaining >= 0) {
             circle.fillAmount = Mathf.InverseLerp(0, duration, remaining);
-            remaining --;
+            --remaining;
             yield return new WaitForSeconds(1f);
         }
-        BackToMenu();
+        Debug.Log(PrimaryGame.activeSelf);
+        PrimaryGame.SetActive(false);
+        Debug.Log(PrimaryGame.activeSelf);
     }
 
-    public void BackToMenu()
-    {
-        SceneManager.LoadScene("MainMenu");
-    }
+
 }
