@@ -27,6 +27,7 @@ public class CannonballCollision : MonoBehaviour
             if (collision.gameObject.name != owner.name)
             {
                 owner.GetComponent<Player>().AddScore(owner, 1);
+                Destroy(this.gameObject, 0.02f);
             }
         }
     }
