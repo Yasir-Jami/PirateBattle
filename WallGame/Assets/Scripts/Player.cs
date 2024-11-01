@@ -79,7 +79,17 @@ public class Player : MonoBehaviour
     // Detect collisions between the GameObjects with Colliders attached
     void OnCollisionEnter(Collision collision)
     { 
-        // Cannonball check
+        if (collision.gameObject.tag == "Cannonball")
+        {
+            CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
+
+            // Check if the cannonball's shooter is not this player
+            if (cannonball != null && cannonball.owner != this)
+            {
+                TakeDamage(1);
+            }
+
+        /*// Cannonball check
         if (collision.gameObject.tag == "Cannonball" && collision.gameObject.name != this.name)
         {
             UnityEngine.Debug.Log("Name: " + collision.gameObject.name);
@@ -91,7 +101,7 @@ public class Player : MonoBehaviour
                                                    particleSystemTransform.position.z);
             */
             //SmokeEffect.Play();
-        }
+    }
 
 
         // Ram check
