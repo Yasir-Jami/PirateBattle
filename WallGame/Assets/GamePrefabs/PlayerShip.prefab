@@ -24,7 +24,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 558665643951838849}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -10, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5468,8 +5468,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3780846424916860108}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 10, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 10, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16897,9 +16897,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bfea7c8d3ba75643b9d07e914f0cac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  xForce: -300
+  xForce: 0
   yForce: 0
-  zForce: -300
+  zForce: 300
   player: {fileID: 6652422146583992782}
   projectile: {fileID: 2812975398061738519, guid: a1f8a4812d3da4f11a2bde3627cb026b, type: 3}
   rightCannonPoint: {fileID: 1079690311486837824}
