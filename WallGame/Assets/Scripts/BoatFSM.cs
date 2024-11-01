@@ -14,7 +14,7 @@ public class BoatFSM : FSM
     }
 
     //Current state that the NPC is reaching
-    public FSMState curState = FSMState.Patrol;
+    public FSMState curState = FSMState.None;
 
     //Speed of the boat
     private float curSpeed = 60.0f;
@@ -56,6 +56,21 @@ public class BoatFSM : FSM
     //Cannon
     //public Transform cannon;
     public Transform CannonballSpawnPoint;
+
+    //Sets the state of the object to None
+    public void SetNone() {
+        curState = FSMState.None;
+    }
+
+    //Sets the state of the object to Patrol
+    public void SetPatrol() {
+       curState = FSMState.Patrol;
+    }
+
+    //Sets the state of the object to Entry
+    public void SetEntry() {
+        curState = FSMState.Entry;
+    }
 
 
     //Initialize the Finite state machine for the NPC tank
@@ -114,12 +129,12 @@ public class BoatFSM : FSM
     protected void UpdateEntryState() {
 
         //Check if point is reached
-        if (Vector3.Distance(transform.position, destPos) <= 0) {
-            curState = FSMState.Chase;
+        if (Vector3.Distance(transform.position, entryPos) <= 0) {
+            curState = FSMState.Patrol;
         }
 
         //Rotate to the target point
-        Quaternion targetRotation = Quaternion.LookRotation(destPos - transform.position);
+        Quaternion targetRotation = Quaternion.LookRotation(entryPos - transform.position);
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * curRotSpeed);
 
         //Go Forward
@@ -138,6 +153,7 @@ public class BoatFSM : FSM
         //When the distance is near, transition to chase state
         else if (Vector3.Distance(transform.position, playerTransform.position) <= playerNearRadius) {
             print("Switch to Chase Position");
+            //FireCannon();
             curState = FSMState.Chase;
         }
 
@@ -214,7 +230,7 @@ public class BoatFSM : FSM
     }
 
     /// Shoot the bullet from the turret
-    private void ShootBullet() {
+    private void FireCannon() {
         if (elapsedTime >= shootRate) {
             //Shoot the bullet
             Instantiate(Cannonball, CannonballSpawnPoint.position, CannonballSpawnPoint.rotation);

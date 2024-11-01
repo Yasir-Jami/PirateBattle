@@ -9,10 +9,25 @@ public class GameController : MonoBehaviour
     public GameObject GamePlayScreen;
     public GameObject GameOverScreen;
 
+    //Load HUD Scripts
+    public GameStartScript GameStartScript;
+    public PrimaryGameScript PrimaryGameScript;
+    public GameOverScript GameOverScript;
+
+    //Declares NPC and List of NPCs in game
+    public GameObject[] NPCs;
+    public GameObject NPC;
+    public BoatFSM BoatFSM;
+
+
     // Start is called before the first frame update
     void Start()
     {
+        NPCs = GameObject.FindGameObjectsWithTag("Bot");
+        Debug.Log(NPCs[0].GetComponent<BoatFSM>());
+        PauseBots();
         GameStartScreen.SetActive(true);
+        GameStartScript.StartScript();
         GamePlayScreen.SetActive(false);
         GameOverScreen.SetActive(false);
         //Time.timeScale = 0;
@@ -24,13 +39,32 @@ public class GameController : MonoBehaviour
         //Debug.Log(GameStartScreen.activeSelf);
         //Debug.Log(GamePlayScreen.activeSelf);
         //Debug.Log(GameOverScreen.activeSelf);
-        if (GameStartScreen.activeSelf == false)
+        if (GameStartScreen.activeSelf == true && GameStartScript.remaining == -2)
         {
+            GameStartScreen.SetActive(false);
             GamePlayScreen.SetActive(true);
+            PrimaryGameScript.StartScript();
+            PlayBots();
         }
-        if ((GameStartScreen.activeSelf == false) && (GamePlayScreen.activeSelf == false))
+        if (GamePlayScreen.activeSelf == true && PrimaryGameScript.remaining == -2)
         {
+            GamePlayScreen.SetActive(false);
             GameOverScreen.SetActive(true);
+            GameOverScript.StartScript();
+        }
+    }
+
+    private void PauseBots() {
+        for (int b = 0;b < NPCs.Length;b++)
+        {
+            NPCs[b].GetComponent<BoatFSM>().SetNone();
+        }
+    }
+
+    private void PlayBots() {
+        for (int b = 0;b < NPCs.Length;b++)
+        {
+            NPCs[b].GetComponent<BoatFSM>().SetPatrol();
         }
     }
 }

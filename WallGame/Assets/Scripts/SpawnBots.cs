@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class SpawnBots : MonoBehaviour
 {
+    public GameObject GamePlay;
     // Spawning timers
     public float spawnTime, countdown;
 
@@ -36,29 +37,37 @@ public class SpawnBots : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        countdown -= Time.deltaTime;
-        
-        if (countdown <= 0)
-        {
-            UpdateBots();
-            if (botCount < maxCount)
+        if (GamePlay.activeSelf) {
+            countdown -= Time.deltaTime;
+            
+            if (countdown <= 0)
             {
-                int diff = maxCount - botCount;
-                for (int i = 0; i < diff;i++)
+                UpdateBots();
+                if (botCount < maxCount)
                 {
+                    //int diff = maxCount - botCount;
+                    //SpawnFill(diff);
                     Spawn();
                 }
-            }
 
-            //Resets the countDown
-            countdown = spawnTime;
+                //Resets the countDown
+                countdown = spawnTime;
+            }
         }
     }
 
-    // Spawns the Object at a random spawn point
-    void Spawn() 
+    // Spawns multiple ships at random spawn points
+    void SpawnFill(int diff) 
     {
-        // Gets the random spawn point and spawns the bot at that point
+        for (int i = 0; i < diff;i++)
+        {
+            Spawn();
+        }
+    }
+
+    void Spawn()
+    {
+       // Gets the random spawn point and spawns the bot at that point
         int index = Random.Range(0, 5);
         Vector3 checkPoint = spawnList[index].transform.position;
         //Error Check
@@ -76,7 +85,7 @@ public class SpawnBots : MonoBehaviour
             }
             lastSpawn = checkPoint;
         }
-        Instantiate(bot, spawnList[index].transform.position, Quaternion.identity);
+        Instantiate(bot, spawnList[index].transform.position, Quaternion.identity); 
     }
 
     // Gets the BotList and Number of Bots in the scene

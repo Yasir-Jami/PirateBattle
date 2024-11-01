@@ -6,18 +6,18 @@ using UnityEngine.UI;
 using TMPro;
 
 public class PrimaryGameScript : MonoBehaviour
-{
-    public GameObject PrimaryGame; 
+{ 
     [SerializeField] Image circle;
     public int duration;
     public int remaining;
 
-    private void Start() {
+    public void StartScript() {
+        remaining = duration;
         Current(duration);
     }
 
     private void Current(int seconds) {
-        remaining = seconds;
+        //remaining = seconds;
         StartCoroutine(UpdateTimer());
     }
 
@@ -26,12 +26,13 @@ public class PrimaryGameScript : MonoBehaviour
     {
         while (remaining >= 0) {
             circle.fillAmount = Mathf.InverseLerp(0, duration, remaining);
-            --remaining;
+            remaining--;
             yield return new WaitForSeconds(1f);
         }
-        Debug.Log(PrimaryGame.activeSelf);
-        PrimaryGame.SetActive(false);
-        Debug.Log(PrimaryGame.activeSelf);
+        if (remaining == -1) {
+            remaining--;
+            yield return new WaitForSeconds(1f);
+        }
     }
 
 

@@ -8,14 +8,15 @@ public class GameOverScript : MonoBehaviour
 {
     [SerializeField] Image circle;
     public int duration;
-    private int remaining;
+    public int remaining;
 
-    private void Start() {
+    public void StartScript() {
+        remaining = duration;
         Current(duration);
     }
 
     private void Current(int seconds) {
-        remaining = seconds;
+        //remaining = seconds;
         StartCoroutine(UpdateTimer());
     }
 

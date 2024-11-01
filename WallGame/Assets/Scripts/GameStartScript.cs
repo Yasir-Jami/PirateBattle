@@ -6,18 +6,18 @@ using TMPro;
 
 public class GameStartScript : MonoBehaviour
 {
-    public GameObject GameStart;
     [SerializeField] Image circle;
     [SerializeField] TextMeshProUGUI TimerText;
     public int duration;
     public int remaining;
 
-    private void Start() {
+    public void StartScript() {
+        remaining = duration;
         Current(duration);
     }
 
     private void Current(int seconds) {
-        remaining = seconds;
+        //remaining = seconds;
         StartCoroutine(UpdateTimer());
     }
 
@@ -30,7 +30,10 @@ public class GameStartScript : MonoBehaviour
             --remaining;
             yield return new WaitForSeconds(1f);
         }
-        GameStart.SetActive(false);
+        if (remaining == -1) {
+            remaining--;
+            yield return new WaitForSeconds(1f);
+        }
     }
 
 }
