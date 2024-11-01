@@ -24,7 +24,7 @@ public class GameController : MonoBehaviour
     void Start()
     {
         NPCs = GameObject.FindGameObjectsWithTag("Bot");
-        Debug.Log(NPCs[0].GetComponent<BoatFSM>());
+        //Debug.Log(NPCs[0].GetComponent<BoatFSM>());
         PauseBots();
         GameStartScreen.SetActive(true);
         GameStartScript.StartScript();

@@ -16833,12 +16833,12 @@ MonoBehaviour:
   OnTransformComplete:
     m_PersistentCalls:
       m_Calls: []
-  type: 7
+  type: 3
   screenTransformThreshold: 0.1
   minScreenPointsDistance: 0.5
   projectionProps: 0
-  projection: 0
-  projectionPlaneNormal: {x: 0, y: 0, z: 1}
+  projection: 1
+  projectionPlaneNormal: {x: 0, y: 1, z: 0}
 --- !u!54 &-4843321136098796865
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -16861,10 +16861,10 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 4
   m_CollisionDetection: 0
 --- !u!114 &6652422146583992782
 MonoBehaviour:
