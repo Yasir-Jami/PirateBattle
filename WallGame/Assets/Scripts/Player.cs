@@ -137,6 +137,18 @@ public class Player : MonoBehaviour
                 TakeDamage(1);
             }
         }
-        
+
+        if (collision.gameObject.tag == "Bow") 
+        {
+            UnityEngine.Debug.Log(collision.gameObject.tag);
+            //CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
+
+            // Check if the cannonball's shooter is not this player
+            //if (cannonball != null && cannonball.owner != this)
+            //{
+            TakeDamage(1);
+            //}
+        }
+
     }
 }
