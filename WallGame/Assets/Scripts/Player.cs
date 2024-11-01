@@ -10,12 +10,13 @@ public class Player : MonoBehaviour
 {
     public ParticleSystem SmokeEffect;  // Drag your smoke particle system here in the Inspector
     public ParticleSystem FireEffect; // Drag your fire particle system in the inspector
+    public ParticleSystem ExplosionEffect;
     public Transform smokeTransform;
     public Transform fireTransform;
     public int health;
     public int score;
     private bool isInvincible = false; // Tracks if the ship is invincible
-    private float invincibilityDuration = 3f; // Duration for invincibility after taking a hit
+    private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
 
 
     // Start is called before the first frame update
@@ -25,6 +26,7 @@ public class Player : MonoBehaviour
         this.score = 0;
         SmokeEffect.Stop();
         FireEffect.Stop();
+        ExplosionEffect.Stop();
     }
 
     // Update is called once per frame
@@ -48,24 +50,30 @@ public class Player : MonoBehaviour
         //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
 
         // Start the invincibility period
-        StartCoroutine(InvincibilityCooldown());
+        //StartCoroutine(InvincibilityCooldown());
 
         if (this.health == 2)
         {
             UnityEngine.Debug.Log("Playing smoke effect");
             SmokeEffect.Play();
+            StartCoroutine(InvincibilityCooldown());
         }
 
         if (this.health == 1)
         {
             UnityEngine.Debug.Log("Playing fire effect");
             FireEffect.Play();
+            StartCoroutine(InvincibilityCooldown());
         }
         
 
         if (this.health < 1) {
-            // Collapse all parts and destroy ship
-            Destroy(this.gameObject);
+            FireEffect.Stop();
+            SmokeEffect.Stop();
+            ExplosionEffect.Play();
+            
+            // Start sinking animation and destroy the ship after it
+            StartCoroutine(SinkAndDestroy());
         }
     }
 
@@ -74,6 +82,46 @@ public class Player : MonoBehaviour
         isInvincible = true;
         yield return new WaitForSeconds(invincibilityDuration);
         isInvincible = false;
+    }
+
+    private IEnumerator SinkAndDestroy()
+    {
+        // Disable Rigidbody or make it kinematic to avoid interference from physics
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.isKinematic = true; // Set Rigidbody to Kinematic to ignore physics interactions
+        }
+        
+        // Rotate the ship to simulate sinking from the back
+        Quaternion targetRotation = Quaternion.Euler(90f, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z);
+        float rotationSpeed = 2f; // Adjust as needed for smoother rotation
+
+        // Rotate the ship to the target rotation
+        while (Quaternion.Angle(transform.rotation, targetRotation) > 0.1f)
+        {
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
+            yield return null;
+        }
+
+        // Set final rotation to ensure it's exactly 90 degrees
+        transform.rotation = targetRotation;
+
+        // Continuously move the ship downward to simulate sinking
+        float sinkSpeed = 1.5f; // Adjust to control the sinking speed
+        float destroyDelay = 1.5f; // Time to wait before destroying
+
+        // Sinking loop
+        float elapsed = 0f;
+        while (elapsed < destroyDelay)
+        {
+            transform.position += Vector3.down * sinkSpeed * Time.deltaTime;
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        // Destroy the ship after the sinking animation
+        Destroy(gameObject);
     }
 
     // Detect collisions between the GameObjects with Colliders attached
@@ -88,28 +136,7 @@ public class Player : MonoBehaviour
             {
                 TakeDamage(1);
             }
-
-        /*// Cannonball check
-        if (collision.gameObject.tag == "Cannonball" && collision.gameObject.name != this.name)
-        {
-            UnityEngine.Debug.Log("Name: " + collision.gameObject.name);
-            UnityEngine.Debug.Log("Object: " + collision.gameObject.tag);
-            TakeDamage(1);
-            /*
-            smokeTransform.position = new Vector3(collisionPoint.x,
-                                                   collisionPoint.y,
-                                                   particleSystemTransform.position.z);
-            */
-            //SmokeEffect.Play();
-    }
-
-
-        // Ram check
-        /*
-        if (collision.gameObject.tag == "Player" && collision.gameObject.name != this.name)
-        {
-            TakeDamage(1);
         }
-        */
+        
     }
 }
