@@ -14,6 +14,9 @@ public class Player : MonoBehaviour
     public Transform fireTransform;
     public int health;
     public int score;
+    private bool isInvincible = false; // Tracks if the ship is invincible
+    private float invincibilityDuration = 3f; // Duration for invincibility after taking a hit
+
 
     // Start is called before the first frame update
     void Start()
@@ -38,10 +41,15 @@ public class Player : MonoBehaviour
 
     public void TakeDamage(int health)
     {
+        // Check if the ship is invincible; if so, ignore the damage
+        if (isInvincible) return;
+
         this.health -= 1;
         //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
 
-        /*
+        // Start the invincibility period
+        StartCoroutine(InvincibilityCooldown());
+
         if (this.health == 2)
         {
             UnityEngine.Debug.Log("Playing smoke effect");
@@ -53,12 +61,19 @@ public class Player : MonoBehaviour
             UnityEngine.Debug.Log("Playing fire effect");
             FireEffect.Play();
         }
-        */
+        
 
         if (this.health < 1) {
             // Collapse all parts and destroy ship
             Destroy(this.gameObject);
         }
+    }
+
+    private IEnumerator InvincibilityCooldown()
+    {
+        isInvincible = true;
+        yield return new WaitForSeconds(invincibilityDuration);
+        isInvincible = false;
     }
 
     // Detect collisions between the GameObjects with Colliders attached
