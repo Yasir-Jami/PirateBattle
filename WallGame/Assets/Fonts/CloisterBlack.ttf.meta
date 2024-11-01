@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5fb57cb9a320240babf8491b75cb2b1f
+guid: c5d6438e407cf409fb6dbb359d2f859b
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Enchanted Land
+  - Cloister Black
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

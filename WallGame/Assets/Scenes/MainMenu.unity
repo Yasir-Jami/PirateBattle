@@ -178,8 +178,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4204348fa5819b84fb0fb7ae9157a402, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PrimaryGame: {fileID: 0}
   circle: {fileID: 0}
   duration: 60
+  remaining: 0
 --- !u!114 &67090481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -394,8 +396,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Battle
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ad450dfad42eb4f31855a0625b09f4b5, type: 2}
-  m_sharedMaterial: {fileID: 3958422226580036924, guid: ad450dfad42eb4f31855a0625b09f4b5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 09c1c9a50d01244b9b202ed095168f1b, type: 2}
+  m_sharedMaterial: {fileID: 4176461834074842209, guid: 09c1c9a50d01244b9b202ed095168f1b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -560,8 +562,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Pirates
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ad450dfad42eb4f31855a0625b09f4b5, type: 2}
-  m_sharedMaterial: {fileID: 3958422226580036924, guid: ad450dfad42eb4f31855a0625b09f4b5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 09c1c9a50d01244b9b202ed095168f1b, type: 2}
+  m_sharedMaterial: {fileID: 4176461834074842209, guid: 09c1c9a50d01244b9b202ed095168f1b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -694,8 +696,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: of the
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ad450dfad42eb4f31855a0625b09f4b5, type: 2}
-  m_sharedMaterial: {fileID: 3958422226580036924, guid: ad450dfad42eb4f31855a0625b09f4b5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 09c1c9a50d01244b9b202ed095168f1b, type: 2}
+  m_sharedMaterial: {fileID: 4176461834074842209, guid: 09c1c9a50d01244b9b202ed095168f1b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -828,8 +830,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Play Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ad450dfad42eb4f31855a0625b09f4b5, type: 2}
-  m_sharedMaterial: {fileID: 3958422226580036924, guid: ad450dfad42eb4f31855a0625b09f4b5, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 09c1c9a50d01244b9b202ed095168f1b, type: 2}
+  m_sharedMaterial: {fileID: 4176461834074842209, guid: 09c1c9a50d01244b9b202ed095168f1b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
