@@ -482,7 +482,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   circle: {fileID: 1953422414}
-  duration: 120
+  duration: 60
   remaining: 0
 --- !u!114 &149161389
 MonoBehaviour:
@@ -4343,6 +4343,10 @@ PrefabInstance:
     - target: {fileID: -513834937289734691, guid: dd67534d8419b32449fa33cf656be2a0, type: 3}
       propertyPath: m_UseGravity
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -513834937289734691, guid: dd67534d8419b32449fa33cf656be2a0, type: 3}
+      propertyPath: m_AngularDrag
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 232946541377976931, guid: dd67534d8419b32449fa33cf656be2a0, type: 3}
       propertyPath: curState
