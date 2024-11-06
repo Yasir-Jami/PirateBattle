@@ -10905,14 +10905,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   curState: 0
-  Cannonball: {fileID: 2812975398061738519, guid: a1f8a4812d3da4f11a2bde3627cb026b, type: 3}
+  CannonBall: {fileID: 2812975398061738519, guid: a1f8a4812d3da4f11a2bde3627cb026b, type: 3}
+  LeftCannonPoint: {fileID: 657738038468441021}
+  RightCannonPoint: {fileID: 4090816204116290971}
+  shotForce: 300
   shootRate: 3
   elapsedTime: 0
   maxFireAimError: 0.001
   patrollingRadius: 100
   attackRadius: 200
   playerNearRadius: 300
-  CannonballSpawnPoint: {fileID: 4090816204116290971}
 --- !u!114 &3082987643150494250
 MonoBehaviour:
   m_ObjectHideFlags: 0

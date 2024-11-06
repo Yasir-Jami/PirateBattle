@@ -23,7 +23,13 @@ public class BoatFSM : FSM
     private float curRotSpeed = 2.0f;
 
     //Cannonball
-    public GameObject Cannonball;
+    public GameObject CannonBall;
+    public Transform LeftCannonPoint;
+    public Transform RightCannonPoint;
+    public float shotForce = 300.0f;
+
+    private float cooldown = 1.0f;
+    private bool firedRecently = false;
 
     //Whether the NPC is destroyed or not
     private bool bDead = false;
@@ -52,10 +58,6 @@ public class BoatFSM : FSM
     public float patrollingRadius = 100.0f;
     public float attackRadius = 200.0f;
     public float playerNearRadius = 300.0f;
-
-    //Cannon
-    //public Transform cannon;
-    public Transform CannonballSpawnPoint;
 
     //Sets the state of the object to None
     public void SetNone() {
@@ -225,16 +227,24 @@ public class BoatFSM : FSM
         //Show the dead animation with some physics effects
         if (!bDead) {
             bDead = true;
-            Explode();
         }
     }
 
-    /// Shoot the bullet from the turret
+    /// Shoot the Cannonballs from the Cannons
     private void FireCannon() {
         if (elapsedTime >= shootRate) {
-            //Shoot the bullet
-            Instantiate(Cannonball, CannonballSpawnPoint.position, CannonballSpawnPoint.rotation);
+            //Spawn cannonballs
+            GameObject rightCannonball = Instantiate(CannonBall, RightCannonPoint.transform.position, Quaternion.identity) as GameObject;
+            GameObject leftCannonball = Instantiate(CannonBall, LeftCannonPoint.transform.position, Quaternion.identity) as GameObject;
             elapsedTime = 0.0f;
+
+            // Shoot cannonballs
+            rightCannonball.GetComponent<Rigidbody>().velocity = transform.right * -shotForce;
+            leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
+
+            // Destroy cannonballs after x seconds
+            Destroy(rightCannonball, 3f);
+            Destroy(leftCannonball, 3f);
         }
     }
 
@@ -288,18 +298,6 @@ public class BoatFSM : FSM
             return true;
 
         return false;
-    }
-
-    //Launches the boat
-    protected void Explode() {
-        float rndX = Random.Range(10.0f, 30.0f);
-        float rndZ = Random.Range(10.0f, 30.0f);
-        for (int i = 0; i < 3; i++) {
-            rigidbody.AddExplosionForce(10000.0f, transform.position - new Vector3(rndX, 10.0f, rndZ), 40.0f, 10.0f);
-            rigidbody.velocity = transform.TransformDirection(new Vector3(rndX, 20.0f, rndZ));
-        }
-
-        Destroy(gameObject, 1.5f);
     }
 
 }
