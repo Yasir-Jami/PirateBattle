@@ -48,6 +48,7 @@ public class GameController : MonoBehaviour
         }
         if (GamePlayScreen.activeSelf == true && PrimaryGameScript.remaining == -2)
         {
+            PauseBots();
             GamePlayScreen.SetActive(false);
             GameOverScreen.SetActive(true);
             GameOverScript.StartScript();
@@ -55,6 +56,7 @@ public class GameController : MonoBehaviour
     }
 
     private void PauseBots() {
+        NPCs = GameObject.FindGameObjectsWithTag("Bot");
         for (int b = 0;b < NPCs.Length;b++)
         {
             NPCs[b].GetComponent<BoatFSM>().SetNone();
