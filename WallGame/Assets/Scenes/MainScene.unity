@@ -429,6 +429,7 @@ GameObject:
   - component: {fileID: 149161389}
   - component: {fileID: 149161388}
   - component: {fileID: 149161387}
+  - component: {fileID: 149161391}
   m_Layer: 5
   m_Name: HUD
   m_TagString: MainCamera
@@ -521,6 +522,22 @@ MonoBehaviour:
   NPCs: []
   NPC: {fileID: 0}
   BoatFSM: {fileID: 0}
+--- !u!114 &149161391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 149161385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a92b8cb9c854d984c9d39b7781586087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PlayerList: []
+  SpawnList: []
+  Player: {fileID: 8207113904368339979, guid: c28a458aea3194bd59122732181f8bc8, type: 3}
+  Bot: {fileID: 5639908004628175395, guid: dd67534d8419b32449fa33cf656be2a0, type: 3}
 --- !u!1001 &155892752
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,16 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class PlayerData : MonoBehaviour
 {
-    private bool isActive = true;
+    [SerializeField] private GameObject AddButton;
+    [SerializeField] private GameObject Screen;
 
-    private int PlayerNum;
+    private bool isActive = false;
+
+    [SerializeField] private int PlayerNum;
 
     private string ShipName;
 
     private Color ShipColor;
+
+    [SerializeField] private TextMeshProUGUI PlayerTitle;
+    [SerializeField] private TextMeshProUGUI PlayerShipTitle;
+    [SerializeField] private Color PlayerShipColor;
 
     public bool getStatus()
     {
@@ -48,9 +56,19 @@ public class PlayerData : MonoBehaviour
     }
 
     //Sets the Player Ship Color
-    public void SetPlayerNum(Color color)
+    public void SetPlayerColor(Color color)
     {
         ShipColor = color;
+    }
+
+    public void SetActive(bool status) 
+    {
+        isActive = status;
+    }
+
+    public void AddPressed() 
+    {
+
     }
 
 }

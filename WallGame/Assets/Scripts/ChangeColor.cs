@@ -7,8 +7,6 @@ public class ChangeColor : MonoBehaviour
 {
     public Image image;
 
-    public PlayersData PlayersData;
-
     public void Start() {
 
     }
