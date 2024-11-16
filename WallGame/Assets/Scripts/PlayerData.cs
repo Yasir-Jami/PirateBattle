@@ -5,10 +5,12 @@ using TMPro;
 
 public class PlayerData : MonoBehaviour
 {
+    [SerializeField] private PlayersData PlayersData;
     [SerializeField] private GameObject AddButton;
-    [SerializeField] private GameObject Screen;
+    [SerializeField] private PlayerInfoScreen PlayerInfoScreen;
+    [SerializeField] private GameObject PlayerPanel;
 
-    private bool isActive = false;
+    private bool Status = false;
 
     [SerializeField] private int PlayerNum;
 
@@ -16,13 +18,9 @@ public class PlayerData : MonoBehaviour
 
     private Color ShipColor;
 
-    [SerializeField] private TextMeshProUGUI PlayerTitle;
-    [SerializeField] private TextMeshProUGUI PlayerShipTitle;
-    [SerializeField] private Color PlayerShipColor;
-
     public bool getStatus()
     {
-        return isActive;
+        return Status;
     }
 
     //Get the Player Number
@@ -61,14 +59,62 @@ public class PlayerData : MonoBehaviour
         ShipColor = color;
     }
 
-    public void SetActive(bool status) 
+    public void SetStatus(bool status) 
     {
-        isActive = status;
+        Status = status;
     }
 
-    public void AddPressed() 
+    public void RemovePlayer()
     {
+        DeactivatePlayer();
+        PlayerPanel.SetActive(false);
+        AddButton.SetActive(true);
+    }
 
+    public void AddPlayer() 
+    {
+        AddButton.SetActive(false);
+        PlayerPanel.SetActive(true);
+        Debug.Log(PlayerNum);
+        PlayersData.GiveValues(PlayerNum);
+    }
+
+    public void NextShipName()
+    {
+        ShipName = PlayersData.SwapName(ShipName, 1);
+        PlayerInfoScreen.UpdateName();
+    }
+
+    public void PrevShipName() 
+    {
+        ShipName = PlayersData.SwapName(ShipName, 0);
+        PlayerInfoScreen.UpdateName();
+    }
+
+    public void ChangeColor()
+    {
+        ShipColor = PlayersData.SwapColor(ShipColor);
+        PlayerInfoScreen.UpdateColor();
+    }
+
+    public void InitializePlayer(bool status, string ShipName, Color ShipColor)
+    {
+        SetStatus(status);
+        SetShipName(ShipName);
+        SetPlayerColor(ShipColor);
+        PlayerInfoScreen.UpdateData();
+        Debug.Log(ShipName);
+        Debug.Log(ShipColor);
+        Debug.Log(status);
+    }
+
+    public void DeactivatePlayer()
+    {
+        PlayersData.GetReturnedValues(ShipName, ShipColor);
+        SetStatus(false);
+        SetShipName("");
+        SetPlayerColor(new Color(255,255,255));
+        PlayerInfoScreen.UpdateData();
     }
 
 }

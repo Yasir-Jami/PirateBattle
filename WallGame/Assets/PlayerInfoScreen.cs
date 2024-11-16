@@ -13,20 +13,23 @@ public class PlayerInfoScreen : MonoBehaviour
     [SerializeField] private TextMeshProUGUI PlayerShipTitle;
     [SerializeField] private Image PlayerShipColor;
 
-    void Start()
+    public void UpdateData()
     {
-        PlayerTitle.text = "Player" + PlayerData.GetPlayerNum();
+        PlayerTitle.text = "Player " + PlayerData.GetPlayerNum();
         PlayerShipTitle.text = PlayerData.GetShipName();
         PlayerShipColor.GetComponent<Image>().color = PlayerData.GetShipColor();
+        Debug.Log(PlayerData.GetShipName());
+        Debug.Log(PlayerData.GetShipColor());
     }
 
-    public void ChangeColor(Color newColor) {
-        PlayerShipColor.GetComponent<Image>().color = newColor;
-    }
-
-    public void ChangeShipName(string newShipName)
+    public void UpdateName()
     {
-        PlayerShipTitle.text = newShipName;
+        PlayerShipTitle.text = PlayerData.GetShipName();
+    }
+
+    public void UpdateColor()
+    {
+         PlayerShipColor.GetComponent<Image>().color = PlayerData.GetShipColor();
     }
 
 }

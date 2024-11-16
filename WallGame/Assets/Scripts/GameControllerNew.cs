@@ -9,7 +9,7 @@ using UnityEngine;
 public class GameControllerNew : MonoBehaviour
 {
     //Load Players Information
-    private PlayerData[] PlayersList;
+    private List<PlayerData> PlayersList = new List<PlayerData>();
 
     //Load GameObjects for game
     public GameObject GameStartScreen;

@@ -5,6 +5,6 @@ using UnityEngine;
 public class PlayerDataController : MonoBehaviour
 {
     //Carries Over Player Data from AddPlayers Scene
-    public static PlayerData[] players;
+    public static List<PlayerData> players;
 
 }
