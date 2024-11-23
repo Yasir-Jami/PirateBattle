@@ -6,9 +6,9 @@ using UnityEngine.UI;
 
 public class PlayersData : MonoBehaviour
 {
-    private string[] ShipNames = {"The Creaking Galleon", "The Raging Shark", "The Tardy Guppy", "The Groggy Barge"};
-    private Color[] ShipColours = {new Color(255,0,0), new Color(0,255,0), new Color(0,0,255), new Color(255,255,0)};
-    private PlayerData[] PlayersInfo;
+    private List<string> ShipNames = new List<string> {"The Creaking Galleon", "The Raging Shark", "The Tardy Guppy", "The Groggy Barge"};
+    private List<Color> ShipColors = new List<Color> {new Color(255,0,0), new Color(0,255,0), new Color(0,0,255), new Color(255,255,0)};
+    private List<PlayerData> PlayersInfo = new List<PlayerData>();
 
     [SerializeField] public PlayerData Player1;
     [SerializeField] public PlayerData Player2;
@@ -17,8 +17,7 @@ public class PlayersData : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        InitializePlayer(Player1, true, ShipNames[0], ShipColours[0]);
-        
+        GiveValues(1);
     }
 
     // Update is called once per frame
@@ -27,26 +26,86 @@ public class PlayersData : MonoBehaviour
         
     }
 
-    public PlayerData[] GetPlayersInfo()
+    public List<PlayerData> GetPlayersInfo()
     {
         return PlayersInfo;
     }
 
 
-    public Color[] getShipColours() {
-        return ShipColours;
+    public List<Color> getShipColours() {
+        return ShipColors;
+    }
+
+    public string SwapName(string NameToSwap, int code) 
+    {
+        if (code == 0) {
+            string newName = ShipNames[ShipNames.Count-1];
+            Debug.Log(newName);
+            ShipNames.Insert(0, NameToSwap);
+            ShipNames.RemoveAt(ShipNames.Count-1);
+            return newName;
+        }
+        else if (code == 1) {
+            string newName = ShipNames[0];
+            Debug.Log(newName);
+            ShipNames.Insert(ShipNames.Count, NameToSwap);
+            ShipNames.RemoveAt(0);
+            return newName;
+        }
+        return NameToSwap;
+    }
+
+    public Color SwapColor(Color ColorToSwap) 
+    {
+        Color newColor = ShipColors[0];
+        Debug.Log(newColor);
+        ShipColors.Insert(ShipColors.Count, ColorToSwap);
+        ShipColors.RemoveAt(0);
+        return newColor;
+    }
+
+    public void GetReturnedValues(string ShipName, Color ShipColor)
+    {
+        ShipNames.Insert(0, ShipName);
+        ShipColors.Insert(0, ShipColor);
+    }
+
+    public void GiveValues(int playerID)
+    {
+        Debug.Log(playerID);
+        if (playerID == 1)
+        {
+            Player1.InitializePlayer(true, ShipNames[0], ShipColors[0]);
+            ShipNames.RemoveAt(0);
+            ShipColors.RemoveAt(0);
+        }
+        else if (playerID == 2)
+        {
+            Player2.InitializePlayer(true, ShipNames[0], ShipColors[0]);
+            ShipNames.RemoveAt(0);
+            ShipColors.RemoveAt(0);
+        }
+        else if (playerID == 3)
+        {
+            Player3.InitializePlayer(true, ShipNames[0], ShipColors[0]);
+            ShipNames.RemoveAt(0);
+            ShipColors.RemoveAt(0);
+        }
     }
 
     public void LoadGame()
     {
+        if (Player1.getStatus() == true) {
+            PlayersInfo.Add(Player1);
+        }
+        if (Player2.getStatus() == true) {
+            PlayersInfo.Add(Player2);
+        }
+        if (Player3.getStatus() == true) {
+            PlayersInfo.Add(Player3);
+        }
         PlayerDataController.players = PlayersInfo;
         SceneManager.LoadScene("MainScene");
     }
 
-    public void InitializePlayer(PlayerData Player, bool isActive, string ShipName, Color ShipColor)
-    {
-        Player.SetActive(isActive);
-        Player.SetShipName(ShipName);
-        Player.SetPlayerColor(ShipColor);
-    }
 }
