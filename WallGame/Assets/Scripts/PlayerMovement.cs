@@ -10,9 +10,14 @@ public class PlayerMovement : MonoBehaviour
     private bool moveToTarget = false; // Flag for when the object should start moving
     private Plane movementPlane; // The plane for the object to move on
     private LineRenderer lineRenderer; // This is the line to show the drag
-    
-    private void Start(){
+    public Player playerShip;
+    private Rigidbody rb;
+    private int weightModifier = 200;
+
+    private void Start()
+    {
         targetPosition = transform.position; //set start position so it doesnt move automatically 
+        rb = playerShip.GetComponent<Rigidbody>(); // Player rigidbody alias
 
         //get or add the LineRenderer component (this will add the component even if it doesnt have one)
         lineRenderer = GetComponent<LineRenderer>();
@@ -52,10 +57,10 @@ public class PlayerMovement : MonoBehaviour
     private void OnDragStart(object sender, System.EventArgs e)
     {
         //indicate drag has started
-        Debug.Log("Drag started");
+        //Debug.Log("Drag started");
         isDragging = true;
         moveToTarget = false; //stop any previous movement, so you can change direction even during move
-        
+
         //enable the line and set its initial position
         if (lineRenderer != null)
         {
@@ -63,7 +68,7 @@ public class PlayerMovement : MonoBehaviour
             lineRenderer.SetPosition(0, transform.position); //start point of the line
             lineRenderer.SetPosition(1, transform.position); //end point initialized
         }
-    
+
     }
 
     private void OnDragEnd(object sender, System.EventArgs e)
@@ -75,11 +80,11 @@ public class PlayerMovement : MonoBehaviour
         {
             targetPosition = ray.GetPoint(distance); //if ray interesect plane get the position of where it should go
         }
-        Debug.Log(distance);
+        //Debug.Log(distance);
 
         isDragging = false;
         moveToTarget = true;
-        Debug.Log("Drag ended");
+        //Debug.Log("Drag ended");
 
         //Disable the line once dragging ends
         if (lineRenderer != null)
@@ -88,12 +93,33 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    void stopShip(Rigidbody rb)
+    {
+        /*
+        Vector3 newVelocity = Vector3.zero;
+        rb.AddForce(newVelocity - rb.velocity, ForceMode.VelocityChange);
+        */
+        //UnityEngine.Debug.Log("Current velocity after slowing: " + rb.velocity);
+        moveToTarget = false; //stop movement when target is reached
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot" || collision.gameObject.tag == "Terrain")
+        {
+            stopShip(rb);
+        }
+    }
+
+    //void timer();
+
     private void Update()
     {
-
         //this is to constantly update the line and rotate the object
         if (isDragging && lineRenderer != null)
         {
+            stopShip(rb);
+            
             //update the line's end position to follow the drag
             Ray ray = Camera.main.ScreenPointToRay(transformGesture.ScreenPosition);
             if (movementPlane.Raycast(ray, out float distance))
@@ -101,7 +127,7 @@ public class PlayerMovement : MonoBehaviour
                 Vector3 dragPosition = ray.GetPoint(distance);
                 lineRenderer.SetPosition(0, transform.position); //start point of the line
                 lineRenderer.SetPosition(1, dragPosition); //end point following the drag
-                
+
                 //calculate the direction and rotate the object to face it
                 Vector3 direction = (dragPosition - transform.position).normalized;
                 if (direction != Vector3.zero) //ensure direction is valid
@@ -112,7 +138,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        //object move logic
+        // Ship movement logic
         if (moveToTarget && !isDragging)
         {
             //create the moveTargert position to tell object where it should move
@@ -121,20 +147,30 @@ public class PlayerMovement : MonoBehaviour
             //transform is current position, Lerp (liner interpolation) moves object from transform to target
             //time.delta creates a consistent smooth speed
             //transform.position = Vector3.Lerp(transform.position, moveTarget, moveSpeed * Time.deltaTime);
-            transform.position = Vector3.Lerp(transform.position, moveTarget, moveSpeed * Time.deltaTime);
-            //stop moving once the object reaches the target position
-            if (Vector3.Distance(transform.position, moveTarget) < 0.01f) //check is less than 0.01f
-            {
-                moveToTarget = false; //stop movement when target is reached
-            }
-        }
 
+            // Weight-independent application of force - slow to move
+            rb.AddForce((moveTarget - transform.position).normalized * moveSpeed, ForceMode.VelocityChange);
+            
+            /*
+            Alternate method of movement using Rigidbody.MovePosition 
+            - Moves more instantaneously than Rigidbody.AddForce but sometimes does not move forward as intended
+            
+            UnityEngine.Debug.Log("Current target: " + moveTarget);
+            UnityEngine.Debug.Log("Current forward: " + transform.forward);
+            moveTarget = Vector3.Scale(moveTarget, transform.forward) * moveSpeed * Time.fixedDeltaTime; 
+            UnityEngine.Debug.Log("New target after transform.forward multiplication: " + moveTarget);
+            rb.MovePosition(transform.position + moveTarget); // Move from current position to moveTarget position
+            */
+
+            // UnityEngine.Debug.Log("Current position:" + transform.position + "\nTarget position: " + targetPosition);
+            // UnityEngine.Debug.Log("Current velocity: " + rb.velocity);
+            //stop adding force once the object reaches the approximate target position
+            if (Vector3.Distance(transform.position, moveTarget) < 100.0f)
+            {
+                stopShip(rb);
+            }
+
+        }
     }
 }
-
-
-
-
-
-
 
