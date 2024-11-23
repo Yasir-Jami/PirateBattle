@@ -1,0 +1,78 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ColourChange : MonoBehaviour
+{
+    [Header("Materials")]
+    public Material Default; // Assign default material for NPC if no colour selected
+    public Material Blue;    
+    public Material Red;     
+
+    public Material Green; 
+
+    public Material Orange;
+    
+    public Material Yellow;
+
+
+
+    private Dictionary<string, Material> colourMaterials;
+
+    [Header("Parts to Change Colour")]
+    public List<Renderer> ShipParts; // Drag all the renderers from the ship hierarchy into this list in the inspector for the part that change colour
+    
+    [Header("Select Ship Colour")]
+
+    /* IMPORTANT for Mitch
+    Right now the colour is being selected via a Dropdown in the insecptor
+    we will remove this and create a function where we get the player input from Addplayer
+    and use that to ge the SelectedColour and put that into the SetColour function
+    */
+    public ShipColour SelectedColour = ShipColour.Default; // Have it set to default originally
+    public enum ShipColour
+    {
+        Default,
+        Blue,
+        Red,
+        Orange,
+        Green,
+        Yellow
+    }
+    void Start()
+    {
+        // Initialize materials dictionary
+        colourMaterials = new Dictionary<string, Material>
+        {
+            { "Default", Default },
+            { "Blue", Blue },
+            { "Red", Red },
+            { "Orange", Orange},
+            { "Green", Green },
+            { "Yelloq", Yellow},
+        };
+
+        SetColour(SelectedColour.ToString());
+    }
+
+    // Function to set the material colour
+    public void SetColour(string colourName)
+    {
+        // If no material is found, set to default ERROR handling
+        if (!colourMaterials.ContainsKey(colourName)) 
+        {
+            Debug.LogWarning($"Colour '{colourName}' not found. Using default.");
+            colourName = "Default";
+        }
+
+        Material selectedMaterial = colourMaterials[colourName];
+
+        foreach (Renderer part in ShipParts)
+        {
+            if (part != null)
+            {
+                part.material = selectedMaterial;
+            }
+        }
+    }
+}
