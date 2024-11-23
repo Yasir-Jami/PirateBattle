@@ -12,14 +12,17 @@ TagManager:
   - Hull
   - Cannonball
   - PlayerSpawnPoint
+  - Bow
+  - Terrain
+  - Ram
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ship
   - Water
   - UI
-  - 
+  - Terrain
   - 
   - 
   - 

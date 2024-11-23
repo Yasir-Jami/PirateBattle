@@ -11,8 +11,6 @@ public class Player : MonoBehaviour
     public ParticleSystem SmokeEffect;  // Drag your smoke particle system here in the Inspector
     public ParticleSystem FireEffect; // Drag your fire particle system in the inspector
     public ParticleSystem ExplosionEffect;
-    public Transform smokeTransform;
-    public Transform fireTransform;
     public int health;
     public int score;
     private bool isInvincible = false; // Tracks if the ship is invincible
@@ -38,7 +36,7 @@ public class Player : MonoBehaviour
     public void AddScore(Player player, int score)
     {
         player.score += score;
-        //UnityEngine.Debug.Log(this.name + "'s score: " + player.score);
+        UnityEngine.Debug.Log(this.name + "'s score: " + player.score);
     }
 
     public void TakeDamage(int health)
@@ -47,7 +45,7 @@ public class Player : MonoBehaviour
         if (isInvincible) return;
 
         this.health -= 1;
-        //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
+        UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
 
         // Start the invincibility period
         //StartCoroutine(InvincibilityCooldown());
@@ -126,11 +124,13 @@ public class Player : MonoBehaviour
 
     // Detect collisions between the GameObjects with Colliders attached
     void OnCollisionEnter(Collision collision)
-    { 
+    {
+
         if (collision.gameObject.tag == "Cannonball")
         {
             CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
 
+            UnityEngine.Debug.Log(collision.gameObject.tag);
             // Check if the cannonball's shooter is not this player
             if (cannonball != null && cannonball.owner != this)
             {
@@ -138,17 +138,20 @@ public class Player : MonoBehaviour
             }
         }
 
-        if (collision.gameObject.tag == "Bow") 
+        // Check if other ship has rammed you
+        if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
         {
-            UnityEngine.Debug.Log(collision.gameObject.tag);
-            //CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
+            // Check other player's current speed to see if it should deal damage
+            Rigidbody rb = collision.gameObject.transform.GetComponent<Rigidbody>();
+            UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
+            var currentSpeed = rb.velocity.magnitude;
 
-            // Check if the cannonball's shooter is not this player
-            //if (cannonball != null && cannonball.owner != this)
-            //{
-            TakeDamage(1);
-            //}
+            // needs adjustment
+            if (currentSpeed > 5)
+            {
+                UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
+                TakeDamage(1);
+            }
         }
-
     }
 }
