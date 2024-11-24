@@ -28,8 +28,10 @@ public class BoatFSM : FSM
     public Transform RightCannonPoint;
     public float shotForce = 300.0f;
 
-    private float cooldown = 1.0f;
+    private float cooldown = 5.0f;
+    private float curCooldown;
     private bool firedRecently = false;
+    private bool isShooting = false;
 
     //Whether the NPC is destroyed or not
     private bool bDead = false;
@@ -50,9 +52,8 @@ public class BoatFSM : FSM
     private GameObject[] entryList;
 
     //Cannonball shooting rate
-    public float shootRate = 3.0f;
+    public float shootRate = 5.0f;
     public float elapsedTime = 0.0f;
-    public float maxFireAimError = 0.001f;
 
     // Patrolling Radius
     public float patrollingRadius = 100.0f;
@@ -84,8 +85,13 @@ public class BoatFSM : FSM
         //Get the list of entry points
         entryList = GameObject.FindGameObjectsWithTag("EntryPoint");
 
-        //Set Random destination point first
+        //Sets patrol and entry points
         FindNextPoint();
+        FindClosestEntryPoint();
+
+        //Debug.Log("Entry Pos: " + entryPos);
+
+        curCooldown = cooldown;
 
         //Get the target enemy(Player)
         GameObject objPlayer = GameObject.FindGameObjectWithTag("Player");
@@ -119,8 +125,7 @@ public class BoatFSM : FSM
                 break;
         }
 
-        //Update the time
-        elapsedTime += Time.deltaTime;
+
 
         //Go to dead state is no health left
         if (health <= 0)
@@ -130,8 +135,10 @@ public class BoatFSM : FSM
     /// Entry State
     protected void UpdateEntryState() {
 
+        //Debug.Log(Vector3.Distance(transform.position, entryPos));
+
         //Check if point is reached
-        if (Vector3.Distance(transform.position, entryPos) <= 0) {
+        if (Vector3.Distance(transform.position, entryPos) <= 20) {
             curState = FSMState.Patrol;
         }
 
@@ -146,6 +153,7 @@ public class BoatFSM : FSM
 
     /// Patrol state
     protected void UpdatePatrolState() {
+
         //Find another random patrol point if the current point is reached
          if (Vector3.Distance(transform.position, destPos) <= patrollingRadius) {
             print("Reached the destination point\ncalculating the next point");
@@ -155,7 +163,6 @@ public class BoatFSM : FSM
         //When the distance is near, transition to chase state
         else if (Vector3.Distance(transform.position, playerTransform.position) <= playerNearRadius) {
             print("Switch to Chase Position");
-            //FireCannon();
             curState = FSMState.Chase;
         }
 
@@ -165,10 +172,22 @@ public class BoatFSM : FSM
 
         //Go Forward
         transform.Translate(Vector3.forward * Time.deltaTime * curSpeed);
+
+        //Initiate interval firing
+        if (!isShooting)
+        {
+            InvokeRepeating("FireCannons", 3f, shootRate);
+            isShooting = true;
+        }
+
     }
 
     /// Chase state
     protected void UpdateChaseState() {
+        if (isShooting) {
+            DisableFiring();
+        }
+
         //Set the target position as the player position
         destPos = playerTransform.position;
 
@@ -211,15 +230,6 @@ public class BoatFSM : FSM
         else if (dist >= playerNearRadius) {
             curState = FSMState.Patrol;
         }
-
-        //Always Turn the cannon towards the player
-        //Quaternion turretRotation = Quaternion.FromToRotation(frontVector, destPos - transform.position);
-        //turret.rotation = Quaternion.Slerp(turret.rotation, turretRotation, Time.deltaTime * curRotSpeed);
-
-        //Shoot the bullets
-        //if (Mathf.Abs(Quaternion.Dot(turretRotation, turret.rotation)) > 1.0f - maxFireAimError) {
-        //    ShootBullet();
-        //}
     }
 
     /// Dead state
@@ -230,22 +240,25 @@ public class BoatFSM : FSM
         }
     }
 
+    private void DisableFiring()
+    {
+        CancelInvoke("FireCannons");
+        isShooting = false;
+    }
+
     /// Shoot the Cannonballs from the Cannons
-    private void FireCannon() {
-        if (elapsedTime >= shootRate) {
-            //Spawn cannonballs
-            GameObject rightCannonball = Instantiate(CannonBall, RightCannonPoint.transform.position, Quaternion.identity) as GameObject;
-            GameObject leftCannonball = Instantiate(CannonBall, LeftCannonPoint.transform.position, Quaternion.identity) as GameObject;
-            elapsedTime = 0.0f;
+    private void FireCannons() {
+        //Spawn cannonballs
+        GameObject rightCannonball = Instantiate(CannonBall, RightCannonPoint.transform.position, Quaternion.identity) as GameObject;
+        GameObject leftCannonball = Instantiate(CannonBall, LeftCannonPoint.transform.position, Quaternion.identity) as GameObject;
 
-            // Shoot cannonballs
-            rightCannonball.GetComponent<Rigidbody>().velocity = transform.right * -shotForce;
-            leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
+        // Shoot cannonballs
+        rightCannonball.GetComponent<Rigidbody>().velocity = transform.right * -shotForce;
+        leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
 
-            // Destroy cannonballs after x seconds
-            Destroy(rightCannonball, 3f);
-            Destroy(leftCannonball, 3f);
-        }
+        // Destroy cannonballs after x seconds
+        Destroy(rightCannonball, 1f);
+        Destroy(leftCannonball, 1f);
     }
 
     /// Check the collision with the bullet
@@ -276,7 +289,9 @@ public class BoatFSM : FSM
 
     protected void FindClosestEntryPoint() {
         float closest = 0;
-        for (int p = 0;p <= entryList.Length;p++) {
+        for (int p = 0;p < entryList.Length;p++) {
+            //Debug.Log(p);
+            //Debug.Log(entryList.Length);
             if (p == 0) {
                 entryPos = entryList[p].transform.position;
                 closest = Vector3.Distance(transform.position, entryList[p].transform.position); 
@@ -284,7 +299,9 @@ public class BoatFSM : FSM
             float dist = Vector3.Distance(transform.position, entryList[p].transform.position);
             if (dist <= closest) {
                 entryPos = entryList[p].transform.position;
+                closest = dist;
             }
+            Debug.Log("Distance: " + dist);
         }
     }
 

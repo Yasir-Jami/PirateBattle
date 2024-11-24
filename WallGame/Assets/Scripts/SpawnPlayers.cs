@@ -11,14 +11,14 @@ public class SpawnPlayers : MonoBehaviour
     public GameObject[] SpawnList;
 
     // Player And Bot Objects
-    public GameObject Player;
-    public GameObject Bot;
+    public Player PlayerShip;
+    public BoatFSM BotShip;
     
     // Start is called before the first frame update
     void Start()
     {
         SpawnList = GameObject.FindGameObjectsWithTag("PlayerSpawnPoint");
-        Spawn();
+        //Spawn();
     }
 
     //Spawns the players from the list and fills the remaining spots with bots
@@ -26,7 +26,7 @@ public class SpawnPlayers : MonoBehaviour
         int count = PlayerList.Length;
         for (int i = 0;i < count;i++)
         {
-            Instantiate(Player, SpawnList[i].transform.position, Quaternion.identity);
+            Instantiate(PlayerShip, SpawnList[i].transform.position, Quaternion.identity);
         }
 
         //Checks remaining space, then spawns bots in remaining spawn points
@@ -34,7 +34,8 @@ public class SpawnPlayers : MonoBehaviour
             int botCount = 3 - count;
             for (int b = 0;b < botCount;b++)
             {
-                Instantiate(Bot, SpawnList[b+1].transform.position, Quaternion.identity);
+                BoatFSM Bot = Instantiate(BotShip, SpawnList[b].transform.position, Quaternion.identity);
+                Bot.SetNone();
             }
         }
     }

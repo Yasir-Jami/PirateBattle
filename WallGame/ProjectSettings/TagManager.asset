@@ -12,9 +12,13 @@ TagManager:
   - Hull
   - Cannonball
   - PlayerSpawnPoint
+<<<<<<< Updated upstream
   - Bow
   - Terrain
   - Ram
+=======
+  - Terrain
+>>>>>>> Stashed changes
   layers:
   - Default
   - TransparentFX

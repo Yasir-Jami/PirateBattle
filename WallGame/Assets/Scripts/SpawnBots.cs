@@ -13,7 +13,7 @@ public class SpawnBots : MonoBehaviour
     private Vector3 lastSpawn;
 
     // NPC object
-    public GameObject bot;
+    public BoatFSM BotShip;
 
     //List of Current bots and number of bots in scene, nad max number of bots in scene
     public GameObject[] botList;
@@ -85,7 +85,8 @@ public class SpawnBots : MonoBehaviour
             }
             lastSpawn = checkPoint;
         }
-        Instantiate(bot, spawnList[index].transform.position, Quaternion.identity); 
+        BoatFSM Bot = Instantiate(BotShip, spawnList[index].transform.position, Quaternion.identity); 
+        Bot.SetEntry();
     }
 
     // Gets the BotList and Number of Bots in the scene
