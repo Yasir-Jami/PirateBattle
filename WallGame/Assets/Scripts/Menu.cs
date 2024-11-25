@@ -10,7 +10,7 @@ public class Menu : MonoBehaviour
     private TapGesture gesture;
     public void Play()
     {
-        SceneManager.LoadScene("MainScene");
+        SceneManager.LoadScene(1);
     }
 
     private void OnEnable()
