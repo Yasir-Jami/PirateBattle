@@ -41,25 +41,30 @@ public class ColourChange : MonoBehaviour
     }
     void Start()
     {
-        // Initialize materials dictionary
-        colourMaterials = new Dictionary<string, Material>
+        //Sets up the dictionary
+        Debug.Log("Dictionary at Start: " + colourMaterials);
+        if (colourMaterials == null)
         {
-            { "Default", Default },
-            { "Blue", Blue },
-            { "Red", Red },
-            { "Orange", Orange},
-            { "Green", Green },
-            { "Yelloq", Yellow},
-        };
-
-        SetColour(SelectedColour.ToString());
+            Initialize();
+            SetColour(SelectedColour.ToString());
+        }
     }
 
     // Function to set the material colour
     public void SetColour(string colourName)
     {
         // If no material is found, set to default ERROR handling
-        if (!colourMaterials.ContainsKey(colourName)) 
+        Debug.Log(colourMaterials);
+        Debug.Log(colourName);
+        if (colourMaterials == null)
+        {
+            string temp = colourName;
+            Debug.Log("Temp: " + temp);
+            Initialize();
+            Debug.Log("Has Colour: " + colourMaterials.ContainsKey(temp));
+            SetColour(temp);
+        }
+        else if (!colourMaterials.ContainsKey(colourName)) 
         {
             Debug.LogWarning($"Colour '{colourName}' not found. Using default.");
             colourName = "Default";
@@ -74,5 +79,19 @@ public class ColourChange : MonoBehaviour
                 part.material = selectedMaterial;
             }
         }
+    }
+
+    private void Initialize()
+    {
+        // Initialize materials dictionary
+        colourMaterials = new Dictionary<string, Material>
+        {
+            { "Default", Default },
+            { "Blue", Blue },
+            { "Red", Red },
+            { "Orange", Orange},
+            { "Green", Green },
+            { "Yellow", Yellow},
+        };
     }
 }

@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class PlayersData : MonoBehaviour
 {
     private List<string> ShipNames = new List<string> {"The Creaking Galleon", "The Raging Shark", "The Tardy Guppy", "The Groggy Barge"};
-    private List<Color> ShipColors = new List<Color> {new Color(255,0,0), new Color(0,255,0), new Color(0,0,255), new Color(255,255,0)};
+    private List<Color> ShipColors = new List<Color> {new Color(255,0,0), new Color(0,255,0), new Color(0,0,255), new Color(255,255,0), new Color(255, 165, 0)};
     private List<PlayerData> PlayersInfo = new List<PlayerData>();
 
     [SerializeField] public PlayerData Player1;

@@ -75,7 +75,7 @@ public class PlayerData : MonoBehaviour
     {
         AddButton.SetActive(false);
         PlayerPanel.SetActive(true);
-        Debug.Log(PlayerNum);
+        //Debug.Log(PlayerNum);
         PlayersData.GiveValues(PlayerNum);
     }
 
@@ -103,9 +103,7 @@ public class PlayerData : MonoBehaviour
         SetShipName(ShipName);
         SetPlayerColor(ShipColor);
         PlayerInfoScreen.UpdateData();
-        Debug.Log(ShipName);
-        Debug.Log(ShipColor);
-        Debug.Log(status);
+        Debug.Log("ShipName: " + ShipName + " ShipColor: " + ShipColor + " Status: " + status);
     }
 
     public void DeactivatePlayer()
