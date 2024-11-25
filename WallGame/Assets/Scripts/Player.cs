@@ -13,7 +13,7 @@ public class Player : MonoBehaviour
     public ParticleSystem ExplosionEffect;
     public int health;
     public int score;
-    private bool isInvincible = false; // Tracks if the ship is invincible
+    public bool isInvincible = false; // Tracks if the ship is invincible
     private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
     [SerializeField] private ColourChange Ship;
     private string ShipName;
@@ -130,8 +130,6 @@ public class Player : MonoBehaviour
         if (collision.gameObject.tag == "Cannonball")
         {
             CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
-
-            UnityEngine.Debug.Log(collision.gameObject.tag);
             // Check if the cannonball's shooter is not this player
             if (cannonball != null && cannonball.owner != this)
             {
@@ -144,14 +142,21 @@ public class Player : MonoBehaviour
         {
             // Check other player's current speed to see if it should deal damage
             Rigidbody rb = collision.gameObject.transform.GetComponent<Rigidbody>();
-            UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
+            Player otherShip = collision.gameObject.GetComponent<Player>();
+            //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
             var currentSpeed = rb.velocity.magnitude;
 
             // needs adjustment
             if (currentSpeed > 5)
             {
-                UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
-                TakeDamage(1);
+                // Add score if rammed ship is not invincible
+                if (!this.isInvincible)
+                {
+                    UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
+                    otherShip.AddScore(otherShip, 1);
+                    TakeDamage(1);
+                }
+                
             }
         }
     }
