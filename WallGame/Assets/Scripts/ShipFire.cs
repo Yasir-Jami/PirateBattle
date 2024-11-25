@@ -15,7 +15,6 @@ public class ShipFire : MonoBehaviour
     public Player player;
     private TapGesture gesture;
     public GameObject projectile;
-    public ParticleSystem cannonballExplosionEffect;
     public Transform rightCannonPoint;
     public Transform leftCannonPoint;
     private float cooldown = 1.0f;
@@ -51,8 +50,6 @@ public class ShipFire : MonoBehaviour
         // Set owner of cannonballs
         rightCannonball.GetComponent<CannonballCollision>().owner = player;
         leftCannonball.GetComponent<CannonballCollision>().owner = player;
-        rightCannonball.GetComponent<CannonballCollision>().CannonballExplosionEffect = cannonballExplosionEffect;
-        leftCannonball.GetComponent<CannonballCollision>().CannonballExplosionEffect = cannonballExplosionEffect;
 
         // Shoot cannonballs
         rightCannonball.GetComponent<Rigidbody>().velocity = transform.right * -zForce;
@@ -81,7 +78,7 @@ public class ShipFire : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        cannonballExplosionEffect.Stop();
+
     }
 
     // Update is called once per frame

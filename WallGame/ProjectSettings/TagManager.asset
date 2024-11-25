@@ -3,30 +3,15 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags:
-  - EntryPoint
-  - CannonBall
-  - SpawnPoint
-  - PatrolPoint
-  - Bot
-  - Hull
-  - Cannonball
-  - PlayerSpawnPoint
-<<<<<<< Updated upstream
-  - Bow
-  - Terrain
-  - Ram
-=======
-  - Terrain
->>>>>>> Stashed changes
+  tags: []
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Ship
+  - 
   - Water
   - UI
-  - Terrain
+  - 
   - 
   - 
   - 

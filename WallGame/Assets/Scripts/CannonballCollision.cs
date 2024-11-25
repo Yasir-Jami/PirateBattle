@@ -30,19 +30,23 @@ public class CannonballCollision : MonoBehaviour
             if (collision.gameObject.name != owner.name)
             {
                 owner.GetComponent<Player>().AddScore(owner, 1);
-                //CannonballExplosionEffect.Play();
-                Destroy(this.gameObject, 0.02f);
-                //CannonballExplosionEffect.Stop();
+                destroyCannonball();
             }
         }
 
         // Explode on terrain
         else if (collision.gameObject.tag == "Terrain")
         {
-            // Play explosion effect
-            //CannonballExplosionEffect.Play();
-            Destroy(this.gameObject, 0.02f);
-            //CannonballExplosionEffect.Stop();
+            destroyCannonball();
         }
     }
+    
+    void destroyCannonball()
+    {
+        CannonballExplosionEffect.Play();
+        this.GetComponent<Renderer>().enabled = !GetComponent<Renderer>().enabled;
+        Destroy(this.GetComponent<Rigidbody>());
+        Destroy(this.gameObject, 0.50f);
+    }
+
 }
