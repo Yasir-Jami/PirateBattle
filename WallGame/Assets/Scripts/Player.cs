@@ -15,7 +15,8 @@ public class Player : MonoBehaviour
     public int score;
     private bool isInvincible = false; // Tracks if the ship is invincible
     private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
-
+    [SerializeField] private ColourChange Ship;
+    private string ShipName;
 
     // Start is called before the first frame update
     void Start()
@@ -153,5 +154,38 @@ public class Player : MonoBehaviour
                 TakeDamage(1);
             }
         }
+    }
+
+    public void SetShipColour(Color shipColor)
+    {
+        if (shipColor.r == 255 && shipColor.g == 0 && shipColor.b == 0)
+        {
+            Ship.SetColour("Red");
+        }
+
+        if (shipColor.r == 0 && shipColor.g == 255 && shipColor.b == 0)
+        {
+            Ship.SetColour("Green");
+        }
+
+        if (shipColor.r == 0 && shipColor.g == 0 && shipColor.b == 255)
+        {
+            Ship.SetColour("Blue");
+        }
+
+        if (shipColor.r == 255 && shipColor.g == 255 && shipColor.b == 0)
+        {
+            Ship.SetColour("Yellow");
+        }
+
+        if (shipColor.r == 255 && shipColor.g == 165 && shipColor.b == 0)
+        {
+            Ship.SetColour("Orange");
+        }
+    }
+
+    public void setShipName(string name)
+    {
+        ShipName = name;
     }
 }

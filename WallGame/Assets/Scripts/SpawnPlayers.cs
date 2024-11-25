@@ -5,7 +5,7 @@ using UnityEngine;
 public class SpawnPlayers : MonoBehaviour
 {
     //Get List of Players
-    private List<PlayerData> PlayersInfo = new List<PlayerData>();
+    private List<PlayerData> PlayerList = new List<PlayerData>();
     //public GameObject[] PlayerList = PlayerDataController.players
 
     public GameObject[] SpawnList;
@@ -18,16 +18,19 @@ public class SpawnPlayers : MonoBehaviour
     void Start()
     {
         SpawnList = GameObject.FindGameObjectsWithTag("PlayerSpawnPoint");
-        PlayersInfo = PlayerDataController.players;
-        //Spawn();
+        PlayerList = PlayerDataController.players;
+        Spawn();
     }
 
     //Spawns the players from the list and fills the remaining spots with bots
     private void Spawn() {
-        int count = PlayerList.Length;
+        int count = PlayerList.Count;
+        Debug.Log("PlayerList Count: " + count);
         for (int i = 0;i < count;i++)
         {
+            PlayerData newPlayerData = PlayerList[i];
             Player newPlayer = Instantiate(PlayerShip, SpawnList[i].transform.position, Quaternion.identity);
+            newPlayer.SetShipColour(newPlayerData.GetShipColor());        
         }
 
         //Checks remaining space, then spawns bots in remaining spawn points
@@ -35,7 +38,7 @@ public class SpawnPlayers : MonoBehaviour
             int botCount = 3 - count;
             for (int b = 0;b < botCount;b++)
             {
-                BoatFSM Bot = Instantiate(BotShip, SpawnList[b].transform.position, Quaternion.identity);
+                BoatFSM Bot = Instantiate(BotShip, SpawnList[b+1].transform.position, Quaternion.identity);
                 Bot.SetNone();
             }
         }
