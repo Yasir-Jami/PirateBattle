@@ -15,6 +15,9 @@ public class ColourChange : MonoBehaviour
     
     public Material Yellow;
 
+    public Material Purple;
+
+    public Material Pink;
 
 
     private Dictionary<string, Material> colourMaterials;
@@ -37,7 +40,9 @@ public class ColourChange : MonoBehaviour
         Red,
         Orange,
         Green,
-        Yellow
+        Yellow,
+        Purple,
+        Pink
     }
     void Start()
     {
@@ -81,6 +86,44 @@ public class ColourChange : MonoBehaviour
         }
     }
 
+    public void AlterColor(Color shipColor)
+    {
+        if (shipColor.r == 255 && shipColor.g == 0 && shipColor.b == 0)
+        {
+            SetColour("Red");
+        }
+
+        if (shipColor.r == 0 && shipColor.g == 255 && shipColor.b == 0)
+        {
+            SetColour("Green");
+        }
+
+        if (shipColor.r == 0 && shipColor.g == 0 && shipColor.b == 255)
+        {
+            SetColour("Blue");
+        }
+
+        if (shipColor.r == 255 && shipColor.g == 255 && shipColor.b == 0)
+        {
+            SetColour("Yellow");
+        }
+
+        if (shipColor.r == 255 && shipColor.g == 105 && shipColor.b == 0)
+        {
+            SetColour("Orange");
+        }
+
+        if (shipColor.r == 160 && shipColor.g == 32 && shipColor.b == 240)
+        {
+            SetColour("Purple");
+        }
+
+        if (shipColor.r == 253 && shipColor.g == 61 && shipColor.b == 181)
+        {
+            SetColour("Pink");
+        }
+    }
+
     private void Initialize()
     {
         // Initialize materials dictionary
@@ -92,6 +135,8 @@ public class ColourChange : MonoBehaviour
             { "Orange", Orange},
             { "Green", Green },
             { "Yellow", Yellow},
+            { "Purple", Purple},
+            { "Pink", Pink}
         };
     }
 }

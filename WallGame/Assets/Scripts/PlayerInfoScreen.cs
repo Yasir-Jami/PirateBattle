@@ -31,34 +31,15 @@ public class PlayerInfoScreen : MonoBehaviour
 
     public void UpdateColor()
     {
-        PlayerShipColor.GetComponent<Image>().color = PlayerData.GetShipColor();
+        //PlayerShipColor.GetComponent<Image>().color = PlayerData.GetShipColor();
         Color shipColor = PlayerData.GetShipColor();
-        //Debug.Log("R: " + shipColor.r + " G: " + shipColor.g + " B: " + shipColor.b);
+        Debug.Log("R: " + shipColor.r + " G: " + shipColor.g + " B: " + shipColor.b);
 
-        if (shipColor.r == 255 && shipColor.g == 0 && shipColor.b == 0)
-        {
-            Ship.SetColour("Red");
-        }
+        Ship.AlterColor(shipColor);
+        PlayerShipColor.GetComponent<Image>().material.color = shipColor;
+        Color test = PlayerShipColor.GetComponent<Image>().material.color;
+        Debug.Log(test.r + " " + test.g + " " + test.b);
 
-        if (shipColor.r == 0 && shipColor.g == 255 && shipColor.b == 0)
-        {
-            Ship.SetColour("Green");
-        }
-
-        if (shipColor.r == 0 && shipColor.g == 0 && shipColor.b == 255)
-        {
-            Ship.SetColour("Blue");
-        }
-
-        if (shipColor.r == 255 && shipColor.g == 255 && shipColor.b == 0)
-        {
-            Ship.SetColour("Yellow");
-        }
-
-        if (shipColor.r == 255 && shipColor.g == 165 && shipColor.b == 0)
-        {
-            Ship.SetColour("Orange");
-        }
     }
 
 }

@@ -170,30 +170,7 @@ public class Player : MonoBehaviour
 
     public void SetShipColour(Color shipColor)
     {
-        if (shipColor.r == 255 && shipColor.g == 0 && shipColor.b == 0)
-        {
-            Ship.SetColour("Red");
-        }
-
-        if (shipColor.r == 0 && shipColor.g == 255 && shipColor.b == 0)
-        {
-            Ship.SetColour("Green");
-        }
-
-        if (shipColor.r == 0 && shipColor.g == 0 && shipColor.b == 255)
-        {
-            Ship.SetColour("Blue");
-        }
-
-        if (shipColor.r == 255 && shipColor.g == 255 && shipColor.b == 0)
-        {
-            Ship.SetColour("Yellow");
-        }
-
-        if (shipColor.r == 255 && shipColor.g == 165 && shipColor.b == 0)
-        {
-            Ship.SetColour("Orange");
-        }
+        Ship.AlterColor(shipColor);
     }
 
     public void setShipName(string name)
