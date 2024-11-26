@@ -26,11 +26,13 @@ public class CannonballCollision : MonoBehaviour
         // Same behavior for hitting a player or bot
         if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
         {
-            // Check if it hits a player besides own ship
-            if (collision.gameObject.name != owner.name)
-            {
-                owner.GetComponent<Player>().AddScore(owner, 1);
-                destroyCannonball();
+            if (collision != null && owner != null) {
+                // Check if it hits a player besides own ship
+                if (collision.gameObject.name != owner.name)
+                {
+                    owner.GetComponent<Player>().AddScore(owner, 1);
+                    destroyCannonball();
+                }
             }
         }
 

@@ -19,11 +19,14 @@ public class GameController : MonoBehaviour
     public GameObject NPC;
     public BoatFSM BoatFSM;
 
+    public GameObject[] Players;
+
 
     // Start is called before the first frame update
     void Start()
     {
         NPCs = GameObject.FindGameObjectsWithTag("Bot");
+
         //Debug.Log(NPCs[0].GetComponent<BoatFSM>());
         PauseBots();
         GameStartScreen.SetActive(true);
@@ -39,6 +42,8 @@ public class GameController : MonoBehaviour
         //Debug.Log(GameStartScreen.activeSelf);
         //Debug.Log(GamePlayScreen.activeSelf);
         //Debug.Log(GameOverScreen.activeSelf);
+        NPCs = GameObject.FindGameObjectsWithTag("Bot");
+        Players = GameObject.FindGameObjectsWithTag("Player");
         if (GameStartScreen.activeSelf == true && GameStartScript.remaining == -2)
         {
             GameStartScreen.SetActive(false);
@@ -46,7 +51,7 @@ public class GameController : MonoBehaviour
             PrimaryGameScript.StartScript();
             PlayBots();
         }
-        if (GamePlayScreen.activeSelf == true && PrimaryGameScript.remaining == -2)
+        if ((GamePlayScreen.activeSelf == true && PrimaryGameScript.remaining == -2) || (GamePlayScreen.activeSelf == true && Players.Length == 0))
         {
             PauseBots();
             GamePlayScreen.SetActive(false);

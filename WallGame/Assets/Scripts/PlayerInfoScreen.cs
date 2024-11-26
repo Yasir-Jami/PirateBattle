@@ -19,8 +19,8 @@ public class PlayerInfoScreen : MonoBehaviour
     {
         PlayerTitle.text = "Player " + PlayerData.GetPlayerNum();
         PlayerShipTitle.text = PlayerData.GetShipName();
-        Debug.Log(PlayerData.GetShipName());
-        Debug.Log(PlayerData.GetShipColor());
+        //Debug.Log(PlayerData.GetShipName());
+        //Debug.Log(PlayerData.GetShipColor());
         UpdateColor();
     }
 
@@ -33,7 +33,7 @@ public class PlayerInfoScreen : MonoBehaviour
     {
         PlayerShipColor.GetComponent<Image>().color = PlayerData.GetShipColor();
         Color shipColor = PlayerData.GetShipColor();
-        Debug.Log("R: " + shipColor.r + " G: " + shipColor.g + " B: " + shipColor.b);
+        //Debug.Log("R: " + shipColor.r + " G: " + shipColor.g + " B: " + shipColor.b);
 
         if (shipColor.r == 255 && shipColor.g == 0 && shipColor.b == 0)
         {

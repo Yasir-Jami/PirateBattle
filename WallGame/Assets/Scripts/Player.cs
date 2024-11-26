@@ -23,15 +23,22 @@ public class Player : MonoBehaviour
     {
         this.health = 3;
         this.score = 0;
-        SmokeEffect.Stop();
-        FireEffect.Stop();
-        ExplosionEffect.Stop();
+        if (SmokeEffect != null)
+        {
+            SmokeEffect.Stop();
+        }
+        if (FireEffect != null) {
+            FireEffect.Stop();
+        }
+        if (ExplosionEffect != null) {
+            ExplosionEffect.Stop();
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        
     }
 
     public void AddScore(Player player, int score)
