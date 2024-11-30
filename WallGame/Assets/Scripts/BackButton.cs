@@ -8,6 +8,7 @@ using System;
 public class BackButton : MonoBehaviour
 {
     public GameObject HowToMenu;
+    public AudioSource audioSource; // Assign your AudioSource component
     private TapGesture gesture;
 
     // Start is called before the first frame update
@@ -32,20 +33,42 @@ public class BackButton : MonoBehaviour
         }
     }
 
-    public void HideHowToPanel()
+    
+     private void tappedHandler(object sender, EventArgs e)
     {
-        if (HowToMenu != null)
+        BBackButton();
+        //HideHowToPanel(); // You can call your Play function here or another action
+    }
+    private void BBackButton()
+    {
+        Debug.Log("BBackButton called");
+        if (audioSource != null && audioSource.clip != null)
         {
-            HowToMenu.SetActive(false);
+            audioSource.Play(); // Play the button sound
+            StartCoroutine(DelayedHidePanel(audioSource.clip.length)); // Wait for the audio to finish
         }
         else
         {
-            Debug.LogError("How To panel is not assigned!");
+            Debug.LogWarning("AudioSource or AudioClip is not assigned!");
+            HideHowToPanel(); // If no sound, hide panel immediately
         }
     }
-     private void tappedHandler(object sender, EventArgs e)
+    private IEnumerator DelayedHidePanel(float delay)
     {
-        HideHowToPanel(); // You can call your Play function here or another action
+        yield return new WaitForSeconds(delay); // Wait for the sound to finish playing
+        HideHowToPanel();
+    }
+
+    public void HideHowToPanel()
+    {
+       if (HowToMenu != null)
+       {
+            HowToMenu.SetActive(false);
+       }
+       else
+       {
+          Debug.LogError("How To panel is not assigned!");
+       }
     }
 }
     
