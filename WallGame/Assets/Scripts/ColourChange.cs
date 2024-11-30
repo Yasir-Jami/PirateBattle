@@ -17,7 +17,7 @@ public class ColourChange : MonoBehaviour
 
     public Material Purple;
 
-    public Material Pink;
+    public Material Magenta;
 
 
     private Dictionary<string, Material> colourMaterials;
@@ -42,7 +42,7 @@ public class ColourChange : MonoBehaviour
         Green,
         Yellow,
         Purple,
-        Pink
+        Magenta
     }
     void Start()
     {
@@ -120,7 +120,7 @@ public class ColourChange : MonoBehaviour
 
         if (shipColor.r == 253 && shipColor.g == 61 && shipColor.b == 181)
         {
-            SetColour("Pink");
+            SetColour("Magenta");
         }
     }
 
@@ -136,7 +136,7 @@ public class ColourChange : MonoBehaviour
             { "Green", Green },
             { "Yellow", Yellow},
             { "Purple", Purple},
-            { "Pink", Pink}
+            { "Magenta", Magenta}
         };
     }
 }

@@ -3,7 +3,19 @@ guid: 3783392cc4c857c478d19ad61db65f24
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - PlayerData: {instanceID: 0}
+  - PlayerTitle: {instanceID: 0}
+  - PlayerShipTitle: {instanceID: 0}
+  - PlayerShipColor: {instanceID: 0}
+  - Ship: {instanceID: 0}
+  - Blue: {fileID: 2100000, guid: fdc1aa7d62094ea48835e8552c5d9d93, type: 2}
+  - Red: {fileID: 2100000, guid: 26006a7f3621ef745a44fd8f7437d864, type: 2}
+  - Green: {fileID: 2100000, guid: ef625bbcd9e7c784da10d66f9a29ed3a, type: 2}
+  - Orange: {fileID: 2100000, guid: b290837cba3cb144d90c6444a0ef4710, type: 2}
+  - Yellow: {fileID: 2100000, guid: 3af85f89b33f80346b04bb3312bd63bd, type: 2}
+  - Purple: {fileID: 2100000, guid: 0ceba3281beaf9743acb7b03c24a5619, type: 2}
+  - Magenta: {fileID: 2100000, guid: fc96ad125bb77da45b78ebfc3fcd68fe, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

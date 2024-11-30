@@ -29313,7 +29313,7 @@ MonoBehaviour:
   Orange: {fileID: 2100000, guid: 715da944f460a4e68bf2fb9e5abd8cab, type: 2}
   Yellow: {fileID: 2100000, guid: d6e51646bd1464c7a8f19dccd8d8d1ff, type: 2}
   Purple: {fileID: 2100000, guid: 3dadd591c6d27f644960de544a76b1d4, type: 2}
-  Pink: {fileID: 2100000, guid: 11a18d003fa2de1449f47b2a66450cc1, type: 2}
+  Magenta: {fileID: 2100000, guid: 11a18d003fa2de1449f47b2a66450cc1, type: 2}
   ShipParts:
   - {fileID: 5340185253754888230}
   - {fileID: 1051818733356460327}

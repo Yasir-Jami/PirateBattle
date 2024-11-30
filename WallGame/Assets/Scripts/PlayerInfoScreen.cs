@@ -15,6 +15,14 @@ public class PlayerInfoScreen : MonoBehaviour
 
     [SerializeField] private ColourChange Ship;
 
+    public Material Blue;    
+    public Material Red;     
+    public Material Green; 
+    public Material Orange;
+    public Material Yellow;
+    public Material Purple;
+    public Material Magenta;
+
     public void UpdateData()
     {
         PlayerTitle.text = "Player " + PlayerData.GetPlayerNum();
@@ -36,9 +44,40 @@ public class PlayerInfoScreen : MonoBehaviour
         Debug.Log("R: " + shipColor.r + " G: " + shipColor.g + " B: " + shipColor.b);
 
         Ship.AlterColor(shipColor);
-        PlayerShipColor.GetComponent<Image>().material.color = shipColor;
-        Color test = PlayerShipColor.GetComponent<Image>().material.color;
-        Debug.Log(test.r + " " + test.g + " " + test.b);
+        if (shipColor.r == 255 && shipColor.g == 0 && shipColor.b == 0)
+        {
+            PlayerShipColor.GetComponent<Image>().material = Red;
+        }
+
+        if (shipColor.r == 0 && shipColor.g == 255 && shipColor.b == 0)
+        {
+            PlayerShipColor.GetComponent<Image>().material = Green;
+        }
+
+        if (shipColor.r == 0 && shipColor.g == 0 && shipColor.b == 255)
+        {
+            PlayerShipColor.GetComponent<Image>().material = Blue;
+        }
+
+        if (shipColor.r == 255 && shipColor.g == 255 && shipColor.b == 0)
+        {
+            PlayerShipColor.GetComponent<Image>().material = Yellow;
+        }
+
+        if (shipColor.r == 255 && shipColor.g == 105 && shipColor.b == 0)
+        {
+            PlayerShipColor.GetComponent<Image>().material = Orange;
+        }
+
+        if (shipColor.r == 160 && shipColor.g == 32 && shipColor.b == 240)
+        {
+            PlayerShipColor.GetComponent<Image>().material = Purple;
+        }
+
+        if (shipColor.r == 253 && shipColor.g == 61 && shipColor.b == 181)
+        {
+            PlayerShipColor.GetComponent<Image>().material = Magenta;
+        }
 
     }
 
