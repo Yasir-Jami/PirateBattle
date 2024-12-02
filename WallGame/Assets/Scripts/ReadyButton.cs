@@ -8,9 +8,27 @@ public class ReadyButton : MonoBehaviour
 {
     private TapGesture gesture;
     [SerializeField] private PlayersData Game;
+    [SerializeField] private AudioSource buttonSound; // Reference to the button sound
+    [SerializeField] private float delayBeforeSceneLoad = 1.0f; // Delay duration
     public void Play()
     {
-        Game.LoadGame();
+        StartCoroutine(PlaySoundAndLoadGame()); ;
+    }
+
+    private IEnumerator PlaySoundAndLoadGame()
+    {
+        if (buttonSound != null)
+        {
+            buttonSound.Play(); // Play the sound
+            yield return new WaitForSeconds(buttonSound.clip.length); // Wait for the sound to finish
+        }
+        else
+        {
+            Debug.LogWarning("Button sound not assigned!");
+            yield return new WaitForSeconds(delayBeforeSceneLoad); // Default delay if no sound is assigned
+        }
+
+        Game.LoadGame(); // Proceed to the next scene
     }
 
     private void OnEnable()
