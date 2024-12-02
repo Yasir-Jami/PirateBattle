@@ -3,7 +3,8 @@ using TouchScript.Gestures.TransformGestures;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed = 0.5f; // Speed at which the object moves
+    [Header("Movement Settings")]
+    public float moveSpeed = 5f; // Speed at which the object moves
     private Vector3 targetPosition; // The position we want the ship to move to
     private TransformGesture transformGesture; // Gesture component that handles drag input
     private bool isDragging = false; // Flag to indicate if the object is being dragged
@@ -95,12 +96,8 @@ public class PlayerMovement : MonoBehaviour
 
     void stopShip(Rigidbody rb)
     {
-        /*
-        Vector3 newVelocity = Vector3.zero;
-        rb.AddForce(newVelocity - rb.velocity, ForceMode.VelocityChange);
-        */
-        //UnityEngine.Debug.Log("Current velocity after slowing: " + rb.velocity);
-        moveToTarget = false; //stop movement when target is reached
+        rb.velocity = Vector3.zero; // Reset the velocity
+        moveToTarget = false;       // Disable movement flag
     }
 
     void OnCollisionEnter(Collision collision)
@@ -139,38 +136,28 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Ship movement logic
-        if (moveToTarget && !isDragging)
+        else if (moveToTarget && !isDragging)
         {
-            //create the moveTargert position to tell object where it should move
-            //vector3 - data for 3d postion for x,y,z, create a new instance with target xz,TRANSFORM Y to keep it from going up and down
+            
+
             Vector3 moveTarget = new Vector3(targetPosition.x, transform.position.y, targetPosition.z);
-            //transform is current position, Lerp (liner interpolation) moves object from transform to target
-            //time.delta creates a consistent smooth speed
-            //transform.position = Vector3.Lerp(transform.position, moveTarget, moveSpeed * Time.deltaTime);
+            Vector3 direction = (moveTarget - transform.position).normalized;
 
-            // Weight-independent application of force - slow to move
-            rb.AddForce((moveTarget - transform.position).normalized * moveSpeed, ForceMode.VelocityChange);
-            
-            /*
-            Alternate method of movement using Rigidbody.MovePosition 
-            - Moves more instantaneously than Rigidbody.AddForce but sometimes does not move forward as intended
-            
-            UnityEngine.Debug.Log("Current target: " + moveTarget);
-            UnityEngine.Debug.Log("Current forward: " + transform.forward);
-            moveTarget = Vector3.Scale(moveTarget, transform.forward) * moveSpeed * Time.fixedDeltaTime; 
-            UnityEngine.Debug.Log("New target after transform.forward multiplication: " + moveTarget);
-            rb.MovePosition(transform.position + moveTarget); // Move from current position to moveTarget position
-            */
+            float distance = Vector3.Distance(transform.position, moveTarget);
 
-            // UnityEngine.Debug.Log("Current position:" + transform.position + "\nTarget position: " + targetPosition);
-            // UnityEngine.Debug.Log("Current velocity: " + rb.velocity);
-            //stop adding force once the object reaches the approximate target position
-            if (Vector3.Distance(transform.position, moveTarget) < 100.0f)
+            if (distance > 1.0f)
             {
-                stopShip(rb);
+                Vector3 newPosition = Vector3.MoveTowards(transform.position, moveTarget, moveSpeed * Time.deltaTime);
+                rb.MovePosition(newPosition);
+                Debug.Log($"Current Position: {transform.position}, Target Position: {targetPosition}");
+                Debug.Log($"Move To Target: {moveToTarget}, Velocity: {rb.velocity}");
+            }
+            else
+            {
+                stopShip(rb); // Stop when close to the target
             }
 
+                }
         }
-    }
 }
 
