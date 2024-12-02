@@ -6,6 +6,9 @@ using UnityEngine.SceneManagement;
 
 public class GameOverScript : MonoBehaviour
 {
+    [SerializeField] private Scoreboard scoreboard;
+    
+    //Variables for timer
     [SerializeField] Image circle;
     public int duration;
     public int remaining;

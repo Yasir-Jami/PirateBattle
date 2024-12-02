@@ -16,7 +16,6 @@ public class GameController : MonoBehaviour
 
     //Declares NPC and List of NPCs in game
     public GameObject[] NPCs;
-    public GameObject NPC;
     public BoatFSM BoatFSM;
 
     public GameObject[] Players;
@@ -73,5 +72,19 @@ public class GameController : MonoBehaviour
         {
             NPCs[b].GetComponent<BoatFSM>().SetPatrol();
         }
+    }
+
+    private void updateScores()
+    {
+        for (int p = 0;p < Players.Length;p++)
+        {
+            Player targetPlayer = Players[p].GetComponent<Player>();
+
+        }
+    }
+
+    private void DisplayScores()
+    {
+
     }
 }

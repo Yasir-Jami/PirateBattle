@@ -9,19 +9,13 @@ public class BoatFSM : FSM
         None,
         Entry,
         Patrol,
-        Chase,
-        Attack,
+        Ram,
+        Idle,
         Dead,
     }
 
     //Current state that the NPC is reaching
     public FSMState curState = FSMState.None;
-
-    //Speed of the boat
-    private float curSpeed = 60.0f;
-
-    //Boat Rotation Speed
-    private float curRotSpeed = 2.0f;
 
     //Cannonball
     public GameObject CannonBall;
@@ -29,6 +23,7 @@ public class BoatFSM : FSM
     public Transform RightCannonPoint;
     public float shotForce = 300.0f;
 
+    //Shooting Values
     private float cooldown = 5.0f;
     private float curCooldown;
     private bool firedRecently = false;
@@ -45,7 +40,7 @@ public class BoatFSM : FSM
     private Transform playerTransform;
     private GameObject[] PlayerList;
 
-    //Next destination position of the NPC Tank
+    //Next destination position of the NPC Boat
     private Vector3 destPos;
     private Vector3 entryPos;
 
@@ -58,11 +53,12 @@ public class BoatFSM : FSM
     public float elapsedTime = 0.0f;
 
     // Patrolling Radius
-    public float patrollingRadius = 100.0f;
-    public float attackRadius = 200.0f;
+    public float patrollingRadius = 50.0f;
+    public float RamRadius = 150.0f;
     public float playerNearRadius = 300.0f;
 
     private NavMeshAgent navAgent;
+    private int delayTime = 0;
 
     //Sets the state of the object to None
     public void SetNone() {
@@ -128,11 +124,11 @@ public class BoatFSM : FSM
             case FSMState.Patrol:
                 UpdatePatrolState();
                 break;
-            case FSMState.Chase:
-                UpdateChaseState();
+            case FSMState.Ram:
+                UpdateRamState();
                 break;
-            case FSMState.Attack:
-                UpdateAttackState();
+            case FSMState.Idle:
+                UpdateIdleState();
                 break;
             case FSMState.Dead:
                 UpdateDeadState();
@@ -141,7 +137,7 @@ public class BoatFSM : FSM
 
         //Get the list of players
         PlayerList = GameObject.FindGameObjectsWithTag("Player");
-        if (PlayerList.Length == 0)
+        if (PlayerList.Length == 0 || playerTransform == null)
         {
             curState = FSMState.None;
         }
@@ -156,24 +152,19 @@ public class BoatFSM : FSM
 
         //Debug.Log(Vector3.Distance(transform.position, entryPos));
 
+        navAgent.destination = entryPos;
+
         //Check if point is reached
         if (Vector3.Distance(transform.position, entryPos) <= 20) {
             curState = FSMState.Patrol;
         }
-
-        //Rotate to the target point
-        Quaternion targetRotation = Quaternion.LookRotation(entryPos - transform.position);
-        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * curRotSpeed);
-
-        //Go Forward
-        transform.Translate(Vector3.forward * Time.deltaTime * curSpeed);
 
     }
 
     /// Patrol state
     protected void UpdatePatrolState() {
 
-        Debug.Log("NavAgent: " + navAgent);
+        //Debug.Log("NavAgent: " + navAgent);
         navAgent.destination = destPos;
 
         //Find another random patrol point if the current point is reached
@@ -187,29 +178,17 @@ public class BoatFSM : FSM
             if (PlayerList[p] != null)
             {
                 Transform targetTransform = PlayerList[p].transform;
-                if (Vector3.Distance(transform.position, targetTransform.position) <= playerNearRadius) {
-                    print("Switch to Chase Position");
+                //Debug.Log("Target: " + targetTransform.position);
+                if (Vector3.Distance(transform.position, targetTransform.position) <= RamRadius) {
+                    print("Switch to Ram Position");
+                    //Time.timeScale = 0;
                     //playerTransform.position = targetTransform.position;
-                    curState = FSMState.Chase;
+                    curState = FSMState.Ram;
                 }
             }
         }
 
-        //Check the distance with player ship
-        //When the distance is near, transition to chase state
-        //else if (Vector3.Distance(transform.position, playerTransform.position) <= playerNearRadius) {
-        //    print("Switch to Chase Position");
-        //    curState = FSMState.Chase;
-        //}
-
-        //Rotate to the target point
-        //Quaternion targetRotation = Quaternion.LookRotation(destPos - transform.position);
-        //transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * curRotSpeed);
-
-        //Go Forward
-        //transform.Translate(Vector3.forward * Time.deltaTime * curSpeed);
-
-        //Initiate interval firing
+        //Initiate interval firing if not doing so already
         if (!isShooting)
         {
             InvokeRepeating("FireCannons", 3f, shootRate);
@@ -219,57 +198,36 @@ public class BoatFSM : FSM
     }
 
     /// Chase state
-    protected void UpdateChaseState() {
+    protected void UpdateRamState() {
         if (isShooting) {
             DisableFiring();
         }
 
+        if (playerTransform == null)
+        {
+            curState = FSMState.Patrol;
+        }
         //Set the target position as the player position
         destPos = playerTransform.position;
 
         //Check the distance with player boat
-        //When the distance is near, transition to attack state
         float dist = Vector3.Distance(transform.position, playerTransform.position);
-        if (dist <= attackRadius) {
-            curState = FSMState.Attack;
-        }
+
         //Go back to patrol if player gets too far
-        else if (dist >= playerNearRadius) {
+        if (dist > RamRadius) {
             curState = FSMState.Patrol;
         }
-
-        //Go Forward
-        //transform.Translate(Vector3.forward * Time.deltaTime * curSpeed);
     }
 
-    /// Attack state
-    protected void UpdateAttackState() {
-        //Set the target position as the player position
-        if (playerTransform == null) {
-            SetNone();
+    protected void UpdateIdleState() {
+        if (delayTime <= 0) {
+            ActivateDelay(5);
+        }
+        if (delayTime <= 0) {
+            curState = FSMState.Patrol;
         }
         else {
-            destPos = playerTransform.position;
-        
-            Vector3 frontVector = Vector3.forward;
-
-            //Check the distance with the player boat
-            float dist = Vector3.Distance(transform.position, playerTransform.position);
-            if (dist >= attackRadius && dist < playerNearRadius) {
-                // Rotate target point
-                // The rotation is only around the vertical axis of the boat.
-                Quaternion targetRotation = Quaternion.FromToRotation(frontVector, destPos - transform.position);
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * curRotSpeed);
-
-                //Go Forward
-                transform.Translate(Vector3.forward * Time.deltaTime * curSpeed);
-
-                curState = FSMState.Attack;
-            }
-            //Transition to patrol if the boat gets too far
-            else if (dist >= playerNearRadius) {
-                curState = FSMState.Patrol;
-            }
+            curState = FSMState.Idle;
         }
     }
 
@@ -302,8 +260,7 @@ public class BoatFSM : FSM
         Destroy(leftCannonball, 1f);
     }
 
-    /// Check the collision with the bullet
-    /// <param name="collision"></param>
+    //Checks collision of cannonball
     void OnCollisionEnter(Collision collision) {
         //Reduce health
         if (collision.gameObject.tag == "Bullet")
@@ -343,7 +300,7 @@ public class BoatFSM : FSM
                 entryPos = entryList[p].transform.position;
                 closest = dist;
             }
-            Debug.Log("Distance: " + dist);
+            //Debug.Log("Distance: " + dist);
         }
     }
 
@@ -359,17 +316,40 @@ public class BoatFSM : FSM
         return false;
     }
 
+    /// Checks for player positions
     protected void checkPlayers()
     {
+        float closest = Vector3.Distance(transform.position, playerTransform.position);
         for (int p = 0;p < PlayerList.Length;p++)
         {
             Transform targetTransform = PlayerList[p].transform;
+            float dist = Vector3.Distance(transform.position, targetTransform.position);
+            if (dist <= closest) {
+                entryPos = targetTransform.position;
+                closest = dist;
+            }
         }
     }
 
     public void Activate()
     {
         Initialize();
+    }
+
+    private void ActivateDelay(int delay)
+    {
+        delayTime = delay;
+        StartCoroutine(UpdateDelay());
+    }
+
+    private IEnumerator UpdateDelay()
+    {
+        while (delayTime >= 0)
+        {
+            delayTime--;
+            yield return new WaitForSeconds(1f);
+        }
+
     }
 
 }

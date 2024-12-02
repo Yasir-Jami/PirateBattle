@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class PlayersData : MonoBehaviour
 {
-    private List<string> ShipNames = new List<string> {"The Creaking Galleon", "The Raging Shark", "The Tardy Guppy", "The Groggy Barge"};
+    private List<string> ShipNames = new List<string> {"The Creaking Galleon", "The Raging Shark", "The Tardy Guppy", "The Groggy Barge", "The Ghostly Brig"};
     private List<Color> ShipColors = new List<Color> {new Color(255,0,0), new Color(0,255,0), new Color(0,0,255), new Color(255,255,0), new Color(255, 105, 0), new Color(160, 32, 240), new Color(253, 61, 181)};
     private List<PlayerData> PlayersInfo = new List<PlayerData>();
 
@@ -14,16 +14,15 @@ public class PlayersData : MonoBehaviour
     [SerializeField] public PlayerData Player2;
     [SerializeField] public PlayerData Player3;
 
+    //Variables for timer
+    private int timerTime;
+    [SerializeField] private int startTime;
+
     // Start is called before the first frame update
     void Start()
     {
         GiveValues(1);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        ActivateTimer(startTime);
     }
 
     public List<PlayerData> GetPlayersInfo()
@@ -106,6 +105,25 @@ public class PlayersData : MonoBehaviour
         }
         PlayerDataController.players = PlayersInfo;
         SceneManager.LoadScene("MainScene");
+    }
+
+    private void ActivateTimer(int startTime)
+    {
+        timerTime = startTime;
+        StartCoroutine(UpdateTimer());
+    }
+
+    private IEnumerator UpdateTimer()
+    {
+        while (timerTime >= 0)
+        {
+            timerTime--;
+            yield return new WaitForSeconds(1f);
+        }
+
+        //When timer ends, it returns to main menu
+        SceneManager.LoadScene("MainMenu");
+
     }
 
 }

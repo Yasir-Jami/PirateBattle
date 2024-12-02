@@ -4,29 +4,47 @@ using UnityEngine;
 
 public class Scoreboard : MonoBehaviour
 {
-    public Player player1;
-    public Player player2;
-    public Player player3;
+    private GameObject[] Players;
+    private List<PlayerData> PlayerList = new List<PlayerData>();
 
-    // Start is called before the first frame update
-    void Start()
+    public PlayerStats player1;
+    public PlayerStats player2;
+    public PlayerStats player3;
+    public PlayerStats[] playerStats;
+
+    [SerializeField] public GameObject player1Display;
+    [SerializeField] public GameObject player2Display;
+    [SerializeField] public GameObject player3Display;
+    public GameObject[] playerDisplays;
+
+    public void Start()
     {
-        // Draw text
+        playerStats = new PlayerStats[] {player1, player2, player3};
+        playerDisplays = new GameObject[] {player1Display, player2Display, player3Display};
+        PlayerList = PlayerDataController.players;
+        Debug.Log(PlayerList.Count);
+        Initialize();
     }
 
-    // Update is called once per frame
-    void Update()
+    // Displays stats of a player
+    public void displayStats(int index)
     {
-        displayScore();
+        Debug.Log("Player: " + playerStats[index]);
+        if (playerStats[index] != null)
+        {
+            playerDisplays[index].SetActive(true);
+            PlayerStatsDisplay target = playerDisplays[index].GetComponent<PlayerStatsDisplay>();
+            target.setPlayer(playerStats[index]);
+            target.loadStats();
+        }
     }
 
-    // Display current score of all players
-    void displayScore()
+    public void Initialize()
     {
-        /*
-        player1text = player1.score;
-        player2text = player2.score;
-        player3text = player3.score;
-        */
+        for (int d = 0;d < PlayerList.Count;d++) {
+            PlayerData target = PlayerList[d];
+            playerStats[d] = new PlayerStats(target.GetPlayerNum(), target.GetShipName(), target.GetShipColor());
+            displayStats(d);
+        }
     }
 }

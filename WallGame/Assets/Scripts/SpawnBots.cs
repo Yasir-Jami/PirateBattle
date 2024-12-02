@@ -67,9 +67,10 @@ public class SpawnBots : MonoBehaviour
 
     void Spawn()
     {
-       // Gets the random spawn point and spawns the bot at that point
+        // Gets the random spawn point and spawns the bot at that point
         int index = Random.Range(0, 5);
         Vector3 checkPoint = spawnList[index].transform.position;
+
         //Error Check
         if (lastSpawn == null) {
             lastSpawn = checkPoint;
@@ -85,7 +86,8 @@ public class SpawnBots : MonoBehaviour
             }
             lastSpawn = checkPoint;
         }
-        BoatFSM Bot = Instantiate(BotShip, spawnList[index].transform.position, Quaternion.identity); 
+        int yRotation = GetRotation(spawnList[index].transform.position);
+        BoatFSM Bot = Instantiate(BotShip, spawnList[index].transform.position, Quaternion.Euler(0, yRotation, 0)); 
         Bot.SetEntry();
     }
 
@@ -94,5 +96,29 @@ public class SpawnBots : MonoBehaviour
     {
         botList = GameObject.FindGameObjectsWithTag("Bot");
         botCount = botList.Length;
+    }
+
+    private int GetRotation(Vector3 targetPos)
+    {
+        int rotation = 0;
+
+        if (targetPos.x == 525) 
+        {
+            rotation = 0;
+        }
+        else if (targetPos.x == -350) 
+        {
+            rotation = 0;
+        }
+        else if (targetPos.x == 225 || targetPos.x == 800) 
+        {
+            rotation = 180;
+        }
+        else if (targetPos.x == 1200) 
+        {
+            rotation = -90;
+        }
+
+        return rotation;
     }
 }
