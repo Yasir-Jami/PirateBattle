@@ -21,27 +21,24 @@ public class BoatFSM : FSM
     public GameObject CannonBall;
     public Transform LeftCannonPoint;
     public Transform RightCannonPoint;
-    public float shotForce = 300.0f;
+    public float shotForce = 100.0f;
 
     //Shooting Values
     private float cooldown = 5.0f;
     private float curCooldown;
-    private bool firedRecently = false;
     private bool isShooting = false;
 
     //Whether the NPC is destroyed or not
     private bool bDead = false;
-    private int health = 99;
-
-    // We overwrite the deprecated built-in `rigidbody` variable.
-    new private Rigidbody rigidbody;
+    private int health = 3;
 
     //Player Transform
     private Transform playerTransform;
     private GameObject[] PlayerList;
 
     //Next destination position of the NPC Boat
-    private Vector3 destPos;
+    private Vector3 playerPos;
+    private Vector3 patrolPos;
     private Vector3 entryPos;
 
     //List of points for patrolling, spawning
@@ -50,19 +47,22 @@ public class BoatFSM : FSM
 
     //Cannonball shooting rate
     public float shootRate = 5.0f;
-    public float elapsedTime = 0.0f;
 
     // Patrolling Radius
-    public float patrollingRadius = 50.0f;
+    public float patrollingRadius = 20.0f;
     public float RamRadius = 150.0f;
-    public float playerNearRadius = 300.0f;
 
     private NavMeshAgent navAgent;
-    private int delayTime = 0;
+    [SerializeField] int boatSpeed;
+
+    public int startDelayTime = 5;
+    public int delayTime = 0;
+    public bool isDelay = false;
 
     //Sets the state of the object to None
     public void SetNone() {
         curState = FSMState.None;
+        navAgent.speed = 0;
     }
 
     //Sets the state of the object to Patrol
@@ -107,12 +107,6 @@ public class BoatFSM : FSM
             playerTransform = objPlayer.transform;
         }
 
-        // Get the rigidbody
-        rigidbody = GetComponent<Rigidbody>();
-
-         if (!playerTransform)
-            print("Player doesn't exist. Please add one with Tag named 'Player'");
-
     }
 
     //Update each frame
@@ -140,6 +134,7 @@ public class BoatFSM : FSM
         if (PlayerList.Length == 0 || playerTransform == null)
         {
             curState = FSMState.None;
+            navAgent.speed = 0;
         }
 
         //Go to dead state is no health left
@@ -153,6 +148,7 @@ public class BoatFSM : FSM
         //Debug.Log(Vector3.Distance(transform.position, entryPos));
 
         navAgent.destination = entryPos;
+        navAgent.speed = boatSpeed;
 
         //Check if point is reached
         if (Vector3.Distance(transform.position, entryPos) <= 20) {
@@ -165,10 +161,11 @@ public class BoatFSM : FSM
     protected void UpdatePatrolState() {
 
         //Debug.Log("NavAgent: " + navAgent);
-        navAgent.destination = destPos;
+        navAgent.destination = patrolPos;
+        navAgent.speed = boatSpeed;
 
         //Find another random patrol point if the current point is reached
-         if (Vector3.Distance(transform.position, destPos) <= patrollingRadius) {
+         if (Vector3.Distance(transform.position, patrolPos) <= patrollingRadius) {
             print("Reached the destination point\ncalculating the next point");
             FindNextPoint();
         }
@@ -207,8 +204,11 @@ public class BoatFSM : FSM
         {
             curState = FSMState.Patrol;
         }
-        //Set the target position as the player position
-        destPos = playerTransform.position;
+        else {
+            //Set the target position as the player position
+            playerPos = playerTransform.position;
+            navAgent.destination = playerPos;
+        }
 
         //Check the distance with player boat
         float dist = Vector3.Distance(transform.position, playerTransform.position);
@@ -220,15 +220,17 @@ public class BoatFSM : FSM
     }
 
     protected void UpdateIdleState() {
-        if (delayTime <= 0) {
-            ActivateDelay(5);
+        navAgent.speed = 0;
+        if (delayTime <= 0 && isDelay == false) {
+            ActivateDelay(startDelayTime, true);
         }
-        if (delayTime <= 0) {
+        else if (delayTime <= 0 && isDelay == true) {
             curState = FSMState.Patrol;
+            navAgent.speed = boatSpeed;
+            isDelay = false;
+            return;
         }
-        else {
-            curState = FSMState.Idle;
-        }
+        curState = FSMState.Idle;
     }
 
     /// Dead state
@@ -251,6 +253,10 @@ public class BoatFSM : FSM
         GameObject rightCannonball = Instantiate(CannonBall, RightCannonPoint.transform.position, Quaternion.identity) as GameObject;
         GameObject leftCannonball = Instantiate(CannonBall, LeftCannonPoint.transform.position, Quaternion.identity) as GameObject;
 
+        // Set owner of cannonballs
+        rightCannonball.GetComponent<BotCBallCollision>().owner = this;
+        leftCannonball.GetComponent<BotCBallCollision>().owner = this;
+
         // Shoot cannonballs
         rightCannonball.GetComponent<Rigidbody>().velocity = transform.right * -shotForce;
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
@@ -262,10 +268,15 @@ public class BoatFSM : FSM
 
     //Checks collision of cannonball
     void OnCollisionEnter(Collision collision) {
+        
         //Reduce health
         if (collision.gameObject.tag == "Bullet")
             //health -= collision.gameObject.GetComponent<Cannonball>().damage;
-            health -= 33;
+            health -= 1;
+        if (collision.gameObject.tag == "Player")
+        {
+            curState = FSMState.Idle;
+        }
     }
 
     /// Find the next semi-random patrol point
@@ -275,13 +286,13 @@ public class BoatFSM : FSM
         float rndRadius = 10.0f;
 
         Vector3 rndPosition = Vector3.zero;
-        destPos = pointList[rndIndex].transform.position + rndPosition;
+        patrolPos = pointList[rndIndex].transform.position + rndPosition;
 
         //Check Range
         //Prevent to decide the random point as the same as before
-        if (IsInCurrentRange(destPos)) {
+        if (IsInCurrentRange(patrolPos)) {
             rndPosition = new Vector3(Random.Range(-rndRadius, rndRadius), 0.0f, Random.Range(-rndRadius, rndRadius));
-            destPos = pointList[rndIndex].transform.position + rndPosition;
+            patrolPos = pointList[rndIndex].transform.position + rndPosition;
         }
 
     }
@@ -325,20 +336,22 @@ public class BoatFSM : FSM
             Transform targetTransform = PlayerList[p].transform;
             float dist = Vector3.Distance(transform.position, targetTransform.position);
             if (dist <= closest) {
-                entryPos = targetTransform.position;
+                playerPos = targetTransform.position;
                 closest = dist;
             }
         }
     }
 
+    //Calls initialize method
     public void Activate()
     {
         Initialize();
     }
 
-    private void ActivateDelay(int delay)
+    private void ActivateDelay(int delay, bool status)
     {
         delayTime = delay;
+        isDelay = status;
         StartCoroutine(UpdateDelay());
     }
 

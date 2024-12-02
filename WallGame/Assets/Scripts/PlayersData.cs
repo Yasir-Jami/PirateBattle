@@ -38,8 +38,9 @@ public class PlayersData : MonoBehaviour
     public string SwapName(string NameToSwap, int code) 
     {
         if (code == 0) {
+            Debug.Log("ShipName: " + ShipNames[ShipNames.Count-1]);
             string newName = ShipNames[ShipNames.Count-1];
-            Debug.Log(newName);
+            Debug.Log("New name: " + newName);
             ShipNames.Insert(0, NameToSwap);
             ShipNames.RemoveAt(ShipNames.Count-1);
             return newName;
@@ -123,6 +124,7 @@ public class PlayersData : MonoBehaviour
 
         //When timer ends, it returns to main menu
         SceneManager.LoadScene("MainMenu");
+        //LoadGame();
 
     }
 

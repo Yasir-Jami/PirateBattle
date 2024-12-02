@@ -195,15 +195,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   curState: 0
-  CannonBall: {fileID: 2812975398061738519, guid: a1f8a4812d3da4f11a2bde3627cb026b, type: 3}
+  CannonBall: {fileID: 1348721525736907660, guid: 21c8d0178536094478c37eda3edc2b97, type: 3}
   LeftCannonPoint: {fileID: 4039028106727552545}
   RightCannonPoint: {fileID: 1497451283166935301}
   shotForce: 75
   shootRate: 5
-  elapsedTime: 0
   patrollingRadius: 100
-  attackRadius: 200
-  playerNearRadius: 300
+  RamRadius: 150
+  boatSpeed: 35
+  startDelayTime: 5
+  delayTime: 0
+  isDelay: 0
 --- !u!54 &2279263958264696352
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -212,9 +214,9 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5596455268225142608}
   serializedVersion: 4
-  m_Mass: 10000
+  m_Mass: 20
   m_Drag: 0
-  m_AngularDrag: 1
+  m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -252,7 +254,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 5596455268225142608}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 1
+  m_Radius: 4
   m_Speed: 35
   m_Acceleration: 10
   avoidancePriority: 50
@@ -272,7 +274,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5596455268225142608}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4c8f3cb0a9f832545af3854b17430a30, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
