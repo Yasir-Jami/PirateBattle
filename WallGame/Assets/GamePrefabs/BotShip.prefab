@@ -163,9 +163,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7964313685815616519}
-    - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7114727190695013928}
   m_SourcePrefab: {fileID: 100100000, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
 --- !u!4 &1497451283166935301 stripped
 Transform:
@@ -198,7 +195,9 @@ MonoBehaviour:
   CannonBall: {fileID: 1348721525736907660, guid: 21c8d0178536094478c37eda3edc2b97, type: 3}
   LeftCannonPoint: {fileID: 4039028106727552545}
   RightCannonPoint: {fileID: 1497451283166935301}
-  shotForce: 75
+  shotForce: 200
+  health: 3
+  isInvincible: 0
   shootRate: 5
   patrollingRadius: 100
   RamRadius: 150
@@ -206,6 +205,10 @@ MonoBehaviour:
   startDelayTime: 5
   delayTime: 0
   isDelay: 0
+  SmokeEffect: {fileID: 6486814269243722886, guid: 3af31439d1bfe3149bcf55b2072f1dad, type: 3}
+  FireEffect: {fileID: 1510389819710942847, guid: 86739bfb93c640b48afa15eb52c1c00e, type: 3}
+  ExplosionEffect: {fileID: 1184073226191049793, guid: 87d8095608c54274ca678049b92d8efe, type: 3}
+  Ship: {fileID: 8452028989232359547}
 --- !u!54 &2279263958264696352
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -214,7 +217,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5596455268225142608}
   serializedVersion: 4
-  m_Mass: 20
+  m_Mass: 100
   m_Drag: 0
   m_AngularDrag: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -289,22 +292,6 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!208 &7114727190695013928
-NavMeshObstacle:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5596455268225142608}
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Shape: 1
-  m_Extents: {x: 1.5, y: 2.5, z: 4.5}
-  m_MoveThreshold: 0.1
-  m_Carve: 0
-  m_CarveOnlyStationary: 1
-  m_Center: {x: 0, y: 3, z: 0.5}
-  m_TimeToStationary: 0.5
 --- !u!114 &8452028989232359547 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6882271877635047274, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}

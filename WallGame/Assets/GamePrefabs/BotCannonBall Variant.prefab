@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BotCannonBall Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 5142593100146234419, guid: 67f1ba86a8401ad47900c06fdfd0d87b, type: 3}
+      propertyPath: m_TagString
+      value: BotCannonBall
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

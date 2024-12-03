@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -30,9 +32,11 @@ public class BoatFSM : FSM
 
     //Whether the NPC is destroyed or not
     private bool bDead = false;
-    private int health = 3;
+    public int health = 3;
+    public bool isInvincible = false; // Tracks if the ship is invincible
+    private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
 
-    //Player Transform
+    //Player Transform, list of Players
     private Transform playerTransform;
     private GameObject[] PlayerList;
 
@@ -59,10 +63,18 @@ public class BoatFSM : FSM
     public int delayTime = 0;
     public bool isDelay = false;
 
+    //Particle Effects
+    public ParticleSystem SmokeEffect;
+    public ParticleSystem FireEffect; 
+    public ParticleSystem ExplosionEffect;
+
+    [SerializeField] private ColourChange Ship;
+
     //Sets the state of the object to None
     public void SetNone() {
         curState = FSMState.None;
         navAgent.speed = 0;
+        DisableFiring();
     }
 
     //Sets the state of the object to Patrol
@@ -78,6 +90,18 @@ public class BoatFSM : FSM
 
     //Initialize the Finite state machine for the NPC tank
     protected override void Initialize() {
+
+        //Stops all effects
+        if (SmokeEffect != null)
+        {
+            SmokeEffect.Stop();
+        }
+        if (FireEffect != null) {
+            FireEffect.Stop();
+        }
+        if (ExplosionEffect != null) {
+            ExplosionEffect.Stop();
+        }
 
         //Get the list of patrol points
         pointList = GameObject.FindGameObjectsWithTag("PatrolPoint");
@@ -208,14 +232,14 @@ public class BoatFSM : FSM
             //Set the target position as the player position
             playerPos = playerTransform.position;
             navAgent.destination = playerPos;
-        }
+        
+            //Check the distance with player boat
+            float dist = Vector3.Distance(transform.position, playerTransform.position);
 
-        //Check the distance with player boat
-        float dist = Vector3.Distance(transform.position, playerTransform.position);
-
-        //Go back to patrol if player gets too far
-        if (dist > RamRadius) {
-            curState = FSMState.Patrol;
+            //Go back to patrol if player gets too far
+            if (dist > RamRadius) {
+                curState = FSMState.Patrol;
+            }
         }
     }
 
@@ -239,6 +263,9 @@ public class BoatFSM : FSM
         if (!bDead) {
             bDead = true;
         }
+        navAgent.speed = 0;
+        // Start sinking animation and destroy the ship after it
+        StartCoroutine(SinkAndDestroy());
     }
 
     private void DisableFiring()
@@ -266,20 +293,7 @@ public class BoatFSM : FSM
         Destroy(leftCannonball, 1f);
     }
 
-    //Checks collision of cannonball
-    void OnCollisionEnter(Collision collision) {
-        
-        //Reduce health
-        if (collision.gameObject.tag == "Bullet")
-            //health -= collision.gameObject.GetComponent<Cannonball>().damage;
-            health -= 1;
-        if (collision.gameObject.tag == "Player")
-        {
-            curState = FSMState.Idle;
-        }
-    }
-
-    /// Find the next semi-random patrol point
+    /// Find the next patrol point
     protected void FindNextPoint() {
         print("Finding next point");
         int rndIndex = Random.Range(0, pointList.Length);
@@ -362,7 +376,165 @@ public class BoatFSM : FSM
             delayTime--;
             yield return new WaitForSeconds(1f);
         }
+    }
 
+    public void TakeDamage(int health)
+    {
+        // Check if the ship is invincible; if so, ignore the damage
+        if (isInvincible) return;
+
+        this.health -= 1;
+        //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
+
+        // Start the invincibility period
+        //StartCoroutine(InvincibilityCooldown());
+
+        if (this.health == 2)
+        {
+            //UnityEngine.Debug.Log("Playing smoke effect");
+            SmokeEffect.Play();
+            StartCoroutine(InvincibilityCooldown());
+        }
+
+        if (this.health == 1)
+        {
+            //UnityEngine.Debug.Log("Playing fire effect");
+            FireEffect.Play();
+            StartCoroutine(InvincibilityCooldown());
+        }
+        
+        if (this.health <= 0) {
+            FireEffect.Stop();
+            SmokeEffect.Stop();
+            ExplosionEffect.Play();
+            
+            // Start sinking animation and destroy the ship after it
+            StartCoroutine(SinkAndDestroy());
+        }
+    }
+
+    private IEnumerator InvincibilityCooldown()
+    {
+        isInvincible = true;
+        yield return new WaitForSeconds(invincibilityDuration);
+        isInvincible = false;
+    }
+
+    private IEnumerator SinkAndDestroy()
+    {
+        // Disable Rigidbody or make it kinematic to avoid interference from physics
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.isKinematic = true; // Set Rigidbody to Kinematic to ignore physics interactions
+            rb.detectCollisions = false;
+        }
+        
+        // Rotate the ship to simulate sinking from the back
+        Quaternion targetRotation = Quaternion.Euler(90f, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z);
+        float rotationSpeed = 2f; // Adjust as needed for smoother rotation
+
+        // Rotate the ship to the target rotation
+        while (Quaternion.Angle(transform.rotation, targetRotation) > 0.1f)
+        {
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * rotationSpeed);
+            yield return null;
+        }
+
+        // Set final rotation to ensure it's exactly 90 degrees
+        transform.rotation = targetRotation;
+
+        // Continuously move the ship downward to simulate sinking
+        float sinkSpeed = 1.5f; // Adjust to control the sinking speed
+        float destroyDelay = 1.5f; // Time to wait before destroying
+
+        // Sinking loop
+        float elapsed = 0f;
+        while (elapsed < destroyDelay)
+        {
+            transform.position += Vector3.down * sinkSpeed * Time.deltaTime;
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        // Destroy the ship after the sinking animation
+        Destroy(gameObject);
+    }
+
+    // Detect collisions between the GameObjects with Colliders attached
+    void OnCollisionEnter(Collision collision)
+    {
+
+        if (collision.gameObject.tag == "Cannonball")
+        {
+            CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
+            // Check if the cannonball's shooter is not this player
+            if (cannonball != null && cannonball.owner != this)
+            {
+                TakeDamage(1);
+            }
+        }
+
+        if (collision.gameObject.tag == "BotCannonBall")
+        {
+            BotCBallCollision cannonball = collision.gameObject.GetComponent<BotCBallCollision>();
+            // Check if the cannonball's shooter is not this player
+            if (cannonball != null && cannonball.owner != this)
+            {
+                TakeDamage(1);
+            }
+        }
+
+        // Check if other ship has rammed you
+        if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
+        {
+            Rigidbody rb = collision.gameObject.transform.GetComponent<Rigidbody>();
+            var currentSpeed = rb.velocity.magnitude;
+            if (collision.gameObject.tag == "Player") {
+                // Check other player's current speed to see if it should deal damage
+                Player otherShip = collision.gameObject.GetComponent<Player>();
+                //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
+                //var currentSpeed = rb.velocity.magnitude;
+
+                // needs adjustment
+                if (currentSpeed > 5)
+                {
+                    // Add score if rammed ship is not invincible
+                    if (!this.isInvincible)
+                    {
+                        //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
+                        otherShip.AddScore(otherShip, 1);
+                        TakeDamage(1);
+                        curState = FSMState.Idle;
+                    }
+                    
+                }
+            }
+
+            if (collision.gameObject.tag == "Bot") {
+                // Check if other bot ship's speed is fast enough to deal damage
+                BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
+                //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
+                //var currentSpeed = rb.velocity.magnitude;
+
+                // needs adjustment
+                if (currentSpeed > 5)
+                {
+                    // Add score if rammed ship is not invincible
+                    if (!this.isInvincible)
+                    {
+                        //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
+                        TakeDamage(1);
+                    }
+                    
+                }
+            }
+        }
+    }
+
+    public void SetShipColour(Color shipColor)
+    {
+        Ship.AlterColor(shipColor);
     }
 
 }

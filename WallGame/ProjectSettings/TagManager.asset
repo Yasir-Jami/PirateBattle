@@ -3,7 +3,16 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - SpawnPoint
+  - Terrain
+  - PatrolPoint
+  - PlayerSpawnPoint
+  - EntryPoint
+  - Bot
+  - Cannonball
+  - Ram
+  - BotCannonBall
   layers:
   - Default
   - TransparentFX
