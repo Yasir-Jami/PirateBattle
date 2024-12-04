@@ -6,9 +6,9 @@ public class SpawnPlayers : MonoBehaviour
 {
     //Get List of Players
     private List<PlayerData> PlayerList = new List<PlayerData>();
-    //public GameObject[] PlayerList = PlayerDataController.players
 
     public GameObject[] SpawnList;
+    public List<int> indexes = new List<int>();
 
     // Player And Bot Objects
     public Player PlayerShip;
@@ -30,14 +30,13 @@ public class SpawnPlayers : MonoBehaviour
             count = PlayerList.Count;
         }
         Debug.Log("PlayerList Count: " + count);
-        int lastIndex = 0;
         for (int i = 0;i < count;i++)
         {
             PlayerData newPlayerData = PlayerList[i];
-            yRotation = GetRotation(SpawnList[lastIndex].transform.position);
-            Player newPlayer = Instantiate(PlayerShip, SpawnList[lastIndex].transform.position, Quaternion.Euler(0, yRotation, 0));
-            newPlayer.SetShipColour(newPlayerData.GetShipColor());
-            lastIndex++;      
+            int targetIndex = getPlayerSpawnPoint(newPlayerData.GetPlayerNum());
+            yRotation = GetRotation(SpawnList[targetIndex].transform.position);
+            Player newPlayer = Instantiate(PlayerShip, SpawnList[targetIndex].transform.position, Quaternion.Euler(0, yRotation, 0));
+            newPlayer.SetShipColour(newPlayerData.GetShipColor());     
         }
 
         //Checks remaining space, then spawns bots in remaining spawn points
@@ -45,14 +44,15 @@ public class SpawnPlayers : MonoBehaviour
             int botCount = 3 - count;
             for (int b = 0;b < botCount;b++)
             {
-                yRotation = GetRotation(SpawnList[lastIndex].transform.position);
-                BoatFSM Bot = Instantiate(BotShip, SpawnList[lastIndex].transform.position, Quaternion.Euler(0, yRotation, 0));
+                int targetIndex = getBotSpawnPoint();
+                yRotation = GetRotation(SpawnList[targetIndex].transform.position);
+                BoatFSM Bot = Instantiate(BotShip, SpawnList[targetIndex].transform.position, Quaternion.Euler(0, yRotation, 0));
                 Bot.Activate();
-                lastIndex++;
             }
         }
     }
 
+    //Gets the necessary rotation based on spawn point
     private int GetRotation(Vector3 targetPos)
     {
         int rotation = 0;
@@ -71,5 +71,55 @@ public class SpawnPlayers : MonoBehaviour
         }
 
         return rotation;
+    }
+
+    //Gets the Player spawnpoint by their player num
+    private int getPlayerSpawnPoint(int playerNum)
+    {
+        int index = 0;
+        if (playerNum == 1)
+        {
+            index = 0;
+        }
+        else if (playerNum == 2)
+        {
+            index = 1;
+        }
+        else if (playerNum == 3)
+        {
+            index = 2;
+        }
+        indexes.Add(index);
+        return index;
+    }
+
+    //Checks if indexed spawnpoint has been used
+    private bool checkSpawnPoint(int index)
+    {
+        for (int i = 0; i < indexes.Count;i++)
+        {
+            if (index == indexes[i])
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //Gets the bot spawn spoint
+    private int getBotSpawnPoint() 
+    {
+        int index = 0;
+        for (int b = 0;b < SpawnList.Length;b++)
+        {
+            bool canSpawn = checkSpawnPoint(b);
+            if (canSpawn == false)
+            {
+                index = b;
+                break;
+            }
+        }
+        indexes.Add(index);
+        return index;
     }
 }

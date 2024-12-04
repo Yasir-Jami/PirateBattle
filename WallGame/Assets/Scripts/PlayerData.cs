@@ -11,6 +11,7 @@ public class PlayerData : MonoBehaviour
     [SerializeField] private GameObject PlayerPanel;
 
     private bool Status = false;
+    private bool isReady = false;
 
     [SerializeField] private int PlayerNum;
 
@@ -21,6 +22,11 @@ public class PlayerData : MonoBehaviour
     public bool getStatus()
     {
         return Status;
+    }
+
+    public bool getReady()
+    {
+        return isReady;
     }
 
     //Get the Player Number
@@ -59,9 +65,16 @@ public class PlayerData : MonoBehaviour
         ShipColor = color;
     }
 
+    //Sets status
     public void SetStatus(bool status) 
     {
         Status = status;
+    }
+
+    //Sets isReady
+    public void SetReady(bool ready)
+    {
+        isReady = ready;
     }
 
     public void RemovePlayer()
@@ -110,6 +123,7 @@ public class PlayerData : MonoBehaviour
     {
         PlayersData.GetReturnedValues(ShipName, ShipColor);
         SetStatus(false);
+        SetReady(false);
         SetShipName("");
         SetPlayerColor(new Color(255,255,255));
         PlayerInfoScreen.UpdateData();

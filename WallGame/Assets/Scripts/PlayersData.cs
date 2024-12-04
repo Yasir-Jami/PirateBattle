@@ -104,8 +104,39 @@ public class PlayersData : MonoBehaviour
         if (Player3.getStatus() == true) {
             PlayersInfo.Add(Player3);
         }
-        PlayerDataController.players = PlayersInfo;
-        SceneManager.LoadScene("MainScene");
+        bool ready = CheckPlayerStatus();
+        if (ready == true) {
+            PlayerDataController.players = PlayersInfo;
+            SceneManager.LoadScene("MainScene");
+        }
+        else {
+            PlayersInfo.Clear();
+        }
+    }
+
+    //Checks the ready status of all players in the Players list
+    private bool CheckPlayerStatus()
+    {
+        int readyCount = 0;
+        
+        //Goes through the current player list
+        for (int p = 0; p < PlayersInfo.Count;p++)
+        {
+            if (PlayersInfo[p].getReady())
+            {
+                ++readyCount;
+            }
+        }
+
+        //Returns true if everyone is ready, false if not
+        if (readyCount == PlayersInfo.Count)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
     private void ActivateTimer(int startTime)
