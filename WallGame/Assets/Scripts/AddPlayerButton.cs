@@ -9,7 +9,7 @@ public class AddPlayerButton : MonoBehaviour
     private TapGesture gesture;
     [SerializeField] private PlayerData Player;
     [SerializeField] private AudioSource buttonSound; // Reference to the button sound
-    [SerializeField] private float delayBeforeAction = 1.0f; // Delay duration if no sound or extra wait time is needed
+    [SerializeField] private float delayBeforeAction = 0.3f; // Delay duration if no sound or extra wait time is needed
     public void Play()
     {
         StartCoroutine(PlaySoundAndAddPlayer());
