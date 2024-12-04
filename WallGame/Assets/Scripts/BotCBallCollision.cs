@@ -11,6 +11,7 @@ public class BotCBallCollision : MonoBehaviour
     void Start()
     {
         CannonballExplosionEffect.Stop();
+        Debug.Log("Effect On: " + CannonballExplosionEffect.isPlaying);
     }
 
     void OnCollisionEnter(Collision collision)
@@ -36,7 +37,10 @@ public class BotCBallCollision : MonoBehaviour
     
     void destroyCannonball()
     {
-        CannonballExplosionEffect.Play();
+        if (!CannonballExplosionEffect.isPlaying) {
+            CannonballExplosionEffect.Play();
+        }
+        Debug.Log("Effect On: " + CannonballExplosionEffect.isPlaying);
         this.GetComponent<Renderer>().enabled = !GetComponent<Renderer>().enabled;
         Destroy(this.GetComponent<Rigidbody>());
         Destroy(this.gameObject, 0.50f);

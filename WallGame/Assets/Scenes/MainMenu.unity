@@ -4013,8 +4013,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284374631
-  m_fontColor: {r: 0.4056604, g: 0.36930403, b: 0.36930403, a: 1}
+    rgba: 4278256031
+  m_fontColor: {r: 0.62352943, g: 0.003921569, b: 0.003921569, a: 1}
   m_enableVertexGradient: 1
   m_colorMode: 3
   m_fontColorGradient:

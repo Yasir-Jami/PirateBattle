@@ -36,12 +36,11 @@ public class BoatFSM : FSM
     public bool isInvincible = false; // Tracks if the ship is invincible
     private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
 
-    //Player Transform, list of Players
-    private Transform playerTransform;
+    //Player List
     private GameObject[] PlayerList;
 
     //Next destination position of the NPC Boat
-    private Vector3 playerPos;
+    public Vector3 playerPos;
     private Vector3 patrolPos;
     private Vector3 entryPos;
 
@@ -53,7 +52,7 @@ public class BoatFSM : FSM
     public float shootRate = 5.0f;
 
     // Patrolling Radius
-    public float patrollingRadius = 20.0f;
+    public float patrollingRadius = 30.0f;
     public float RamRadius = 150.0f;
 
     private NavMeshAgent navAgent;
@@ -99,6 +98,7 @@ public class BoatFSM : FSM
         if (FireEffect != null) {
             FireEffect.Stop();
         }
+        //UnityEngine.Debug.Log("ExplosionEffect");
         if (ExplosionEffect != null) {
             ExplosionEffect.Stop();
         }
@@ -123,12 +123,12 @@ public class BoatFSM : FSM
         curCooldown = cooldown;
 
         //Get the target enemy(Player)
+        UnityEngine.Debug.Log("List Length: " + PlayerList.Length);
         if (PlayerList.Length == 0) {
-            playerTransform = null;
+            playerPos = transform.position;
         }
         else {
-            GameObject objPlayer = PlayerList[0];
-            playerTransform = objPlayer.transform;
+            playerPos = PlayerList[0].transform.position;
         }
 
     }
@@ -153,9 +153,12 @@ public class BoatFSM : FSM
                 break;
         }
 
-        //Get the list of players
+        //Get the list of players, finds the closest one
         PlayerList = GameObject.FindGameObjectsWithTag("Player");
-        if (PlayerList.Length == 0 || playerTransform == null)
+        checkPlayers();
+
+        //Checks if no players in game -> state = None
+        if (PlayerList.Length == 0)
         {
             curState = FSMState.None;
             navAgent.speed = 0;
@@ -194,19 +197,9 @@ public class BoatFSM : FSM
             FindNextPoint();
         }
 
-        for (int p = 0;p < PlayerList.Length;p++)
-        {
-            if (PlayerList[p] != null)
-            {
-                Transform targetTransform = PlayerList[p].transform;
-                //Debug.Log("Target: " + targetTransform.position);
-                if (Vector3.Distance(transform.position, targetTransform.position) <= RamRadius) {
-                    print("Switch to Ram Position");
-                    //Time.timeScale = 0;
-                    //playerTransform.position = targetTransform.position;
-                    curState = FSMState.Ram;
-                }
-            }
+        if (Vector3.Distance(transform.position, playerPos) <= RamRadius) {
+            print("Switch to Ram Position");
+            curState = FSMState.Ram;
         }
 
         //Initiate interval firing if not doing so already
@@ -224,17 +217,17 @@ public class BoatFSM : FSM
             DisableFiring();
         }
 
-        if (playerTransform == null)
+        //UnityEngine.Debug.Log("playerTransform: " + playerTransform);
+        if (playerPos == null)
         {
             curState = FSMState.Patrol;
         }
         else {
-            //Set the target position as the player position
-            playerPos = playerTransform.position;
+            //Set the destination as the player position
             navAgent.destination = playerPos;
         
             //Check the distance with player boat
-            float dist = Vector3.Distance(transform.position, playerTransform.position);
+            float dist = Vector3.Distance(transform.position, playerPos);
 
             //Go back to patrol if player gets too far
             if (dist > RamRadius) {
@@ -242,7 +235,8 @@ public class BoatFSM : FSM
             }
         }
     }
-
+    
+    /// Idles at current position
     protected void UpdateIdleState() {
         navAgent.speed = 0;
         if (delayTime <= 0 && isDelay == false) {
@@ -259,15 +253,18 @@ public class BoatFSM : FSM
 
     /// Dead state
     protected void UpdateDeadState() {
-        //Show the dead animation with some physics effects
+        //Declares dead if not already
         if (!bDead) {
             bDead = true;
         }
-        navAgent.speed = 0;
+        //Destroys NavMeshAgent so it stops moving after death
+        Destroy(GetComponent<NavMeshAgent>());
+
         // Start sinking animation and destroy the ship after it
         StartCoroutine(SinkAndDestroy());
     }
 
+    //Disables the interval firing
     private void DisableFiring()
     {
         CancelInvoke("FireCannons");
@@ -289,8 +286,8 @@ public class BoatFSM : FSM
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
 
         // Destroy cannonballs after x seconds
-        Destroy(rightCannonball, 1f);
-        Destroy(leftCannonball, 1f);
+        Destroy(rightCannonball, 3f);
+        Destroy(leftCannonball, 3f);
     }
 
     /// Find the next patrol point
@@ -305,8 +302,9 @@ public class BoatFSM : FSM
         //Check Range
         //Prevent to decide the random point as the same as before
         if (IsInCurrentRange(patrolPos)) {
-            rndPosition = new Vector3(Random.Range(-rndRadius, rndRadius), 0.0f, Random.Range(-rndRadius, rndRadius));
-            patrolPos = pointList[rndIndex].transform.position + rndPosition;
+            //rndPosition = new Vector3(Random.Range(-rndRadius, rndRadius), 0.0f, Random.Range(-rndRadius, rndRadius));
+            //patrolPos = pointList[rndIndex].transform.position + rndPosition;
+            FindNextPoint();
         }
 
     }
@@ -314,23 +312,24 @@ public class BoatFSM : FSM
     protected void FindClosestEntryPoint() {
         float closest = 0;
         for (int p = 0;p < entryList.Length;p++) {
-            //Debug.Log(p);
-            //Debug.Log(entryList.Length);
+
+            //If at start, set to first value in array
             if (p == 0) {
                 entryPos = entryList[p].transform.position;
                 closest = Vector3.Distance(transform.position, entryList[p].transform.position); 
             }
+
+            //Checks if distance is smaller than current closest value
             float dist = Vector3.Distance(transform.position, entryList[p].transform.position);
             if (dist <= closest) {
                 entryPos = entryList[p].transform.position;
                 closest = dist;
             }
-            //Debug.Log("Distance: " + dist);
+            //UnityEngine.Debug.Log("Distance: " + dist);
         }
     }
 
     /// Check whether the next random position is the same as current tank position
-    /// <param name="pos">position to check</param>
     protected bool IsInCurrentRange(Vector3 pos) {
         float xPos = Mathf.Abs(pos.x - transform.position.x);
         float zPos = Mathf.Abs(pos.z - transform.position.z);
@@ -344,16 +343,24 @@ public class BoatFSM : FSM
     /// Checks for player positions
     protected void checkPlayers()
     {
-        float closest = Vector3.Distance(transform.position, playerTransform.position);
+        float closest = 0;
         for (int p = 0;p < PlayerList.Length;p++)
         {
-            Transform targetTransform = PlayerList[p].transform;
-            float dist = Vector3.Distance(transform.position, targetTransform.position);
-            if (dist <= closest) {
-                playerPos = targetTransform.position;
-                closest = dist;
+            if (p == 0) {
+                if (PlayerList[p] != null) {
+                    playerPos = PlayerList[p].transform.position;
+                    closest = Vector3.Distance(transform.position, PlayerList[p].transform.position);
+                } 
+            }
+            if (PlayerList[p] != null) {
+                float dist = Vector3.Distance(transform.position, PlayerList[p].transform.position);
+                if (dist <= closest) {
+                    playerPos = PlayerList[p].transform.position;
+                    closest = dist;
+                }
             }
         }
+        //UnityEngine.Debug.Log("Closest: " + closest);
     }
 
     //Calls initialize method
@@ -429,10 +436,12 @@ public class BoatFSM : FSM
             rb.isKinematic = true; // Set Rigidbody to Kinematic to ignore physics interactions
             rb.detectCollisions = false;
         }
+
+        Destroy(GetComponent<Rigidbody>());
         
         // Rotate the ship to simulate sinking from the back
         Quaternion targetRotation = Quaternion.Euler(90f, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z);
-        float rotationSpeed = 2f; // Adjust as needed for smoother rotation
+        float rotationSpeed = 1f; // Adjust as needed for smoother rotation
 
         // Rotate the ship to the target rotation
         while (Quaternion.Angle(transform.rotation, targetRotation) > 0.1f)
@@ -445,8 +454,8 @@ public class BoatFSM : FSM
         transform.rotation = targetRotation;
 
         // Continuously move the ship downward to simulate sinking
-        float sinkSpeed = 1.5f; // Adjust to control the sinking speed
-        float destroyDelay = 1.5f; // Time to wait before destroying
+        float sinkSpeed = 0.75f; // Adjust to control the sinking speed
+        float destroyDelay = 2.5f; // Time to wait before destroying
 
         // Sinking loop
         float elapsed = 0f;

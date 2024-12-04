@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: Ship
       value: 
       objectReference: {fileID: 8452028989232359547}
+    - target: {fileID: 3787149124010582470, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4467881273640709652, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -144,7 +148,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3787149124010582470, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -164,6 +169,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 7964313685815616519}
   m_SourcePrefab: {fileID: 100100000, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+--- !u!198 &794654823042744252 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 2435937239019301037, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 3083028794700158737}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1497451283166935301 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4467881273640709652, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
@@ -172,6 +182,11 @@ Transform:
 --- !u!4 &4039028106727552545 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1352378357743296816, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 3083028794700158737}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &4889988627144575686 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7572139652631518679, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
   m_PrefabInstance: {fileID: 3083028794700158737}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5596455268225142608 stripped
@@ -195,9 +210,10 @@ MonoBehaviour:
   CannonBall: {fileID: 1348721525736907660, guid: 21c8d0178536094478c37eda3edc2b97, type: 3}
   LeftCannonPoint: {fileID: 4039028106727552545}
   RightCannonPoint: {fileID: 1497451283166935301}
-  shotForce: 200
+  shotForce: 250
   health: 3
   isInvincible: 0
+  playerPos: {x: 0, y: 0, z: 0}
   shootRate: 5
   patrollingRadius: 100
   RamRadius: 150
@@ -205,9 +221,9 @@ MonoBehaviour:
   startDelayTime: 5
   delayTime: 0
   isDelay: 0
-  SmokeEffect: {fileID: 6486814269243722886, guid: 3af31439d1bfe3149bcf55b2072f1dad, type: 3}
-  FireEffect: {fileID: 1510389819710942847, guid: 86739bfb93c640b48afa15eb52c1c00e, type: 3}
-  ExplosionEffect: {fileID: 1184073226191049793, guid: 87d8095608c54274ca678049b92d8efe, type: 3}
+  SmokeEffect: {fileID: 4889988627144575686}
+  FireEffect: {fileID: 7537580995544216622}
+  ExplosionEffect: {fileID: 794654823042744252}
   Ship: {fileID: 8452028989232359547}
 --- !u!54 &2279263958264696352
 Rigidbody:
@@ -234,7 +250,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 4
+  m_Constraints: 84
   m_CollisionDetection: 2
 --- !u!114 &5893116188808390007
 MonoBehaviour:
@@ -257,7 +273,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 5596455268225142608}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 4
+  m_Radius: 0.1
   m_Speed: 35
   m_Acceleration: 10
   avoidancePriority: 50
@@ -292,6 +308,11 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!198 &7537580995544216622 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4779378723231277887, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 3083028794700158737}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8452028989232359547 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6882271877635047274, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}

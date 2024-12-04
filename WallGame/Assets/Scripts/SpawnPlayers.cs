@@ -17,7 +17,6 @@ public class SpawnPlayers : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        SpawnList = GameObject.FindGameObjectsWithTag("PlayerSpawnPoint");
         PlayerList = PlayerDataController.players;
         Spawn();
     }
@@ -34,8 +33,8 @@ public class SpawnPlayers : MonoBehaviour
         int lastIndex = 0;
         for (int i = 0;i < count;i++)
         {
-            yRotation = GetRotation(SpawnList[lastIndex].transform.position);
             PlayerData newPlayerData = PlayerList[i];
+            yRotation = GetRotation(SpawnList[lastIndex].transform.position);
             Player newPlayer = Instantiate(PlayerShip, SpawnList[lastIndex].transform.position, Quaternion.Euler(0, yRotation, 0));
             newPlayer.SetShipColour(newPlayerData.GetShipColor());
             lastIndex++;      
@@ -58,17 +57,17 @@ public class SpawnPlayers : MonoBehaviour
     {
         int rotation = 0;
 
-        if (targetPos.x == 225) 
+        if (targetPos.x == 200) 
         {
             rotation = 90;
         }
-        else if (targetPos.x == 475) 
+        else if (targetPos.x == 500) 
         {
             rotation = 0;
         }
         else if (targetPos.x == 825) 
         {
-            rotation = 180;
+            rotation = -90;
         }
 
         return rotation;
