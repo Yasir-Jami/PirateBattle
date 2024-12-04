@@ -10,7 +10,10 @@ public class ColourChangeButton : MonoBehaviour
     [SerializeField] private PlayerData Player;
     public void Play()
     {
-        Player.ChangeColor();
+        if (!Player.getReady())
+        {
+            Player.ChangeColor();
+        }
     }
 
     private void OnEnable()

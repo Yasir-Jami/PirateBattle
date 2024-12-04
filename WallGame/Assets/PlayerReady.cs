@@ -17,7 +17,9 @@ public class PlayerReady : MonoBehaviour
     public GameObject ReadyIndicator;
     public GameObject NotReadyIndicator;
 
-    //For enabling add and remove player button
+    //For enabling or disabling playerDisplay elements
+    public GameObject LeftButton;
+    public GameObject RightButton;
     public GameObject RemovePlayer;
 
     private TapGesture gesture;
@@ -60,6 +62,10 @@ public class PlayerReady : MonoBehaviour
                 RemovePlayer.SetActive(false);
             }
 
+            //Disables player edit buttons
+            LeftButton.SetActive(false);
+            RightButton.SetActive(false);
+
             player.SetReady(true);
         }
 
@@ -76,6 +82,10 @@ public class PlayerReady : MonoBehaviour
             {
                 RemovePlayer.SetActive(true);
             }
+
+            //Enables player edit buttons
+            LeftButton.SetActive(true);
+            RightButton.SetActive(true);
 
             player.SetReady(false);
         }

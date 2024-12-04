@@ -786,7 +786,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 459181224}
-  - {fileID: 1517729164}
   - {fileID: 1549965642}
   - {fileID: 1817718171}
   - {fileID: 8833944}
@@ -1694,6 +1693,9 @@ MonoBehaviour:
   NotReady: {fileID: 1152221750}
   ReadyIndicator: {fileID: 1832970587}
   NotReadyIndicator: {fileID: 1932132814}
+  LeftButton: {fileID: 1334294371}
+  RightButton: {fileID: 1257951052}
+  ColorButton: {fileID: 2121405548}
   RemovePlayer: {fileID: 0}
 --- !u!114 &313095325
 MonoBehaviour:
@@ -1764,13 +1766,14 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1496383796}
   m_Father: {fileID: 1010187185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -75.00003}
-  m_SizeDelta: {x: 250, y: 250}
+  m_SizeDelta: {x: 250, y: 260}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &369997137
 MonoBehaviour:
@@ -3001,6 +3004,9 @@ MonoBehaviour:
   NotReady: {fileID: 2118838648}
   ReadyIndicator: {fileID: 1134571782}
   NotReadyIndicator: {fileID: 648957232}
+  LeftButton: {fileID: 1732160028}
+  RightButton: {fileID: 2116499963}
+  ColorButton: {fileID: 1549965641}
   RemovePlayer: {fileID: 1817718170}
 --- !u!114 &552483695
 MonoBehaviour:
@@ -3684,16 +3690,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 668344247}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2104021101}
+  m_Father: {fileID: 2121405549}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -75}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 290, y: 290}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &668344249
@@ -5937,6 +5943,9 @@ MonoBehaviour:
   NotReady: {fileID: 1481555481}
   ReadyIndicator: {fileID: 287222151}
   NotReadyIndicator: {fileID: 503947016}
+  LeftButton: {fileID: 1808239528}
+  RightButton: {fileID: 805034177}
+  ColorButton: {fileID: 369997135}
   RemovePlayer: {fileID: 1328417205}
 --- !u!114 &953035673
 MonoBehaviour:
@@ -6556,7 +6565,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1811638189}
-  - {fileID: 1496383796}
   - {fileID: 369997136}
   - {fileID: 1328417206}
   - {fileID: 1878344139}
@@ -7696,6 +7704,9 @@ MonoBehaviour:
   NotReady: {fileID: 1152221750}
   ReadyIndicator: {fileID: 1832970587}
   NotReadyIndicator: {fileID: 1932132814}
+  LeftButton: {fileID: 1334294371}
+  RightButton: {fileID: 1257951052}
+  ColorButton: {fileID: 2121405548}
   RemovePlayer: {fileID: 0}
 --- !u!114 &1152221753
 MonoBehaviour:
@@ -10871,6 +10882,9 @@ MonoBehaviour:
   NotReady: {fileID: 1481555481}
   ReadyIndicator: {fileID: 287222151}
   NotReadyIndicator: {fileID: 503947016}
+  LeftButton: {fileID: 1808239528}
+  RightButton: {fileID: 805034177}
+  ColorButton: {fileID: 369997135}
   RemovePlayer: {fileID: 1328417205}
 --- !u!114 &1481555484
 MonoBehaviour:
@@ -11015,16 +11029,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1496383795}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1010187185}
+  m_Father: {fileID: 369997136}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -75}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 290, y: 290}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1496383797
@@ -11090,16 +11104,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1517729163}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 161659803}
+  m_Father: {fileID: 1549965642}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -75}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 290, y: 290}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1517729165
@@ -11747,13 +11761,14 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1517729164}
   m_Father: {fileID: 161659803}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -75.00003}
-  m_SizeDelta: {x: 250, y: 250}
+  m_SizeDelta: {x: 250, y: 260}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1549965643
 MonoBehaviour:
@@ -15495,7 +15510,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 551257620}
-  - {fileID: 668344248}
   - {fileID: 2121405549}
   - {fileID: 660107535}
   m_Father: {fileID: 675526531}
@@ -15882,6 +15896,9 @@ MonoBehaviour:
   NotReady: {fileID: 2118838648}
   ReadyIndicator: {fileID: 1134571782}
   NotReadyIndicator: {fileID: 648957232}
+  LeftButton: {fileID: 1732160028}
+  RightButton: {fileID: 2116499963}
+  ColorButton: {fileID: 1549965641}
   RemovePlayer: {fileID: 1817718170}
 --- !u!114 &2118838651
 MonoBehaviour:
@@ -16034,13 +16051,14 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 668344248}
   m_Father: {fileID: 2104021101}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -75.00003}
-  m_SizeDelta: {x: 250, y: 250}
+  m_AnchoredPosition: {x: 0, y: -75}
+  m_SizeDelta: {x: 250, y: 260}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2121405550
 MonoBehaviour:
