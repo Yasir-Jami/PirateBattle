@@ -144,26 +144,58 @@ public class Player : MonoBehaviour
             }
         }
 
+        if (collision.gameObject.tag == "BotCannonBall")
+        {
+            BotCBallCollision cannonball = collision.gameObject.GetComponent<BotCBallCollision>();
+            // Check if the cannonball's shooter is not this player
+            if (cannonball != null && cannonball.owner != this)
+            {
+                TakeDamage(1);
+            }
+        }
+
         // Check if other ship has rammed you
         if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
         {
-            // Check other player's current speed to see if it should deal damage
             Rigidbody rb = collision.gameObject.transform.GetComponent<Rigidbody>();
-            Player otherShip = collision.gameObject.GetComponent<Player>();
-            //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
             var currentSpeed = rb.velocity.magnitude;
+            if (collision.gameObject.tag == "Player") {
+                // Check other player's current speed to see if it should deal damage
+                Player otherShip = collision.gameObject.GetComponent<Player>();
+                //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
+                //var currentSpeed = rb.velocity.magnitude;
 
-            // needs adjustment
-            if (currentSpeed > 5)
-            {
-                // Add score if rammed ship is not invincible
-                if (!this.isInvincible)
+                // needs adjustment
+                if (currentSpeed > 5)
                 {
-                    UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
-                    otherShip.AddScore(otherShip, 1);
-                    TakeDamage(1);
+                    // Add score if rammed ship is not invincible
+                    if (!this.isInvincible)
+                    {
+                        //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
+                        otherShip.AddScore(otherShip, 1);
+                        TakeDamage(1);
+                    }
+                    
                 }
-                
+            }
+
+            if (collision.gameObject.tag == "Bot") {
+                // Check if other bot ship's speed is fast enough to deal damage
+                BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
+                //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
+                //var currentSpeed = rb.velocity.magnitude;
+
+                // needs adjustment
+                if (currentSpeed > 5)
+                {
+                    // Add score if rammed ship is not invincible
+                    if (!this.isInvincible)
+                    {
+                        //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
+                        TakeDamage(1);
+                    }
+                    
+                }
             }
         }
     }
