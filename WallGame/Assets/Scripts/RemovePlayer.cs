@@ -9,7 +9,7 @@ public class RemovePlayer : MonoBehaviour
     private TapGesture gesture;
     [SerializeField] private PlayerData Player;
     [SerializeField] private AudioSource buttonSound; // Reference to the button sound
-    [SerializeField] private float delayBeforeAction = 1.0f; // Fallback delay duration if no sound is assigned
+    [SerializeField] private float delayBeforeAction = 0.3f; // Fallback delay duration if no sound is assigned
     public void Play()
     {
         StartCoroutine(PlaySoundAndRemovePlayer());

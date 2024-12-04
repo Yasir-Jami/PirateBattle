@@ -9,7 +9,7 @@ public class ReadyButton : MonoBehaviour
     private TapGesture gesture;
     [SerializeField] private PlayersData Game;
     [SerializeField] private AudioSource buttonSound; // Reference to the button sound
-    [SerializeField] private float delayBeforeSceneLoad = 1.0f; // Delay duration
+    [SerializeField] private float delayBeforeSceneLoad = 0.3f; // Delay duration
     public void Play()
     {
         StartCoroutine(PlaySoundAndLoadGame()); ;
