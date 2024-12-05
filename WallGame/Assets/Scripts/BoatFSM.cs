@@ -205,7 +205,7 @@ public class BoatFSM : FSM
         navAgent.destination = patrolPos;
         navAgent.speed = boatSpeed;
 
-        //UnityEngine.Debug.Log("Velocity: " + rb.velocity.magnitude);
+        UnityEngine.Debug.Log("Velocity: " + rb.velocity.magnitude);
 
         //Find another random patrol point if the current point is reached
          if (Vector3.Distance(transform.position, patrolPos) <= patrollingRadius) {
@@ -304,8 +304,8 @@ public class BoatFSM : FSM
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
 
         // Destroy cannonballs after x seconds
-        Destroy(rightCannonball, 3f);
-        Destroy(leftCannonball, 3f);
+        //Destroy(rightCannonball, 3f);
+        //Destroy(leftCannonball, 3f);
     }
 
     /// Find the next patrol point
@@ -381,12 +381,13 @@ public class BoatFSM : FSM
         //UnityEngine.Debug.Log("Closest: " + closest);
     }
 
-    //Calls initialize method
+    //Public call to initialize method
     public void Activate()
     {
         Initialize();
     }
 
+    //Activates a delay Coroutine
     private void ActivateDelay(int delay, bool status)
     {
         delayTime = delay;
@@ -394,6 +395,7 @@ public class BoatFSM : FSM
         StartCoroutine(UpdateDelay());
     }
 
+    //Enumerator for a delay timer
     private IEnumerator UpdateDelay()
     {
         while (delayTime >= 0)
@@ -403,6 +405,7 @@ public class BoatFSM : FSM
         }
     }
 
+    //GameObject takes damage when called
     public void TakeDamage(int health)
     {
         // Check if the ship is invincible; if so, ignore the damage
@@ -438,6 +441,7 @@ public class BoatFSM : FSM
         }
     }
 
+    //Enumerator for invincibility timer
     private IEnumerator InvincibilityCooldown()
     {
         isInvincible = true;
@@ -445,19 +449,11 @@ public class BoatFSM : FSM
         isInvincible = false;
     }
 
+    //Enumerator sinks and destroys the ship
     private IEnumerator SinkAndDestroy()
     {
-        //Destroys NavMeshAgent so it stops moving after death
+        //Destroys NavMeshAgent and rigidbody preventing unnecessary movement and collisions
         Destroy(GetComponent<NavMeshAgent>());
-
-        // Disable Rigidbody or make it kinematic to avoid interference from physics
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = true; // Set Rigidbody to Kinematic to ignore physics interactions
-            rb.detectCollisions = false;
-        }
-
         Destroy(GetComponent<Rigidbody>());
         
         // Rotate the ship to simulate sinking from the back
@@ -494,7 +490,7 @@ public class BoatFSM : FSM
     // Detect collisions between the GameObjects with Colliders attached
     void OnCollisionEnter(Collision collision)
     {
-
+        //Checks if a player cannonball collides
         if (collision.gameObject.tag == "Cannonball")
         {
             CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
@@ -505,6 +501,7 @@ public class BoatFSM : FSM
             }
         }
 
+        //Checks if a bot cannonball collides
         if (collision.gameObject.tag == "BotCannonBall")
         {
             BotCBallCollision cannonball = collision.gameObject.GetComponent<BotCBallCollision>();
@@ -520,6 +517,8 @@ public class BoatFSM : FSM
         {
             Rigidbody rb = collision.gameObject.transform.GetComponent<Rigidbody>();
             var currentSpeed = rb.velocity.magnitude;
+
+            //Checks if player rammed this ship
             if (collision.gameObject.tag == "Player") {
                 // Check other player's current speed to see if it should deal damage
                 Player otherShip = collision.gameObject.GetComponent<Player>();
@@ -527,13 +526,14 @@ public class BoatFSM : FSM
                 //var currentSpeed = rb.velocity.magnitude;
 
                 // needs adjustment
-                if (currentSpeed > 5)
+                if (currentSpeed > 50)
                 {
                     // Add score if rammed ship is not invincible
                     if (!this.isInvincible)
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
                         otherShip.AddScore(otherShip, 1);
+                        otherShip.Bounce(-collision.GetContact(0).normal);
                         TakeDamage(1);
                         curState = FSMState.Idle;
                     }
@@ -541,6 +541,7 @@ public class BoatFSM : FSM
                 }
             }
 
+            //Checks if bot rammed this boat
             if (collision.gameObject.tag == "Bot") {
                 // Check if other bot ship's speed is fast enough to deal damage
                 BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
@@ -548,12 +549,13 @@ public class BoatFSM : FSM
                 //var currentSpeed = rb.velocity.magnitude;
 
                 // needs adjustment
-                if (currentSpeed > 5)
+                if (currentSpeed > 50)
                 {
-                    // Add score if rammed ship is not invincible
+                    //Damage if other ship is fast enough
                     if (!this.isInvincible)
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
+                        otherShip.Bounce(-collision.GetContact(0).normal);
                         TakeDamage(1);
                         curState = FSMState.Idle;
                     }
@@ -563,11 +565,13 @@ public class BoatFSM : FSM
         }
     }
 
+    //Sets the ship colour using ColourChange
     public void SetShipColour(Color shipColor)
     {
         Ship.AlterColor(shipColor);
     }
 
+    //Recreates and sets the navAgent
     private void setNavAgent()
     {
         navAgent = gameObject.AddComponent<NavMeshAgent>();
@@ -578,6 +582,7 @@ public class BoatFSM : FSM
         navAgent.radius = agentRadius;
     }
 
+    //Bounces the ship backwards when colliding with an object
     public void Bounce(Vector3 push)
     {
         rb.AddForce(push * 50.0f, ForceMode.Impulse);
