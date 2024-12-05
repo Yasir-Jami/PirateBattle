@@ -10,6 +10,8 @@ public class MenuSpawn : MonoBehaviour
     // List of SpawnPoints and last Spawn Point
     private GameObject[] spawnList;
     private Vector3 lastSpawn;
+    private List<int> spawnIndexes = new List<int>();
+    private List<int> colorIndexes = new List<int>();
 
     // NPC object
     public BoatFSM BotShip;
@@ -32,12 +34,12 @@ public class MenuSpawn : MonoBehaviour
     {
         // Get the list of spawn points, bots, and number of bots
         spawnList = GameObject.FindGameObjectsWithTag("SpawnPoint");
-        UpdateBots();
     }
 
     // Update is called once per frame
     void Update()
     {
+        
         countdown -= Time.deltaTime;
         
         if (countdown <= 0)
@@ -45,37 +47,40 @@ public class MenuSpawn : MonoBehaviour
             UpdateBots();
             if (botCount < maxCount)
             {
-                //int diff = maxCount - botCount;
-                //SpawnFill(diff);
                 Spawn();
             }
 
             //Resets the countDown
             countdown = spawnTime;
         }
+        
     }
 
+    //Spawns individual ships
     void Spawn()
     {
         // Gets the random spawn point and spawns the bot at that point
         int index = Random.Range(0, 4);
+        bool used = checkList(index, spawnIndexes);
+        if (used == true)
+        {
+            while (used == true)
+            {
+                index = Random.Range(0, 4);
+                used = checkList(index, spawnIndexes);
+            }
+        }
         Vector3 checkPoint = spawnList[index].transform.position;
 
         //Error Check
         if (lastSpawn == null) {
             lastSpawn = checkPoint;
         }
-        //Ensures the Boats do not spawn at the same spot
-        else if (lastSpawn == checkPoint)
-        {
-            if ((index + 1) > 5) {
-                --index;
-            }
-            else {
-                ++index;
-            }
-            lastSpawn = checkPoint;
-        }
+
+        //Adds to index list, shrinks if full
+        spawnIndexes.Add(index);
+        shrinkList(spawnIndexes, 4);
+
         int yRotation = GetRotation(spawnList[index].transform.position);
         BoatFSM Bot = Instantiate(BotShip, spawnList[index].transform.position, Quaternion.Euler(0, yRotation, 0));
         Bot.SetPatrol();
@@ -89,6 +94,7 @@ public class MenuSpawn : MonoBehaviour
         botCount = botList.Length;
     }
 
+    //Rotates the ship based on spawn point
     private int GetRotation(Vector3 targetPos)
     {
         int rotation = 0;
@@ -113,8 +119,20 @@ public class MenuSpawn : MonoBehaviour
         return rotation;
     }
 
+    //Sets a random color for a new ship, ensures it's unique
     public void setRandomColor(BoatFSM boat) {
         int index = Random.Range(0, 7);
+
+        bool used = checkList(index, colorIndexes);
+
+        if (used == true)
+        {
+            while (used == true)
+            {
+                index = Random.Range(0, 7);
+                used = checkList(index, colorIndexes);
+            }
+        }
 
         if (index == 0)
         {
@@ -150,5 +168,32 @@ public class MenuSpawn : MonoBehaviour
         {
             boat.GetComponent<ColourChange>().SetColour("Magenta");
         }
+
+        //Adds to index list, shrinks if full
+        colorIndexes.Add(index);
+        shrinkList(colorIndexes, 7);
     }
+
+    //Checks if index of target list was already used
+    private bool checkList(int index, List<int> intList)
+    {
+        for (int p = 0;p < intList.Count;p++)
+        {
+            if (index == intList[p])
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //Shrinks the list if at max size
+    private void shrinkList(List<int> intList, int maxSize)
+    {
+        if (intList.Count == maxSize)
+        {
+            intList.RemoveAt(0);
+        }
+    }
+
 }

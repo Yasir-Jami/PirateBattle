@@ -653,7 +653,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 936bd1024e2474145b44a10c5445192a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spawnTime: 5
+  spawnTime: 3
   countdown: 0
   BotShip: {fileID: 5871428929265222365, guid: f07b10c416697ff4383d5984da984eb6, type: 3}
   botList: []
@@ -5134,7 +5134,7 @@ PrefabInstance:
       objectReference: {fileID: 937334512}
     - target: {fileID: 4084788849847327874, guid: cc3c0dec94abd46e398d2090ea89e119, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -500
+      value: -1000
       objectReference: {fileID: 0}
     - target: {fileID: 4084788849847327874, guid: cc3c0dec94abd46e398d2090ea89e119, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5142,7 +5142,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4084788849847327874, guid: cc3c0dec94abd46e398d2090ea89e119, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -300
+      value: -800
       objectReference: {fileID: 0}
     - target: {fileID: 4084788849847327874, guid: cc3c0dec94abd46e398d2090ea89e119, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5228,6 +5228,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 119467977}
+    - target: {fileID: 8340326969902468115, guid: cc3c0dec94abd46e398d2090ea89e119, type: 3}
+      propertyPath: isInvincible
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8746796370053933772, guid: cc3c0dec94abd46e398d2090ea89e119, type: 3}
       propertyPath: m_Mesh
       value: 

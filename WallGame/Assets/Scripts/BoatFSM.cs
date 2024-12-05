@@ -55,8 +55,14 @@ public class BoatFSM : FSM
     public float patrollingRadius = 30.0f;
     public float RamRadius = 150.0f;
 
+    //Nav Agent values
     private NavMeshAgent navAgent;
-    [SerializeField] int boatSpeed;
+    [SerializeField] float boatSpeed;
+    [SerializeField] float angularSpeed;
+    [SerializeField] float acceleration;
+    [SerializeField] float stopDist;
+    [SerializeField] bool autoBrake;
+    [SerializeField] float agentRadius;
 
     public int startDelayTime = 5;
     public int delayTime = 0;
@@ -72,7 +78,6 @@ public class BoatFSM : FSM
     //Sets the state of the object to None
     public void SetNone() {
         curState = FSMState.None;
-        navAgent.speed = 0;
         DisableFiring();
     }
 
@@ -161,7 +166,8 @@ public class BoatFSM : FSM
         if (PlayerList.Length == 0)
         {
             curState = FSMState.None;
-            navAgent.speed = 0;
+            Destroy(GetComponent<NavMeshAgent>());
+            Destroy(GetComponent<Rigidbody>());
         }
 
         //Go to dead state is no health left
@@ -238,13 +244,16 @@ public class BoatFSM : FSM
     
     /// Idles at current position
     protected void UpdateIdleState() {
-        navAgent.speed = 0;
+        //navAgent.speed = 0;
+        Destroy(GetComponent<NavMeshAgent>());
+
         if (delayTime <= 0 && isDelay == false) {
             ActivateDelay(startDelayTime, true);
         }
         else if (delayTime <= 0 && isDelay == true) {
             curState = FSMState.Patrol;
-            navAgent.speed = boatSpeed;
+            //navAgent.speed = boatSpeed;
+            setNavAgent();
             isDelay = false;
             return;
         }
@@ -257,11 +266,10 @@ public class BoatFSM : FSM
         if (!bDead) {
             bDead = true;
         }
-        //Destroys NavMeshAgent so it stops moving after death
-        Destroy(GetComponent<NavMeshAgent>());
 
         // Start sinking animation and destroy the ship after it
         StartCoroutine(SinkAndDestroy());
+
     }
 
     //Disables the interval firing
@@ -415,8 +423,8 @@ public class BoatFSM : FSM
             SmokeEffect.Stop();
             ExplosionEffect.Play();
             
-            // Start sinking animation and destroy the ship after it
-            StartCoroutine(SinkAndDestroy());
+            //Switches to Dead
+            curState = FSMState.Dead;
         }
     }
 
@@ -429,6 +437,9 @@ public class BoatFSM : FSM
 
     private IEnumerator SinkAndDestroy()
     {
+        //Destroys NavMeshAgent so it stops moving after death
+        Destroy(GetComponent<NavMeshAgent>());
+
         // Disable Rigidbody or make it kinematic to avoid interference from physics
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
@@ -534,8 +545,9 @@ public class BoatFSM : FSM
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
                         TakeDamage(1);
+                        curState = FSMState.Idle;
                     }
-                    
+
                 }
             }
         }
@@ -544,6 +556,16 @@ public class BoatFSM : FSM
     public void SetShipColour(Color shipColor)
     {
         Ship.AlterColor(shipColor);
+    }
+
+    private void setNavAgent()
+    {
+        navAgent = gameObject.AddComponent<NavMeshAgent>();
+        navAgent.speed = boatSpeed;
+        navAgent.angularSpeed = angularSpeed;
+        navAgent.acceleration = acceleration;
+        navAgent.autoBraking = autoBrake;
+        navAgent.radius = agentRadius;
     }
 
 }
