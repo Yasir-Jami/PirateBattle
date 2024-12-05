@@ -29,7 +29,7 @@ public class BotCBallCollision : MonoBehaviour
         }
 
         // Explode on terrain
-        else if (collision.gameObject.tag == "Terrain")
+        else if (collision.gameObject.tag == "Terrain" || collision.gameObject.tag == "Barrier")
         {
             destroyCannonball();
         }
@@ -40,7 +40,7 @@ public class BotCBallCollision : MonoBehaviour
         if (!CannonballExplosionEffect.isPlaying) {
             CannonballExplosionEffect.Play();
         }
-        Debug.Log("Effect On: " + CannonballExplosionEffect.isPlaying);
+        //Debug.Log("Effect On: " + CannonballExplosionEffect.isPlaying);
         this.GetComponent<Renderer>().enabled = !GetComponent<Renderer>().enabled;
         Destroy(this.GetComponent<Rigidbody>());
         Destroy(this.gameObject, 0.50f);

@@ -30,7 +30,7 @@ public class BoatFSM : FSM
     private float curCooldown;
     private bool isShooting = false;
 
-    //Whether the NPC is destroyed or not
+    //Values for health, invincibility and boolean if dead
     private bool bDead = false;
     public int health = 3;
     public bool isInvincible = false; // Tracks if the ship is invincible
@@ -55,6 +55,9 @@ public class BoatFSM : FSM
     public float patrollingRadius = 30.0f;
     public float RamRadius = 150.0f;
 
+    //Reference to Rigidbody
+    Rigidbody rb;
+
     //Nav Agent values
     private NavMeshAgent navAgent;
     [SerializeField] float boatSpeed;
@@ -64,6 +67,7 @@ public class BoatFSM : FSM
     [SerializeField] bool autoBrake;
     [SerializeField] float agentRadius;
 
+    //Delay Effect values
     public int startDelayTime = 5;
     public int delayTime = 0;
     public bool isDelay = false;
@@ -118,6 +122,7 @@ public class BoatFSM : FSM
         PlayerList = GameObject.FindGameObjectsWithTag("Player");
 
         navAgent = GetComponent<NavMeshAgent>();
+        rb = GetComponent<Rigidbody>();
 
         //Sets patrol and entry points
         FindNextPoint();
@@ -183,8 +188,11 @@ public class BoatFSM : FSM
         navAgent.destination = entryPos;
         navAgent.speed = boatSpeed;
 
+        rb.isKinematic = true;
+
         //Check if point is reached
         if (Vector3.Distance(transform.position, entryPos) <= 20) {
+            rb.isKinematic = false;
             curState = FSMState.Patrol;
         }
 
@@ -196,6 +204,8 @@ public class BoatFSM : FSM
         //Debug.Log("NavAgent: " + navAgent);
         navAgent.destination = patrolPos;
         navAgent.speed = boatSpeed;
+
+        //UnityEngine.Debug.Log("Velocity: " + rb.velocity.magnitude);
 
         //Find another random patrol point if the current point is reached
          if (Vector3.Distance(transform.position, patrolPos) <= patrollingRadius) {
@@ -566,6 +576,11 @@ public class BoatFSM : FSM
         navAgent.acceleration = acceleration;
         navAgent.autoBraking = autoBrake;
         navAgent.radius = agentRadius;
+    }
+
+    public void Bounce(Vector3 push)
+    {
+        rb.AddForce(push * 50.0f, ForceMode.Impulse);
     }
 
 }

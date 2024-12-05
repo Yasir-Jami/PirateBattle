@@ -209,4 +209,10 @@ public class Player : MonoBehaviour
     {
         ShipName = name;
     }
+
+    public void Bounce(Vector3 push)
+    {
+        Rigidbody rb = GetComponent<Rigidbody>();
+        rb.AddForce(push * 50.0f, ForceMode.Impulse);
+    }
 }

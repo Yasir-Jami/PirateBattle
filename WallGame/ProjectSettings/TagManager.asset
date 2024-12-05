@@ -13,6 +13,7 @@ TagManager:
   - Cannonball
   - Ram
   - BotCannonBall
+  - Barrier
   layers:
   - Default
   - TransparentFX
