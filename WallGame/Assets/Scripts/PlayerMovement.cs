@@ -145,7 +145,7 @@ public class PlayerMovement : MonoBehaviour
                 {
                     // Ensure the bullseye stays flat and aligned with the plane
                     Vector3 bullseyePosition = dragPosition;
-                    bullseyePosition.y = transform.position.y; // Lock the Y position to the water's plane
+                    bullseyePosition.y = transform.position.y + 2.0f; // Lock the Y position to the water's plane
                     arrowHeadInstance.transform.position = bullseyePosition;
 
                     // Reset rotation to keep it flat
