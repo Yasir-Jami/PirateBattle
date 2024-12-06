@@ -8,11 +8,12 @@ public class PlayerStats
     private int playerId;
     private string shipName;
     private Color shipColor;
+    //public Player playerScript = GameObject.Find(this.shipName).GetComponent<Player>();
 
     //Collect variables from Player Ships in game
     private int score;
     private int shipsSunk;
-    private int timeSurvived;
+    private int shipsHit;
 
     //Constructor
     public PlayerStats(int playerId, string shipName, Color shipColor)
@@ -34,10 +35,10 @@ public class PlayerStats
         this.shipsSunk = shipsSunk;
     }
 
-    //Sets Time Survived value
-    public void setTimeSurvived(int timeSurvived)
+    //Sets ships hit value
+    public void setShipsHit(int shipsHit)
     {
-        this.timeSurvived = timeSurvived;
+        this.shipsHit = shipsHit;
     }
 
     //Gets playerNum
@@ -61,18 +62,18 @@ public class PlayerStats
     //Gets the score of the player
     public int getScore()
     {
-        return score;
+        return this.score;
     }
 
     //Gets the shipsSunk value
     public int getShipsSunk()
     {
-        return shipsSunk;
+        return this.shipsSunk;
     }
 
-    //Gets the time survived of the player
-    public int getTimeSurvived()
+    //Gets the number of ships hit by the player
+    public int getShipsHit()
     {
-        return this.timeSurvived;
+        return this.shipsHit;
     }
 }

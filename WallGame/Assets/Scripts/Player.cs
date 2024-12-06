@@ -14,9 +14,9 @@ public class Player : MonoBehaviour
     // Player statistics
     public int health;
     public int score;
-    private int shipsHit;
-    private int shipsSunk;
-    private bool isSunk = false;
+    public int shipsHit;
+    public int shipsSunk;
+    public bool isSunk = false;
     public bool isInvincible = false; // Tracks if the ship is invincible
     // Points accrued for hitting or sinking a ship
     private int hitScore = 1;
@@ -62,7 +62,7 @@ public class Player : MonoBehaviour
         {
             player.scoredRecently = true;
             player.lastScoredTime = Time.time;
-            
+
             // Check if ship was sunk
             if (score == sinkScore)
             {
@@ -73,8 +73,8 @@ public class Player : MonoBehaviour
             // Add score and ships hit
             player.score += score;
             player.shipsHit += 1;
-            UnityEngine.Debug.Log($"{this.name}'s score: {player.score}");
-            UnityEngine.Debug.Log($"{this.name} ships hit: {player.shipsHit}");
+            //UnityEngine.Debug.Log($"{this.name}'s score: {player.score}");
+            //UnityEngine.Debug.Log($"{this.name} ships hit: {player.shipsHit}");
         }
     }
 
