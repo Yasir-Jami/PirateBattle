@@ -14,6 +14,10 @@ public class PlayerMovement : MonoBehaviour
     public Player playerShip;
     private Rigidbody rb;
     private int weightModifier = 200;
+    
+    [Header("Arrowhead Settings")]
+    public GameObject arrowHeadPrefab; // Prefab for the arrowhead
+    private GameObject arrowHeadInstance; 
 
     private void Start()
     {
@@ -29,9 +33,17 @@ public class PlayerMovement : MonoBehaviour
 
         //configure the LineRenderer
         lineRenderer.positionCount = 2; //2 points start and end of line
-        lineRenderer.startWidth = 1f;
-        lineRenderer.endWidth = 1f;
+        lineRenderer.startWidth = 2f;
+        lineRenderer.endWidth = 2f;
         lineRenderer.enabled = false; //initially disable the line so it doesnt show up
+    
+        // Instantiate the arrowhead prefab
+        if (arrowHeadPrefab != null)
+        {
+            arrowHeadInstance = Instantiate(arrowHeadPrefab, transform.position, Quaternion.identity);
+            arrowHeadInstance.SetActive(false); // Initially hidden
+            Debug.Log("Arrowhead prefab instantiated.");
+        }
     }
     private void OnEnable()
     {
@@ -70,6 +82,14 @@ public class PlayerMovement : MonoBehaviour
             lineRenderer.SetPosition(1, transform.position); //end point initialized
         }
 
+        // Activate and position the arrowhead
+        if (arrowHeadInstance != null)
+        {
+            arrowHeadInstance.SetActive(true);
+            arrowHeadInstance.transform.position = transform.position;
+            Debug.Log("Arrowhead activated and positioned.");
+        }
+
     }
 
     private void OnDragEnd(object sender, System.EventArgs e)
@@ -88,10 +108,8 @@ public class PlayerMovement : MonoBehaviour
         //Debug.Log("Drag ended");
 
         //Disable the line once dragging ends
-        if (lineRenderer != null)
-        {
-            lineRenderer.enabled = false;
-        }
+        if (lineRenderer != null) lineRenderer.enabled = false;
+        if (arrowHeadInstance != null) arrowHeadInstance.SetActive(false);
     }
 
     void stopShip(Rigidbody rb)
@@ -122,6 +140,17 @@ public class PlayerMovement : MonoBehaviour
                 Vector3 dragPosition = ray.GetPoint(distance);
                 lineRenderer.SetPosition(0, transform.position); //start point of the line
                 lineRenderer.SetPosition(1, dragPosition); //end point following the drag
+                // Place the bullseye at the end of the LineRenderer
+                if (arrowHeadInstance != null)
+                {
+                    // Ensure the bullseye stays flat and aligned with the plane
+                    Vector3 bullseyePosition = dragPosition;
+                    bullseyePosition.y = transform.position.y; // Lock the Y position to the water's plane
+                    arrowHeadInstance.transform.position = bullseyePosition;
+
+                    // Reset rotation to keep it flat
+                    arrowHeadInstance.transform.rotation = Quaternion.Euler(90, 0, 0); // Flat, facing upwards
+                }
 
                 //calculate the direction and rotate the object to face it
                 Vector3 direction = (dragPosition - transform.position).normalized;
@@ -129,6 +158,7 @@ public class PlayerMovement : MonoBehaviour
                 {
                     Quaternion targetRotation = Quaternion.LookRotation(direction); //create rotation that faces drag
                     transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10 * Time.deltaTime); //smooth rotation
+                    
                 }
             }
         }
@@ -136,6 +166,10 @@ public class PlayerMovement : MonoBehaviour
         // Ship movement logic
         else if (moveToTarget && !isDragging)
         {
+            if (arrowHeadInstance != null)
+            {
+                arrowHeadInstance.SetActive(false);
+            }
             
 
             Vector3 moveTarget = new Vector3(targetPosition.x, transform.position.y, targetPosition.z);
@@ -155,7 +189,7 @@ public class PlayerMovement : MonoBehaviour
                 stopShip(rb); // Stop when close to the target
             }
 
-                }
         }
+    }
 }
 
