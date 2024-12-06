@@ -5,13 +5,17 @@ using UnityEngine;
 public class BotCBallCollision : MonoBehaviour
 {
     public BoatFSM owner;
-    public ParticleSystem CannonballExplosionEffect;
+
+    //Multiple Particle effects
+    public ParticleSystem Spark;
+    public ParticleSystem Flash;
+    public ParticleSystem Fire;
+    public ParticleSystem Smoke;
 
     // Start is called before the first frame update
     void Start()
     {
-        CannonballExplosionEffect.Stop();
-        Debug.Log("Effect On: " + CannonballExplosionEffect.isPlaying);
+
     }
 
     //Checks collision of the cannonball
@@ -37,6 +41,7 @@ public class BotCBallCollision : MonoBehaviour
         // Explode on terrain
         else if (collision.gameObject.tag == "Terrain" || collision.gameObject.tag == "Barrier")
         {
+            //Debug.Log(collision.gameObject.tag);
             destroyCannonball();
         }
     }
@@ -44,9 +49,7 @@ public class BotCBallCollision : MonoBehaviour
     //Destroys the cannonball
     void destroyCannonball()
     {
-        if (!CannonballExplosionEffect.isPlaying) {
-            CannonballExplosionEffect.Play();
-        }
+        activateEffects();
         this.GetComponent<Renderer>().enabled = !GetComponent<Renderer>().enabled;
         Destroy(this.GetComponent<Rigidbody>());
         Destroy(this.gameObject, 0.50f);
@@ -55,5 +58,14 @@ public class BotCBallCollision : MonoBehaviour
     //Sets the owner of the cannonball
     public void setOwner(BoatFSM owner) {
         this.owner = owner;
+    }
+
+    //Starts all of the effects
+    private void activateEffects()
+    {
+        Spark.Play();
+        Flash.Play();
+        Fire.Play();
+        Smoke.Play();
     }
 }
