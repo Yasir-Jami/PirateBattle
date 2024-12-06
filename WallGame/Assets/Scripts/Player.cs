@@ -128,6 +128,7 @@ public class Player : MonoBehaviour
             // Destroy rigidbody to prevent score accumulation
             Destroy(rb);
         }
+        Destroy(GetComponent<PlayerMovement>());
 
         // Rotate the ship to simulate sinking from the back
         Quaternion targetRotation = Quaternion.Euler(90f, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z);
