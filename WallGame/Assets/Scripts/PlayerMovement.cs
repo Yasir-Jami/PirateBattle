@@ -108,9 +108,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    //void timer();
-
-    private void Update()
+    private void FixedUpdate()
     {
         //this is to constantly update the line and rotate the object
         if (isDragging && lineRenderer != null)
@@ -149,8 +147,8 @@ public class PlayerMovement : MonoBehaviour
             {
                 Vector3 newPosition = Vector3.MoveTowards(transform.position, moveTarget, moveSpeed * Time.deltaTime);
                 rb.MovePosition(newPosition);
-                Debug.Log($"Current Position: {transform.position}, Target Position: {targetPosition}");
-                Debug.Log($"Move To Target: {moveToTarget}, Velocity: {rb.velocity}");
+                //Debug.Log($"Current Position: {transform.position}, Target Position: {targetPosition}");
+                //Debug.Log($"Move To Target: {moveToTarget}, Velocity: {rb.velocity}");
             }
             else
             {

@@ -17,6 +17,8 @@ public class ShipFire : MonoBehaviour
     public GameObject projectile;
     public Transform rightCannonPoint;
     public Transform leftCannonPoint;
+    private CannonballCollision rightCollision;
+    private CannonballCollision leftCollision;
     private float cooldown = 1.0f;
     private float lastPressTime = 0f;
     private bool firedRecently = false;
@@ -46,7 +48,7 @@ public class ShipFire : MonoBehaviour
         // Spawn cannonballs
         GameObject rightCannonball = Instantiate(projectile, rightCannonPoint.transform.position, Quaternion.identity) as GameObject;
         GameObject leftCannonball = Instantiate(projectile, leftCannonPoint.transform.position, Quaternion.identity) as GameObject;
-        
+
         // Set owner of cannonballs
         rightCannonball.GetComponent<CannonballCollision>().owner = player;
         leftCannonball.GetComponent<CannonballCollision>().owner = player;
@@ -56,8 +58,8 @@ public class ShipFire : MonoBehaviour
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * zForce;
 
         // Destroy cannonballs after x seconds
-        Destroy(rightCannonball, 3f);
-        Destroy(leftCannonball, 3f);
+        Destroy(rightCannonball, 1.2f);
+        Destroy(leftCannonball, 1.2f);
     }
 
     // Check if player can fire
