@@ -11,10 +11,21 @@ public class Player : MonoBehaviour
     public ParticleSystem SmokeEffect;  // Drag your smoke particle system here in the Inspector
     public ParticleSystem FireEffect; // Drag your fire particle system in the inspector
     public ParticleSystem ExplosionEffect;
+    // Player statistics
     public int health;
     public int score;
+    private int shipsHit;
+    private int shipsSunk;
+    private bool isSunk = false;
     public bool isInvincible = false; // Tracks if the ship is invincible
-    private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
+    // Points accrued for hitting or sinking a ship
+    private int hitScore = 1;
+    private int sinkScore = 3;
+    // Prevent score from rapidly accumulating
+    private float scoreCooldown = 0.05f;
+    private float lastScoredTime = 0f;
+    private bool scoredRecently = false;
+    private float invincibilityDuration = 2f; // Duration of invincibility after taking a hit
     [SerializeField] private ColourChange Ship;
     private string ShipName;
 
@@ -22,15 +33,16 @@ public class Player : MonoBehaviour
     void Start()
     {
         this.health = 3;
-        this.score = 0;
         if (SmokeEffect != null)
         {
             SmokeEffect.Stop();
         }
-        if (FireEffect != null) {
+        if (FireEffect != null)
+        {
             FireEffect.Stop();
         }
-        if (ExplosionEffect != null) {
+        if (ExplosionEffect != null)
+        {
             ExplosionEffect.Stop();
         }
     }
@@ -38,46 +50,63 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (scoredRecently)
+        {
+            scoredRecently = getScoreCooldown();
+        }
     }
 
     public void AddScore(Player player, int score)
     {
-        player.score += score;
-        UnityEngine.Debug.Log(this.name + "'s score: " + player.score);
+        if (!player.scoredRecently && !this.isInvincible)
+        {
+            player.scoredRecently = true;
+            player.lastScoredTime = Time.time;
+            
+            // Check if ship was sunk
+            if (score == sinkScore)
+            {
+                player.shipsSunk += 1;
+                UnityEngine.Debug.Log($"{this.name} ships sunk: {player.shipsSunk}");
+            }
+
+            // Add score and ships hit
+            player.score += score;
+            player.shipsHit += 1;
+            UnityEngine.Debug.Log($"{this.name}'s score: {player.score}");
+            UnityEngine.Debug.Log($"{this.name} ships hit: {player.shipsHit}");
+        }
     }
 
     public void TakeDamage(int health)
     {
-        // Check if the ship is invincible; if so, ignore the damage
+        // Check if the ship is invincible; if so, ignore damage
         if (isInvincible) return;
 
         this.health -= 1;
-        UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
-
-        // Start the invincibility period
-        //StartCoroutine(InvincibilityCooldown());
+        //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
 
         if (this.health == 2)
         {
-            UnityEngine.Debug.Log("Playing smoke effect");
+            //UnityEngine.Debug.Log("Playing smoke effect");
             SmokeEffect.Play();
             StartCoroutine(InvincibilityCooldown());
         }
 
         if (this.health == 1)
         {
-            UnityEngine.Debug.Log("Playing fire effect");
+            //UnityEngine.Debug.Log("Playing fire effect");
             FireEffect.Play();
             StartCoroutine(InvincibilityCooldown());
         }
-        
 
-        if (this.health < 1) {
+        if (this.health < 1)
+        {
             FireEffect.Stop();
             SmokeEffect.Stop();
             ExplosionEffect.Play();
-            
+            this.isSunk = true;
+
             // Start sinking animation and destroy the ship after it
             StartCoroutine(SinkAndDestroy());
         }
@@ -96,9 +125,10 @@ public class Player : MonoBehaviour
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {
-            rb.isKinematic = true; // Set Rigidbody to Kinematic to ignore physics interactions
+            // Destroy rigidbody to prevent score accumulation
+            Destroy(rb);
         }
-        
+
         // Rotate the ship to simulate sinking from the back
         Quaternion targetRotation = Quaternion.Euler(90f, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z);
         float rotationSpeed = 2f; // Adjust as needed for smoother rotation
@@ -130,20 +160,53 @@ public class Player : MonoBehaviour
         Destroy(gameObject);
     }
 
+    // Increments stats for attacking ship and checks if the hit player has been sunk
+    private void CheckHit(Player ship)
+    {
+        if (isInvincible) { return; }
+        TakeDamage(1);
+        // Add score based on if ship has been sunk or just hit
+        if (this.isSunk)
+        {
+            ship.AddScore(ship, sinkScore);
+        }
+        else
+        {
+            ship.AddScore(ship, hitScore);
+        }
+    }
+
+    private bool getScoreCooldown()
+    {
+        if (scoredRecently)
+        {
+            float currentTime = Time.time;
+            float diffSecs = currentTime - lastScoredTime;
+            if (diffSecs >= scoreCooldown)
+            {
+                return scoredRecently = false;
+            }
+        }
+        return scoredRecently;
+    }
+
     // Detect collisions between the GameObjects with Colliders attached
     void OnCollisionEnter(Collision collision)
     {
-
+        // Hit by player cannonball
         if (collision.gameObject.tag == "Cannonball")
         {
             CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
+            Player ship = cannonball.owner;
+
             // Check if the cannonball's shooter is not this player
             if (cannonball != null && cannonball.owner != this)
             {
-                TakeDamage(1);
+                CheckHit(ship);
             }
         }
 
+        // Hit by bot cannonball
         if (collision.gameObject.tag == "BotCannonBall")
         {
             BotCBallCollision cannonball = collision.gameObject.GetComponent<BotCBallCollision>();
@@ -154,47 +217,43 @@ public class Player : MonoBehaviour
             }
         }
 
-        // Check if other ship has rammed you
-        if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
+        // Check if another ship has rammed you
+        if (collision.gameObject.tag == "Player")
         {
-            Rigidbody rb = collision.gameObject.transform.GetComponent<Rigidbody>();
-            var currentSpeed = rb.velocity.magnitude;
-            if (collision.gameObject.tag == "Player") {
-                // Check other player's current speed to see if it should deal damage
-                Player otherShip = collision.gameObject.GetComponent<Player>();
-                //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
-                //var currentSpeed = rb.velocity.magnitude;
+            Player otherShip = collision.gameObject.GetComponent<Player>();
+            Rigidbody otherRb = collision.gameObject.transform.GetComponent<Rigidbody>();
+            var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
+            var otherShipSpeed = otherRb.velocity.magnitude;
 
-                // needs adjustment
-                if (currentSpeed > 5)
-                {
-                    // Add score if rammed ship is not invincible
-                    if (!this.isInvincible)
-                    {
-                        //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
-                        otherShip.AddScore(otherShip, 1);
-                        TakeDamage(1);
-                    }
-                    
-                }
+            if (currentSpeed > 5.0f)
+            {
+                UnityEngine.Debug.Log($"Current speed: {currentSpeed}");
+                UnityEngine.Debug.Log($"Other ship: {otherShipSpeed}");
             }
 
-            if (collision.gameObject.tag == "Bot") {
-                // Check if other bot ship's speed is fast enough to deal damage
-                BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
-                //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
-                //var currentSpeed = rb.velocity.magnitude;
+            // Check other player's current speed to see if it should deal damage
+            if (currentSpeed > 1.0f && currentSpeed > otherShipSpeed)
+            {
+                // Take damage and add score to ramming ship if this ship is not invincible
+                CheckHit(otherShip);
 
-                // needs adjustment
-                if (currentSpeed > 5)
+            }
+        }
+
+        if (collision.gameObject.tag == "Bot")
+        {
+            // Check if other bot ship's speed is fast enough to deal damage
+            BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
+            var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
+            var otherShipSpeed = otherShip.GetComponent<Rigidbody>().velocity.magnitude;
+
+
+            if (currentSpeed > 5 && currentSpeed > otherShipSpeed)
+            {
+                // Take damage if rammed ship is not invincible
+                if (!this.isInvincible)
                 {
-                    // Add score if rammed ship is not invincible
-                    if (!this.isInvincible)
-                    {
-                        //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
-                        TakeDamage(1);
-                    }
-                    
+                    TakeDamage(1);
                 }
             }
         }
