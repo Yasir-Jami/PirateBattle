@@ -218,11 +218,11 @@ MonoBehaviour:
   patrollingRadius: 100
   RamRadius: 150
   boatSpeed: 35
-  angularSpeed: 60
+  angularSpeed: 90
   acceleration: 10
   stopDist: 10
   autoBrake: 0
-  agentRadius: 0
+  agentRadius: 0.2
   startDelayTime: 5
   delayTime: 0
   isDelay: 0
@@ -239,8 +239,8 @@ Rigidbody:
   m_GameObject: {fileID: 5596455268225142608}
   serializedVersion: 4
   m_Mass: 100
-  m_Drag: 0
-  m_AngularDrag: 0
+  m_Drag: 1
+  m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}

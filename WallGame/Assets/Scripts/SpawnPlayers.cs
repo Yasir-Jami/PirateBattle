@@ -36,7 +36,8 @@ public class SpawnPlayers : MonoBehaviour
             int targetIndex = getPlayerSpawnPoint(newPlayerData.GetPlayerNum());
             yRotation = GetRotation(SpawnList[targetIndex].transform.position);
             Player newPlayer = Instantiate(PlayerShip, SpawnList[targetIndex].transform.position, Quaternion.Euler(0, yRotation, 0));
-            newPlayer.SetShipColour(newPlayerData.GetShipColor());     
+            newPlayer.SetShipColour(newPlayerData.GetShipColor()); 
+            newPlayer.gameObject.name = newPlayerData.GetShipName();    
         }
 
         //Checks remaining space, then spawns bots in remaining spawn points

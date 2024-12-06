@@ -12,8 +12,22 @@ public class TerrainCollider : MonoBehaviour
         if (collision.transform.tag == "Player" || collision.transform.tag == "Bot")
         {
             Debug.Log("Collision at y: " + collision.transform.position);
-            Rigidbody other = collision.rigidbody;
-            //other.AddExplosionForce(force, collision.contacts[0].point, 5);
+        }
+    }
+
+    //Manages collision with ships
+    private void collisionManager(Collision collision)
+    {
+        if (collision.transform.tag == "Player")
+        {
+            Player p = collision.gameObject.GetComponent<Player>();
+            p.Bounce(-collision.GetContact(0).normal);
+        }
+        
+        if (collision.transform.tag == "Bot")
+        {
+            BoatFSM b = collision.gameObject.GetComponent<BoatFSM>();
+            b.Bounce(-collision.GetContact(0).normal);
         }
     }
 }

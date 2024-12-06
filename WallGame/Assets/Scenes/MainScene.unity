@@ -18541,12 +18541,36 @@ PrefabInstance:
       value: Water
       objectReference: {fileID: 0}
     - target: {fileID: 6959672611635706346, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
+      propertyPath: m_TileSize
+      value: 256
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959672611635706346, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
+      propertyPath: m_VoxelSize
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959672611635706346, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
       propertyPath: m_NavMeshData
       value: 
       objectReference: {fileID: 23800000, guid: 6b5082a7a19e42c4b8b5cfe4ddde0880, type: 2}
     - target: {fileID: 6959672611635706346, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
+      propertyPath: m_MinRegionArea
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959672611635706346, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
+      propertyPath: m_BuildHeightMesh
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959672611635706346, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
       propertyPath: m_LayerMask.m_Bits
       value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959672611635706346, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
+      propertyPath: m_OverrideTileSize
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6959672611635706346, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
+      propertyPath: m_OverrideVoxelSize
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9052870844329090694, guid: 07615168d3c6dd5419038da9d6c7c4f6, type: 3}
       propertyPath: m_LocalScale.x

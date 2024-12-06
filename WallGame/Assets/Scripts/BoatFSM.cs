@@ -83,6 +83,8 @@ public class BoatFSM : FSM
     public void SetNone() {
         curState = FSMState.None;
         DisableFiring();
+        Destroy(GetComponent<NavMeshAgent>());
+        Destroy(GetComponent<Rigidbody>());
     }
 
     //Sets the state of the object to Patrol
@@ -170,9 +172,7 @@ public class BoatFSM : FSM
         //Checks if no players in game -> state = None
         if (PlayerList.Length == 0)
         {
-            curState = FSMState.None;
-            Destroy(GetComponent<NavMeshAgent>());
-            Destroy(GetComponent<Rigidbody>());
+            SetNone();
         }
 
         //Go to dead state is no health left
@@ -185,7 +185,10 @@ public class BoatFSM : FSM
 
         //Debug.Log(Vector3.Distance(transform.position, entryPos));
 
-        navAgent.destination = entryPos;
+        if (!navAgent.pathPending)
+        {
+            navAgent.SetDestination(entryPos);
+        }
         navAgent.speed = boatSpeed;
 
         rb.isKinematic = true;
@@ -202,10 +205,22 @@ public class BoatFSM : FSM
     protected void UpdatePatrolState() {
 
         //Debug.Log("NavAgent: " + navAgent);
-        navAgent.destination = patrolPos;
-        navAgent.speed = boatSpeed;
+        //UnityEngine.Debug.Log("PathPending: " + navAgent.pathPending);
+        UnityEngine.Debug.Log("PathStale: " + navAgent.isPathStale);
+        if (!navAgent.pathPending)
+        {
+            navAgent.SetDestination(patrolPos);
+        }
+        if (navAgent.velocity.magnitude == 0 || navAgent.velocity.magnitude > 40)
+        {
+            navAgent.Move(Vector3.forward);
+        }
 
-        UnityEngine.Debug.Log("Velocity: " + rb.velocity.magnitude);
+        //Debugging
+        //UnityEngine.Debug.Log("RBVelocity: " + rb.velocity.magnitude);
+        //UnityEngine.Debug.Log("NASpeed: " + navAgent.speed);
+        //UnityEngine.Debug.Log("NAVelocity: " + navAgent.velocity.magnitude);
+        //UnityEngine.Debug.Log("NADesiredVelocity: " + navAgent.desiredVelocity.magnitude);
 
         //Find another random patrol point if the current point is reached
          if (Vector3.Distance(transform.position, patrolPos) <= patrollingRadius) {
@@ -240,8 +255,10 @@ public class BoatFSM : FSM
         }
         else {
             //Set the destination as the player position
-            navAgent.destination = playerPos;
-        
+            if (!navAgent.pathPending)
+            {
+                navAgent.SetDestination(playerPos);
+            }
             //Check the distance with player boat
             float dist = Vector3.Distance(transform.position, playerPos);
 
@@ -255,16 +272,18 @@ public class BoatFSM : FSM
     /// Idles at current position
     protected void UpdateIdleState() {
         //navAgent.speed = 0;
-        Destroy(GetComponent<NavMeshAgent>());
+        //Destroy(GetComponent<NavMeshAgent>());
+        navAgent.enabled = false;
 
         if (delayTime <= 0 && isDelay == false) {
             ActivateDelay(startDelayTime, true);
         }
         else if (delayTime <= 0 && isDelay == true) {
-            curState = FSMState.Patrol;
-            //navAgent.speed = boatSpeed;
-            setNavAgent();
+            navAgent.enabled = true;
+            //navAgent = gameObject.AddComponent<NavMeshAgent>();
+            //setNavAgent();
             isDelay = false;
+            curState = FSMState.Patrol;
             return;
         }
         curState = FSMState.Idle;
@@ -275,6 +294,10 @@ public class BoatFSM : FSM
         //Declares dead if not already
         if (!bDead) {
             bDead = true;
+        }
+
+        if (isShooting) {
+            DisableFiring();
         }
 
         // Start sinking animation and destroy the ship after it
@@ -304,8 +327,8 @@ public class BoatFSM : FSM
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
 
         // Destroy cannonballs after x seconds
-        //Destroy(rightCannonball, 3f);
-        //Destroy(leftCannonball, 3f);
+        Destroy(rightCannonball, 5f);
+        Destroy(leftCannonball, 5f);
     }
 
     /// Find the next patrol point
@@ -490,25 +513,35 @@ public class BoatFSM : FSM
     // Detect collisions between the GameObjects with Colliders attached
     void OnCollisionEnter(Collision collision)
     {
-        //Checks if a player cannonball collides
-        if (collision.gameObject.tag == "Cannonball")
+        if (collision.gameObject.tag == "Cannonball" || collision.gameObject.tag == "BotCannonBall")
         {
-            CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
-            // Check if the cannonball's shooter is not this player
-            if (cannonball != null && cannonball.owner != this)
+            if (navAgent)
             {
-                TakeDamage(1);
+                //navAgent.ResetPath();
+                navAgent.enabled = false;
+                navAgent.enabled = true;
             }
-        }
 
-        //Checks if a bot cannonball collides
-        if (collision.gameObject.tag == "BotCannonBall")
-        {
-            BotCBallCollision cannonball = collision.gameObject.GetComponent<BotCBallCollision>();
-            // Check if the cannonball's shooter is not this player
-            if (cannonball != null && cannonball.owner != this)
+            //Checks if a player cannonball collides
+            if (collision.gameObject.tag == "Cannonball")
             {
-                TakeDamage(1);
+                CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
+                // Check if the cannonball's shooter is not this player
+                if (cannonball != null && cannonball.owner != this)
+                {
+                    TakeDamage(1);
+                }
+            }
+
+            //Checks if a bot cannonball collides
+            if (collision.gameObject.tag == "BotCannonBall")
+            {
+                BotCBallCollision cannonball = collision.gameObject.GetComponent<BotCBallCollision>();
+                // Check if the cannonball's shooter is not this player
+                if (cannonball != null && cannonball.owner != this)
+                {
+                    TakeDamage(1);
+                }
             }
         }
 
@@ -574,7 +607,6 @@ public class BoatFSM : FSM
     //Recreates and sets the navAgent
     private void setNavAgent()
     {
-        navAgent = gameObject.AddComponent<NavMeshAgent>();
         navAgent.speed = boatSpeed;
         navAgent.angularSpeed = angularSpeed;
         navAgent.acceleration = acceleration;
@@ -585,7 +617,9 @@ public class BoatFSM : FSM
     //Bounces the ship backwards when colliding with an object
     public void Bounce(Vector3 push)
     {
+        navAgent.enabled = false;
         rb.AddForce(push * 50.0f, ForceMode.Impulse);
+        navAgent.enabled = true;
     }
 
 }
