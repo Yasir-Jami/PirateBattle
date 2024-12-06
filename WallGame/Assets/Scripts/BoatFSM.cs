@@ -518,8 +518,8 @@ public class BoatFSM : FSM
             if (navAgent)
             {
                 //navAgent.ResetPath();
-                //navAgent.enabled = false;
-                //navAgent.enabled = true;
+                navAgent.enabled = false;
+                navAgent.enabled = true;
             }
 
             //Checks if a player cannonball collides

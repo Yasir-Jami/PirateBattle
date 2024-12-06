@@ -7,17 +7,18 @@ using UnityEngine;
 public class CannonballCollision : MonoBehaviour
 {
     public Player owner;
-
-    //Multiple Particle effects
-    public ParticleSystem Spark;
-    public ParticleSystem Flash;
-    public ParticleSystem Fire;
-    public ParticleSystem Smoke;
+    public ParticleSystem CannonballExplosionEffect;
 
     // Start is called before the first frame update
     void Start()
     {
+        CannonballExplosionEffect.Stop();
+    }
 
+    // Update is called once per frame
+    void Update()
+    {
+        
     }
 
     void OnCollisionEnter(Collision collision)
@@ -35,28 +36,18 @@ public class CannonballCollision : MonoBehaviour
         }
 
         // Explode on terrain
-        else if (collision.gameObject.tag == "Terrain" || collision.gameObject.tag == "Barrier")
+        else if (collision.gameObject.tag == "Terrain")
         {
-            //Debug.Log(collision.gameObject.tag);
             destroyCannonball();
         }
     }
     
     public void destroyCannonball()
     {
-        activateEffects();
+        CannonballExplosionEffect.Play();
         this.GetComponent<Renderer>().enabled = !GetComponent<Renderer>().enabled;
         Destroy(this.GetComponent<Rigidbody>());
         Destroy(this.gameObject, 0.50f);
-    }
-
-    //Starts all of the effects
-    private void activateEffects()
-    {
-        Spark.Play();
-        Flash.Play();
-        Fire.Play();
-        Smoke.Play();
     }
 
 }
