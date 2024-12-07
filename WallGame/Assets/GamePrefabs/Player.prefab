@@ -491,7 +491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ee189ecd2e0d4ed6ba38cb69380c319, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 300
+  moveSpeed: 150
   playerShip: {fileID: 8340326969902468115}
   arrowHeadPrefab: {fileID: 475641951973519388, guid: e5f2f2b376b7946edb32728e58b9f89f, type: 3}
 --- !u!64 &57372284356469664
