@@ -12,7 +12,7 @@ public class PlayerStatsDisplay : MonoBehaviour
     [SerializeField] TextMeshProUGUI playerNum;
     [SerializeField] TextMeshProUGUI shipName;
     [SerializeField] TextMeshProUGUI shipsSunk;
-    [SerializeField] TextMeshProUGUI timeSurvived;
+    [SerializeField] TextMeshProUGUI shipsHit;
 
     public void Start() 
     {
@@ -26,7 +26,7 @@ public class PlayerStatsDisplay : MonoBehaviour
         playerNum.text = player.getPlayerId().ToString();
         shipName.text = player.getShipName();
         shipsSunk.text = player.getShipsSunk().ToString();
-        timeSurvived.text = player.getTimeSurvived().ToString();
+        shipsHit.text = player.getShipsHit().ToString();
         shipColor.AlterColor(player.getShipColor());
     }
 

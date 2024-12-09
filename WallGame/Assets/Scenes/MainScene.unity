@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.44657826, g: 0.49641263, b: 0.57481676, a: 1}
+  m_IndirectSpecularColor: {r: 0.44657874, g: 0.49641275, b: 0.5748172, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -133,7 +133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1522859}
   m_Layer: 5
-  m_Name: TimeSurvived
+  m_Name: ShipsHit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3556,11 +3556,11 @@ PrefabInstance:
     - target: {fileID: 965670721595636482, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1642999744}
     - target: {fileID: 1332453830103703191, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1777357736}
     - target: {fileID: 1450417293542133813, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -3572,7 +3572,7 @@ PrefabInstance:
     - target: {fileID: 1473427642112782472, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1015619552}
     - target: {fileID: 2508692517505076810, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -3584,7 +3584,7 @@ PrefabInstance:
     - target: {fileID: 3776507345081058282, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1642999744}
     - target: {fileID: 3787149124010582470, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: health
       value: 3
@@ -3612,15 +3612,15 @@ PrefabInstance:
     - target: {fileID: 4490862696636155673, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1683412582}
     - target: {fileID: 4521395297037506106, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1683412582}
     - target: {fileID: 4532679936446665716, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1588950159}
     - target: {fileID: 4633712849183190854, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -3640,11 +3640,11 @@ PrefabInstance:
     - target: {fileID: 5850969578528370697, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1100819079}
     - target: {fileID: 5944808217902585480, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1777357736}
     - target: {fileID: 6109584968368693283, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -3656,7 +3656,7 @@ PrefabInstance:
     - target: {fileID: 6448820040359606994, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1588950159}
     - target: {fileID: 6882271877635047274, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: SelectedColour
       value: 0
@@ -3664,7 +3664,7 @@ PrefabInstance:
     - target: {fileID: 7310977994860547659, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1360077534}
     - target: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Name
       value: PirateShip
@@ -3672,7 +3672,7 @@ PrefabInstance:
     - target: {fileID: 7524606545425806137, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2037445481}
     - target: {fileID: 7648411178806507300, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -3684,11 +3684,11 @@ PrefabInstance:
     - target: {fileID: 7789676416200277438, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1100819079}
     - target: {fileID: 8465408317423796705, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 620047299}
     - target: {fileID: 9187474019946918231, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_LocalScale.x
       value: 50
@@ -4290,7 +4290,7 @@ MonoBehaviour:
   playerNum: {fileID: 142907874}
   shipName: {fileID: 163251794}
   shipsSunk: {fileID: 2113902633}
-  timeSurvived: {fileID: 1663184887}
+  shipsHit: {fileID: 1663184887}
 --- !u!43 &438362303
 Mesh:
   m_ObjectHideFlags: 0
@@ -5920,7 +5920,7 @@ MonoBehaviour:
   playerNum: {fileID: 905517918}
   shipName: {fileID: 890185249}
   shipsSunk: {fileID: 721390994}
-  timeSurvived: {fileID: 1557237879}
+  shipsHit: {fileID: 1557237879}
 --- !u!114 &628109750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6670,7 +6670,7 @@ GameObject:
   m_Component:
   - component: {fileID: 719099722}
   m_Layer: 5
-  m_Name: TimeSurvived
+  m_Name: ShipsHit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9989,7 +9989,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1185521713}
   m_Layer: 5
-  m_Name: TimeSurvived
+  m_Name: ShipsHit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10763,7 +10763,7 @@ GameObject:
   - component: {fileID: 1274740799}
   - component: {fileID: 1274740798}
   m_Layer: 5
-  m_Name: TimeSurvivedText
+  m_Name: ShipsHitText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10808,7 +10808,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Time Sailing
+  m_text: Ships Hit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c5421d755213ec9489b14c2688ce2231, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 402930260f077664e8f3ac9a63ad6ed1, type: 2}
@@ -12428,7 +12428,7 @@ MonoBehaviour:
   playerNum: {fileID: 2074949882}
   shipName: {fileID: 689585757}
   shipsSunk: {fileID: 609118388}
-  timeSurvived: {fileID: 1487859132}
+  shipsHit: {fileID: 1487859132}
 --- !u!114 &1464225062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12572,7 +12572,7 @@ GameObject:
   - component: {fileID: 1487859133}
   - component: {fileID: 1487859132}
   m_Layer: 5
-  m_Name: TimeSurvivedTime
+  m_Name: ShipsHitCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12617,7 +12617,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1:00
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c5421d755213ec9489b14c2688ce2231, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 402930260f077664e8f3ac9a63ad6ed1, type: 2}
@@ -13033,7 +13033,7 @@ GameObject:
   - component: {fileID: 1557237880}
   - component: {fileID: 1557237879}
   m_Layer: 5
-  m_Name: TimeSurvivedTime
+  m_Name: ShipsHitCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13078,7 +13078,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1:00
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c5421d755213ec9489b14c2688ce2231, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 402930260f077664e8f3ac9a63ad6ed1, type: 2}
@@ -13394,7 +13394,7 @@ GameObject:
   - component: {fileID: 1583555442}
   - component: {fileID: 1583555441}
   m_Layer: 5
-  m_Name: TimeSurvivedText
+  m_Name: ShipsHitText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13439,7 +13439,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Time Sailing
+  m_text: Ships Hit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c5421d755213ec9489b14c2688ce2231, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 402930260f077664e8f3ac9a63ad6ed1, type: 2}
@@ -14198,7 +14198,7 @@ GameObject:
   - component: {fileID: 1663184888}
   - component: {fileID: 1663184887}
   m_Layer: 5
-  m_Name: TimeSurvivedTime
+  m_Name: ShipsHitCount
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14243,7 +14243,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 1:00
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c5421d755213ec9489b14c2688ce2231, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 402930260f077664e8f3ac9a63ad6ed1, type: 2}
@@ -16977,7 +16977,7 @@ GameObject:
   - component: {fileID: 2005505607}
   - component: {fileID: 2005505606}
   m_Layer: 5
-  m_Name: TimeSurvivedText
+  m_Name: ShipsHitText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17022,7 +17022,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Time Sailing
+  m_text: Ships Hit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c5421d755213ec9489b14c2688ce2231, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 402930260f077664e8f3ac9a63ad6ed1, type: 2}
