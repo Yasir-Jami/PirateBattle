@@ -131,9 +131,15 @@ MonoBehaviour:
   Flash: {fileID: 1056139128331835571}
   Fire: {fileID: 254299199590136026}
   Smoke: {fileID: 5841237506341702060}
+  rend: {fileID: 6295749304879626917}
 --- !u!4 &5564274393128689528 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1788474603506706631, guid: 67f1ba86a8401ad47900c06fdfd0d87b, type: 3}
+  m_PrefabInstance: {fileID: 6190679520822949823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6295749304879626917 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 195704941731171610, guid: 67f1ba86a8401ad47900c06fdfd0d87b, type: 3}
   m_PrefabInstance: {fileID: 6190679520822949823}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7191317562881035104

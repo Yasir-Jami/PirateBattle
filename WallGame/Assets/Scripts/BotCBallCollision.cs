@@ -25,12 +25,6 @@ public class BotCBallCollision : MonoBehaviour
         if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
         {
             if (collision != null && owner != null) {
-                /*
-                // Check if it hits a player besides own ship
-                if (collision.gameObject.name != owner.name)
-                {
-                    destroyCannonball();
-                }*/
                 if (collision.gameObject.transform != owner.transform)
                 {
                     destroyCannonball();
@@ -49,8 +43,8 @@ public class BotCBallCollision : MonoBehaviour
     //Destroys the cannonball
     void destroyCannonball()
     {
-        activateEffects();
         this.GetComponent<Renderer>().enabled = !GetComponent<Renderer>().enabled;
+        activateEffects();
         Destroy(this.GetComponent<Rigidbody>());
         Destroy(this.gameObject, 0.50f);
     }

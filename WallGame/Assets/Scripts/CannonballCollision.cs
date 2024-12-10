@@ -44,8 +44,8 @@ public class CannonballCollision : MonoBehaviour
     
     public void destroyCannonball()
     {
-        activateEffects();
         this.GetComponent<Renderer>().enabled = !GetComponent<Renderer>().enabled;
+        activateEffects();
         Destroy(this.GetComponent<Rigidbody>());
         Destroy(this.gameObject, 0.50f);
     }
