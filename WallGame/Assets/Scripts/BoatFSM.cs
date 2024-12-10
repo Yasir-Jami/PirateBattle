@@ -78,6 +78,9 @@ public class BoatFSM : FSM
     public ParticleSystem FireEffect; 
     public ParticleSystem ExplosionEffect;
 
+    //Sound for the cannons
+    public AudioSource cannonFireSound;
+
     [SerializeField] private ColourChange Ship;
 
     //Sets the state of the object to None
@@ -320,6 +323,12 @@ public class BoatFSM : FSM
 
     /// Shoot the Cannonballs from the Cannons
     private void FireCannons() {
+
+        if (cannonFireSound != null)
+        {
+            cannonFireSound.Play();
+        }
+        
         //Spawn cannonballs
         GameObject rightCannonball = Instantiate(CannonBall, RightCannonPoint.transform.position, Quaternion.identity) as GameObject;
         GameObject leftCannonball = Instantiate(CannonBall, LeftCannonPoint.transform.position, Quaternion.identity) as GameObject;
