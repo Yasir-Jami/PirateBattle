@@ -8,8 +8,14 @@ using System;
 public class Menu : MonoBehaviour
 {
     private TapGesture gesture;
+    public CanvasSoundManager canvasSoundManager;
     public void Play()
     {
+        if (canvasSoundManager != null)
+        {
+            canvasSoundManager.PlayButtonClickSound();
+        }
+
         SceneManager.LoadScene(1);
     }
 

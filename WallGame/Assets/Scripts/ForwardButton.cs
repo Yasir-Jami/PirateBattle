@@ -8,8 +8,15 @@ public class ForwardButton : MonoBehaviour
 {
     private TapGesture gesture;
     [SerializeField] private PlayerData Player;
+    public CanvasSoundManager canvasSoundManager;
     public void Play()
     {
+    
+        // Play the sound first
+        if (canvasSoundManager != null)
+        {
+            canvasSoundManager.PlayButtonClickSound();
+        }
         Player.NextShipName();
     }
 
