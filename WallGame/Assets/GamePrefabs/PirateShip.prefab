@@ -29292,6 +29292,9 @@ MonoBehaviour:
   ExplosionEffect: {fileID: 2435937239019301037}
   health: 0
   score: 0
+  shipsHit: 0
+  shipsSunk: 0
+  isSunk: 0
   isInvincible: 0
   Ship: {fileID: 0}
 --- !u!114 &6882271877635047274

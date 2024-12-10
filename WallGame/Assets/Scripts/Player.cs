@@ -67,7 +67,7 @@ public class Player : MonoBehaviour
             if (score == sinkScore)
             {
                 player.shipsSunk += 1;
-                UnityEngine.Debug.Log($"{this.name} ships sunk: {player.shipsSunk}");
+                //UnityEngine.Debug.Log($"{this.name} ships sunk: {player.shipsSunk}");
             }
 
             // Add score and ships hit
@@ -164,7 +164,7 @@ public class Player : MonoBehaviour
     // Increments stats for attacking ship and checks if the hit player has been sunk
     private void CheckHit(Player ship)
     {
-        if (isInvincible) { return; }
+        if (this.isInvincible) { return; }
         TakeDamage(1);
         // Add score based on if ship has been sunk or just hit
         if (this.isSunk)
@@ -199,6 +199,7 @@ public class Player : MonoBehaviour
         {
             CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
             Player ship = cannonball.owner;
+            UnityEngine.Debug.Log(ship);
 
             // Check if the cannonball's shooter is not this player
             if (cannonball != null && cannonball.owner != this)
@@ -228,8 +229,8 @@ public class Player : MonoBehaviour
 
             if (currentSpeed > 5.0f)
             {
-                UnityEngine.Debug.Log($"Current speed: {currentSpeed}");
-                UnityEngine.Debug.Log($"Other ship: {otherShipSpeed}");
+                //UnityEngine.Debug.Log($"Current speed: {currentSpeed}");
+                //UnityEngine.Debug.Log($"Other ship: {otherShipSpeed}");
             }
 
             // Check other player's current speed to see if it should deal damage

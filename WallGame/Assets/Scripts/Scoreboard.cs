@@ -6,11 +6,11 @@ public class Scoreboard : MonoBehaviour
 {
     private GameObject[] Players;
     private List<PlayerData> PlayerList = new List<PlayerData>();
+    private List<PlayerStats> GlobalPlayerStats = new List<PlayerStats>();
 
     public PlayerStats player1;
     public PlayerStats player2;
     public PlayerStats player3;
-    public PlayerStats[] playerStats;
 
     [SerializeField] public GameObject player1Display;
     [SerializeField] public GameObject player2Display;
@@ -19,9 +19,9 @@ public class Scoreboard : MonoBehaviour
 
     public void Start()
     {
-        playerStats = new PlayerStats[] {player1, player2, player3};
         playerDisplays = new GameObject[] {player1Display, player2Display, player3Display};
         PlayerList = PlayerDataController.players;
+        GlobalPlayerStats = GameController.getPlayerStats();
         Debug.Log(PlayerList.Count);
         Initialize();
     }
@@ -29,12 +29,12 @@ public class Scoreboard : MonoBehaviour
     // Displays stats of a player
     public void displayStats(int index)
     {
-        Debug.Log("Player: " + playerStats[index]);
-        if (playerStats[index] != null)
+        
+        if (GlobalPlayerStats[index] != null)
         {
             playerDisplays[index].SetActive(true);
             PlayerStatsDisplay target = playerDisplays[index].GetComponent<PlayerStatsDisplay>();
-            target.setPlayer(playerStats[index]);
+            target.setPlayer(GlobalPlayerStats[index]);
             target.loadStats();
         }
     }
@@ -43,7 +43,6 @@ public class Scoreboard : MonoBehaviour
     {
         for (int d = 0;d < PlayerList.Count;d++) {
             PlayerData target = PlayerList[d];
-            playerStats[d] = new PlayerStats(target.GetPlayerNum(), target.GetShipName(), target.GetShipColor());
             displayStats(d);
         }
     }
