@@ -65,8 +65,8 @@ public class ShipFire : MonoBehaviour
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * zForce;
 
         // Destroy cannonballs after x seconds
-        Destroy(rightCannonball, 1.2f);
-        Destroy(leftCannonball, 1.2f);
+        Destroy(rightCannonball, 3.0f);
+        Destroy(leftCannonball, 3.0f);
     }
 
     // Check if player can fire

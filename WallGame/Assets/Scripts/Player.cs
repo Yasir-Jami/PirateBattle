@@ -8,6 +8,9 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    //For the cannonfire button
+    public GameObject fireButton;
+
     public ParticleSystem SmokeEffect;  // Drag your smoke particle system here in the Inspector
     public ParticleSystem FireEffect; // Drag your fire particle system in the inspector
     public ParticleSystem ExplosionEffect;
@@ -121,6 +124,7 @@ public class Player : MonoBehaviour
 
     private IEnumerator SinkAndDestroy()
     {
+        fireButton.SetActive(false);
         // Disable Rigidbody or make it kinematic to avoid interference from physics
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
@@ -238,8 +242,10 @@ public class Player : MonoBehaviour
             {
                 // Take damage and add score to ramming ship if this ship is not invincible
                 CheckHit(otherShip);
-
+                otherShip.Bounce(-collision.GetContact(0).normal);
+                return;
             }
+            otherShip.Bounce(-collision.GetContact(0).normal);
         }
 
         if (collision.gameObject.tag == "Bot")
@@ -257,6 +263,7 @@ public class Player : MonoBehaviour
                 {
                     TakeDamage(1);
                 }
+                otherShip.Bounce(-collision.GetContact(0).normal);
             }
         }
     }
@@ -274,6 +281,6 @@ public class Player : MonoBehaviour
     public void Bounce(Vector3 push)
     {
         Rigidbody rb = GetComponent<Rigidbody>();
-        rb.AddForce(push * 50.0f, ForceMode.Impulse);
+        rb.AddForce(push * 2000.0f, ForceMode.Impulse);
     }
 }

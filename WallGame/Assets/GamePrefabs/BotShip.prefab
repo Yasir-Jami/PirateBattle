@@ -16,6 +16,14 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2475651776285808740, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2650769281713775280, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2922081040138320111, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -35,6 +43,22 @@ PrefabInstance:
     - target: {fileID: 3787149124010582470, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4394741987052187188, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4394741987052187188, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4394741987052187188, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4394741987052187188, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4467881273640709652, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_LocalScale.x
@@ -99,6 +123,10 @@ PrefabInstance:
     - target: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8609029765141981715, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9187474019946918231, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_LocalScale.x
@@ -191,6 +219,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1352378357743296816, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
   m_PrefabInstance: {fileID: 3083028794700158737}
   m_PrefabAsset: {fileID: 0}
+--- !u!198 &4282844378749095594 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1271886600946129339, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 3083028794700158737}
+  m_PrefabAsset: {fileID: 0}
 --- !u!198 &4889988627144575686 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 7572139652631518679, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
@@ -225,7 +258,7 @@ MonoBehaviour:
   patrollingRadius: 100
   RamRadius: 150
   boatSpeed: 35
-  angularSpeed: 90
+  angularSpeed: 120
   acceleration: 10
   stopDist: 10
   autoBrake: 0
@@ -234,7 +267,7 @@ MonoBehaviour:
   delayTime: 0
   isDelay: 0
   SmokeEffect: {fileID: 4889988627144575686}
-  FireEffect: {fileID: 7537580995544216622}
+  FireEffect: {fileID: 4282844378749095594}
   ExplosionEffect: {fileID: 834888867219333548}
   Ship: {fileID: 8452028989232359547}
 --- !u!54 &2279263958264696352
@@ -305,7 +338,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5596455268225142608}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 4c8f3cb0a9f832545af3854b17430a30, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -313,18 +346,13 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!198 &7537580995544216622 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 4779378723231277887, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
-  m_PrefabInstance: {fileID: 3083028794700158737}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8452028989232359547 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6882271877635047274, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
