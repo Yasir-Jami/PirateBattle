@@ -19,6 +19,7 @@ public class ShipFire : MonoBehaviour
     public Transform leftCannonPoint;
     private CannonballCollision rightCollision;
     private CannonballCollision leftCollision;
+    public AudioSource cannonFireSound;
     private float cooldown = 1.0f;
     private float lastPressTime = 0f;
     private bool firedRecently = false;
@@ -43,8 +44,14 @@ public class ShipFire : MonoBehaviour
 
     private void fireCannon()
     {
+
         lastPressTime = Time.time;
         firedRecently = true;
+
+        if (cannonFireSound != null)
+        {
+            cannonFireSound.Play();
+        }
         // Spawn cannonballs
         GameObject rightCannonball = Instantiate(projectile, rightCannonPoint.transform.position, Quaternion.identity) as GameObject;
         GameObject leftCannonball = Instantiate(projectile, leftCannonPoint.transform.position, Quaternion.identity) as GameObject;
