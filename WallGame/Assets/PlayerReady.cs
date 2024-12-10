@@ -8,6 +8,7 @@ using System;
 public class PlayerReady : MonoBehaviour
 {
     [SerializeField] private PlayerData player;
+    public CanvasSoundManager canvasSoundManager;
 
     //Buttons for Player to ready up
     public GameObject Ready;
@@ -48,6 +49,12 @@ public class PlayerReady : MonoBehaviour
 
     public void ManageButtons()
     {
+        // Play the sound first
+        if (canvasSoundManager != null)
+        {
+            canvasSoundManager.PlayButtonClickSound();
+        }
+
         if (Ready.activeSelf)
         {
             Ready.SetActive(false);

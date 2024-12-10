@@ -7,9 +7,16 @@ using System;
 public class ColourChangeButton : MonoBehaviour
 {
     private TapGesture gesture;
+    public CanvasSoundManager canvasSoundManager;
     [SerializeField] private PlayerData Player;
     public void Play()
     {
+        // Play the sound first
+        if (canvasSoundManager != null)
+        {
+            canvasSoundManager.PlayButtonClickSound();
+        }
+        
         if (!Player.getReady())
         {
             Player.ChangeColor();

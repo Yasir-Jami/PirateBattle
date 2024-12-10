@@ -8,6 +8,9 @@ public class HowToButton : MonoBehaviour
 {
     public GameObject HowToMenu;
     private TapGesture gesture;
+    public GameObject HowToMove;
+    public GameObject HowToShoot;
+    public GameObject HowToWin;
 
     // Start is called before the first frame update
     private void OnEnable()
@@ -36,6 +39,9 @@ public class HowToButton : MonoBehaviour
         if (HowToMenu != null)
         {
             HowToMenu.SetActive(true);
+            HowToMove.SetActive(true);
+            HowToShoot.SetActive(false);
+            HowToWin.SetActive(false);
         }
         else
         {

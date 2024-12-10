@@ -12,6 +12,8 @@ public class ShootNext : MonoBehaviour
     public GameObject HowToWin;
     private TapGesture gesture;
 
+    public CanvasSoundManager canvasSoundManager;
+
     // Start is called before the first frame update
     private void OnEnable()
     {
@@ -36,6 +38,11 @@ public class ShootNext : MonoBehaviour
 
     public void HideHowToPanel()
     {
+        if (canvasSoundManager != null)
+        {
+            canvasSoundManager.PlayButtonClickSound();
+        }
+
         if (HowToShoot != null)
         {
             HowToShoot.SetActive(false);

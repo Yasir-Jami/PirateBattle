@@ -9,6 +9,8 @@ public class ShootBack : MonoBehaviour
     public GameObject HowToShoot;
     private TapGesture gesture;
 
+    public CanvasSoundManager canvasSoundManager;
+
     // Start is called before the first frame update
     private void OnEnable()
     {
@@ -33,6 +35,11 @@ public class ShootBack : MonoBehaviour
 
     public void HideHowToPanel()
     {
+        if (canvasSoundManager != null)
+        {
+            canvasSoundManager.PlayButtonClickSound();
+        }
+
         if (HowToMove != null)
         {
             HowToMove.SetActive(true);
