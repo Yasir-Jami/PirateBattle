@@ -13,18 +13,30 @@ public class GameController : MonoBehaviour
     public GameStartScript GameStartScript;
     public PrimaryGameScript PrimaryGameScript;
     public GameOverScript GameOverScript;
-
+    
     //Declares NPC and List of NPCs in game
     public GameObject[] NPCs;
-    public BoatFSM BoatFSM;
-
     public GameObject[] Players;
-
+    public BoatFSM BoatFSM;
+    private List<PlayerData> PlayerList = new List<PlayerData>();
+    public static List<PlayerStats> GlobalPlayerStats = new List<PlayerStats>();
 
     // Start is called before the first frame update
     void Start()
     {
         NPCs = GameObject.FindGameObjectsWithTag("Bot");
+        Players = GameObject.FindGameObjectsWithTag("Player");
+        PlayerList = PlayerDataController.players;
+
+        // Initialize player stats
+        for (int i = 0; i < PlayerList.Count; i++)
+        {
+            GlobalPlayerStats.Add(
+                new PlayerStats(PlayerList[i].GetPlayerNum(), 
+                PlayerList[i].GetShipName(), 
+                PlayerList[i].GetShipColor())
+                );
+        }
 
         //Debug.Log(NPCs[0].GetComponent<BoatFSM>());
         PauseBots();
@@ -43,6 +55,15 @@ public class GameController : MonoBehaviour
         //Debug.Log(GameOverScreen.activeSelf);
         NPCs = GameObject.FindGameObjectsWithTag("Bot");
         Players = GameObject.FindGameObjectsWithTag("Player");
+
+        // Constantly track score for each player
+        for (int i = 0; i < Players.Length; i++)
+        {
+            int statsIndex = GlobalPlayerStats.FindIndex(stats => stats.getShipName() == Players[i].name);
+            GlobalPlayerStats[statsIndex].setShipsHit(Players[i].GetComponent<Player>().shipsHit);
+            GlobalPlayerStats[statsIndex].setShipsSunk(Players[i].GetComponent<Player>().shipsSunk);         
+        }
+
         if (GameStartScreen.activeSelf == true && GameStartScript.remaining == -2)
         {
             GameStartScreen.SetActive(false);
@@ -81,6 +102,11 @@ public class GameController : MonoBehaviour
             Player targetPlayer = Players[p].GetComponent<Player>();
 
         }
+    }
+
+    public static List<PlayerStats> getPlayerStats()
+    {
+        return GlobalPlayerStats;
     }
 
     private void DisplayScores()
