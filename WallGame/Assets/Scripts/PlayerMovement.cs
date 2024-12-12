@@ -1,5 +1,6 @@
 using UnityEngine;
 using TouchScript.Gestures.TransformGestures;
+using System.Collections;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -50,7 +51,7 @@ public class PlayerMovement : MonoBehaviour
         /*method for when object becomes active in the game
         Get the TransformGesture component and subscribe to events*/
         transformGesture = GetComponent<TransformGesture>(); //detect the drag gesture
-        transformGesture.TransformStarted += OnDragStart; //when drag starts 
+        transformGesture.TransformStarted += HandleDragStart; //when drag starts 
         transformGesture.TransformCompleted += OnDragEnd; //drag has ended
         /*here we are creating the invisible plane the object is going to move on
         vector3.up tells the direction of the plane, this means horizontally parallel
@@ -63,11 +64,11 @@ public class PlayerMovement : MonoBehaviour
     {
         //unsubscribe from events to prevent memory leaks
         //resets it incase they were saved
-        transformGesture.TransformStarted -= OnDragStart;
+        transformGesture.TransformStarted -= HandleDragStart;
         transformGesture.TransformCompleted -= OnDragEnd;
     }
 
-    private void OnDragStart(object sender, System.EventArgs e)
+    private void OnDragStart()
     {
         //indicate drag has started
         //Debug.Log("Drag started");
@@ -91,6 +92,16 @@ public class PlayerMovement : MonoBehaviour
         }
 
     }
+    private void HandleDragStart(object sender, System.EventArgs e)
+    {
+        StartCoroutine(DelayedDragStart());
+    }
+
+    private IEnumerator DelayedDragStart()
+    {
+        yield return new WaitForSeconds(0.2f);
+        OnDragStart();
+    }
 
     private void OnDragEnd(object sender, System.EventArgs e)
     {
@@ -112,18 +123,10 @@ public class PlayerMovement : MonoBehaviour
         if (arrowHeadInstance != null) arrowHeadInstance.SetActive(false);
     }
 
-    void stopShip(Rigidbody rb)
+    public void stopShip(Rigidbody rb)
     {
         rb.velocity = Vector3.zero; // Reset the velocity
         moveToTarget = false;       // Disable movement flag
-    }
-
-    void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot" || collision.gameObject.tag == "Terrain")
-        {
-            stopShip(rb);
-        }
     }
 
     private void FixedUpdate()
@@ -165,13 +168,14 @@ public class PlayerMovement : MonoBehaviour
 
         // Ship movement logic
         else if (moveToTarget && !isDragging)
+        
         {
             if (arrowHeadInstance != null)
             {
                 arrowHeadInstance.SetActive(false);
             }
             
-
+            
             Vector3 moveTarget = new Vector3(targetPosition.x, transform.position.y, targetPosition.z);
             Vector3 direction = (moveTarget - transform.position).normalized;
 
@@ -181,15 +185,17 @@ public class PlayerMovement : MonoBehaviour
             {
                 Vector3 newPosition = Vector3.MoveTowards(transform.position, moveTarget, moveSpeed * Time.deltaTime);
                 rb.MovePosition(newPosition);
-                //Debug.Log($"Current Position: {transform.position}, Target Position: {targetPosition}");
-                //Debug.Log($"Move To Target: {moveToTarget}, Velocity: {rb.velocity}");
+                    //Debug.Log($"Current Position: {transform.position}, Target Position: {targetPosition}");
+                    //Debug.Log($"Move To Target: {moveToTarget}, Velocity: {rb.velocity}");
             }
+            
             else
             {
                 stopShip(rb); // Stop when close to the target
             }
 
         }
+
     }
 }
 
