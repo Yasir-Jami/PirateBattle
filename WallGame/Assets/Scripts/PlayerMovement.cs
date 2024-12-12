@@ -1,6 +1,9 @@
 using UnityEngine;
 using TouchScript.Gestures.TransformGestures;
 using System.Collections;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
+
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -43,7 +46,7 @@ public class PlayerMovement : MonoBehaviour
         {
             arrowHeadInstance = Instantiate(arrowHeadPrefab, transform.position, Quaternion.identity);
             arrowHeadInstance.SetActive(false); // Initially hidden
-            Debug.Log("Arrowhead prefab instantiated.");
+            //Debug.Log("Arrowhead prefab instantiated.");
         }
     }
     private void OnEnable()
@@ -68,8 +71,21 @@ public class PlayerMovement : MonoBehaviour
         transformGesture.TransformCompleted -= OnDragEnd;
     }
 
+    private void HandleDragStart(object sender, System.EventArgs e)
+    {
+        // Check if the pointer is over a UI element before allowing dragging
+        if (IsTouchOverUI())
+        {
+            Debug.Log("Touch started on UI. Ignoring drag.");
+            return; // Ignore drag start if touch is over a UI element
+        }
+        OnDragStart();
+    }
+
     private void OnDragStart()
     {
+        
+        
         //indicate drag has started
         //Debug.Log("Drag started");
         isDragging = true;
@@ -92,16 +108,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
     }
-    private void HandleDragStart(object sender, System.EventArgs e)
-    {
-        StartCoroutine(DelayedDragStart());
-    }
 
-    private IEnumerator DelayedDragStart()
-    {
-        yield return new WaitForSeconds(0.2f);
-        OnDragStart();
-    }
 
     private void OnDragEnd(object sender, System.EventArgs e)
     {
@@ -129,11 +136,41 @@ public class PlayerMovement : MonoBehaviour
         moveToTarget = false;       // Disable movement flag
     }
 
+    private bool IsTouchOverUI()
+    {
+        if (Input.touchCount > 0) // Check if there's an active touch
+        {
+            Touch touch = Input.GetTouch(0); // Get the first touch
+            PointerEventData eventData = new PointerEventData(EventSystem.current)
+            {
+                position = touch.position
+            };
+
+            List<RaycastResult> results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(eventData, results);
+
+            // Check if any UI elements were hit
+            if (results.Count > 0)
+            {
+                Debug.Log("Touch is over a UI element.");
+                return true;
+            }
+        }
+
+        return false; // No touch over UI
+    }
+
     private void FixedUpdate()
     {
         //this is to constantly update the line and rotate the object
-        if (isDragging && lineRenderer != null)
+        if (isDragging)
         {
+            if (IsTouchOverUI())
+            {
+                stopShip(rb);
+                return;
+            }
+
             stopShip(rb);
             
             //update the line's end position to follow the drag

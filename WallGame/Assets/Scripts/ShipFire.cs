@@ -2,10 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TouchScript.Gestures;
-using System.Diagnostics;
 using System;
-using System.Net;
-using System.Collections.Specialized;
+
+
 
 public class ShipFire : MonoBehaviour
 {
@@ -13,7 +12,7 @@ public class ShipFire : MonoBehaviour
     public float yForce = 0.0f;
     public float zForce = 300.0f;
     public Player player;
-    private TapGesture gesture;
+    private TapGesture tapGesture;
     public GameObject projectile;
     public Transform rightCannonPoint;
     public Transform leftCannonPoint;
@@ -26,12 +25,13 @@ public class ShipFire : MonoBehaviour
     
     private void OnEnable()
     {
-        GetComponent<TapGesture>().Tapped += tappedHandler;
+        tapGesture = GetComponent<TapGesture>();
+        tapGesture.Tapped += tappedHandler;
     }
 
     private void OnDisable()
     {
-        GetComponent<TapGesture>().Tapped -= tappedHandler;
+        tapGesture.Tapped -= tappedHandler;
     }
 
     private void tappedHandler(object sender, EventArgs e)
@@ -67,6 +67,8 @@ public class ShipFire : MonoBehaviour
         // Destroy cannonballs after x seconds
         Destroy(rightCannonball, 3.0f);
         Destroy(leftCannonball, 3.0f);
+        
+        Debug.Log("Cannon fired!");
     }
 
     // Check if player can fire
@@ -82,12 +84,6 @@ public class ShipFire : MonoBehaviour
             }
         }
         return firedRecently;
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-
     }
 
     // Update is called once per frame
