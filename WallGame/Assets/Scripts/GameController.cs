@@ -61,7 +61,8 @@ public class GameController : MonoBehaviour
         {
             int statsIndex = GlobalPlayerStats.FindIndex(stats => stats.getShipName() == Players[i].name);
             GlobalPlayerStats[statsIndex].setShipsHit(Players[i].GetComponent<Player>().shipsHit);
-            GlobalPlayerStats[statsIndex].setShipsSunk(Players[i].GetComponent<Player>().shipsSunk);         
+            GlobalPlayerStats[statsIndex].setShipsSunk(Players[i].GetComponent<Player>().shipsSunk);
+            GlobalPlayerStats[statsIndex].setScore(Players[i].GetComponent<Player>().score);
         }
 
         if (GameStartScreen.activeSelf == true && GameStartScript.remaining == -2)
