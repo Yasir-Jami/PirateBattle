@@ -247,9 +247,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1008044583106529263}
-    - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 57372284356469664}
   m_SourcePrefab: {fileID: 100100000, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
 --- !u!114 &1779729923354153663 stripped
 MonoBehaviour:
@@ -352,28 +349,6 @@ MonoBehaviour:
   moveSpeed: 150
   playerShip: {fileID: 8340326969902468115}
   arrowHeadPrefab: {fileID: 475641951973519388, guid: e5f2f2b376b7946edb32728e58b9f89f, type: 3}
---- !u!64 &57372284356469664
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2329459490002023828}
-  m_Material: {fileID: 13400000, guid: 4c8f3cb0a9f832545af3854b17430a30, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!4 &4084788849847327874 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9187474019946918231, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
@@ -532,7 +507,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 31dbe1f047a081845bd95a5b256ee829, type: 3}
+  m_audioClip: {fileID: 8300000, guid: b57a5b81c8663e14bbf70a3cc6ff01ad, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.4
   m_Pitch: 1
