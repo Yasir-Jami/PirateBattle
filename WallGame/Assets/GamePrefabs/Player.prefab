@@ -183,6 +183,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1779729923354153663}
     - target: {fileID: 3787149124010582470, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: health
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3787149124010582470, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: fireButton
       value: 
       objectReference: {fileID: 8036450705246627597}
@@ -355,6 +359,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8951902273826720111}
+    - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4516746112336459656}
   m_SourcePrefab: {fileID: 100100000, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
 --- !u!114 &1779729923354153663 stripped
 MonoBehaviour:
@@ -424,8 +431,8 @@ Rigidbody:
   m_GameObject: {fileID: 2329459490002023828}
   serializedVersion: 4
   m_Mass: 100
-  m_Drag: 0
-  m_AngularDrag: 1
+  m_Drag: 1.3
+  m_AngularDrag: 0.07
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -440,7 +447,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 84
+  m_Constraints: 116
   m_CollisionDetection: 2
 --- !u!114 &1008044583106529263
 MonoBehaviour:
@@ -470,6 +477,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canvas: {fileID: 2677763466806413432}
+--- !u!65 &4516746112336459656
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2329459490002023828}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.5, y: 4, z: 8}
+  m_Center: {x: 0, y: 2.1, z: 0}
 --- !u!4 &4084788849847327874 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9187474019946918231, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}

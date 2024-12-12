@@ -47,7 +47,7 @@ public class ColourChange : MonoBehaviour
     void Start()
     {
         //Sets up the dictionary
-        Debug.Log("Dictionary at Start: " + colourMaterials);
+        //Debug.Log("Dictionary at Start: " + colourMaterials);
         if (colourMaterials == null)
         {
             Initialize();
@@ -59,19 +59,19 @@ public class ColourChange : MonoBehaviour
     public void SetColour(string colourName)
     {
         // If no material is found, set to default ERROR handling
-        Debug.Log(colourMaterials);
-        Debug.Log(colourName);
+        //Debug.Log(colourMaterials);
+        //Debug.Log(colourName);
         if (colourMaterials == null)
         {
             string temp = colourName;
-            Debug.Log("Temp: " + temp);
+            //Debug.Log("Temp: " + temp);
             Initialize();
-            Debug.Log("Has Colour: " + colourMaterials.ContainsKey(temp));
+            //Debug.Log("Has Colour: " + colourMaterials.ContainsKey(temp));
             SetColour(temp);
         }
         else if (!colourMaterials.ContainsKey(colourName)) 
         {
-            Debug.LogWarning($"Colour '{colourName}' not found. Using default.");
+            //Debug.LogWarning($"Colour '{colourName}' not found. Using default.");
             colourName = "Default";
         }
 

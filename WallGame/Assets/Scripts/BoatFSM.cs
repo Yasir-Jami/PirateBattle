@@ -35,7 +35,7 @@ public class BoatFSM : FSM
     public int health = 3;
     public bool isInvincible = false; // Tracks if the ship is invincible
     private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
-    private bool isColliding = false;
+    public bool isColliding = false;
 
     //Player List
     private GameObject[] PlayerList;
@@ -69,7 +69,7 @@ public class BoatFSM : FSM
     [SerializeField] float agentRadius;
 
     //Delay Effect values
-    public int startDelayTime = 5;
+    public int startDelayTime = 2;
     public int delayTime = 0;
     public bool isDelay = false;
 
@@ -139,7 +139,7 @@ public class BoatFSM : FSM
         curCooldown = cooldown;
 
         //Get the target enemy(Player)
-        UnityEngine.Debug.Log("List Length: " + PlayerList.Length);
+        //UnityEngine.Debug.Log("List Length: " + PlayerList.Length);
         if (PlayerList.Length == 0) {
             playerPos = transform.position;
         }
@@ -184,6 +184,12 @@ public class BoatFSM : FSM
             curState = FSMState.Dead;
     }
 
+    //Fixed update override
+    protected override void FSMFixedUpdate()
+    {
+
+    }
+
     /// Entry State
     protected void UpdateEntryState() {
 
@@ -222,20 +228,19 @@ public class BoatFSM : FSM
 
         navAgent.speed = boatSpeed;
 
-        //Debugging
-        //UnityEngine.Debug.Log("RBVelocity: " + rb.velocity.magnitude);
-        //UnityEngine.Debug.Log("NASpeed: " + navAgent.speed);
-        //UnityEngine.Debug.Log("NAVelocity: " + navAgent.velocity.magnitude);
-        //UnityEngine.Debug.Log("NADesiredVelocity: " + navAgent.desiredVelocity.magnitude);
-
         //Find another random patrol point if the current point is reached
          if (Vector3.Distance(transform.position, patrolPos) <= patrollingRadius) {
-            print("Reached the destination point\ncalculating the next point");
+            //print("Reached the destination point\ncalculating the next point");
             FindNextPoint();
+        }
+        //If colliding with bot, pauses the nav agent
+        if (isColliding)
+        {
+            navAgent.isStopped = true;
         }
 
         if (Vector3.Distance(transform.position, playerPos) <= RamRadius) {
-            print("Switch to Ram Position");
+            //print("Switch to Ram Position");
             curState = FSMState.Ram;
         }
 
@@ -258,12 +263,19 @@ public class BoatFSM : FSM
         if (playerPos == null)
         {
             curState = FSMState.Patrol;
+            return;
         }
         else {
             //Set the destination as the player position
             if (!navAgent.pathPending && !isColliding)
             {
                 navAgent.SetDestination(playerPos);
+            }
+            
+            if (isColliding)
+            {
+                curState = FSMState.Idle;
+                return;
             }
 
             //Check the distance with player boat
@@ -279,17 +291,20 @@ public class BoatFSM : FSM
     
     /// Idles at current position
     protected void UpdateIdleState() {
-        navAgent.speed = 0;
-        //Destroy(GetComponent<NavMeshAgent>());
         navAgent.isStopped = true;
+
+        //Initiate interval firing if not doing so already
+        if (!isShooting)
+        {
+            InvokeRepeating("FireCannons", 3f, shootRate);
+            isShooting = true;
+        }
 
         if (delayTime <= 0 && isDelay == false) {
             ActivateDelay(startDelayTime, true);
         }
         else if (delayTime <= 0 && isDelay == true) {
             navAgent.isStopped = false;
-            //navAgent = gameObject.AddComponent<NavMeshAgent>();
-            //setNavAgent();
             isDelay = false;
             isColliding = false;
             curState = FSMState.Patrol;
@@ -348,9 +363,8 @@ public class BoatFSM : FSM
 
     /// Find the next patrol point
     protected void FindNextPoint() {
-        print("Finding next point");
+        //print("Finding next point");
         int rndIndex = Random.Range(0, pointList.Length);
-        float rndRadius = 10.0f;
 
         Vector3 rndPosition = Vector3.zero;
         patrolPos = pointList[rndIndex].transform.position + rndPosition;
@@ -491,6 +505,7 @@ public class BoatFSM : FSM
         //Destroys NavMeshAgent and rigidbody preventing unnecessary movement and collisions
         Destroy(GetComponent<NavMeshAgent>());
         Destroy(GetComponent<Rigidbody>());
+        Destroy(GetComponent<Collider>());
         
         // Rotate the ship to simulate sinking from the back
         Quaternion targetRotation = Quaternion.Euler(90f, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z);
@@ -550,64 +565,84 @@ public class BoatFSM : FSM
                     TakeDamage(1);
                 }
             }
+            return;
         }
 
         // Check if other ship has rammed you
         if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
         {
+            UnityEngine.Debug.Log("Collision with " + collision.gameObject);
             Rigidbody rb = collision.gameObject.transform.GetComponent<Rigidbody>();
             var otherSpeed = rb.velocity.magnitude;
-            var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
+            //var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
+            isColliding = true;
+
+            UnityEngine.Debug.Log("otherSpeed: " + otherSpeed);
+            //UnityEngine.Debug.Log("currentSpeed: " + currentSpeed);
+            UnityEngine.Debug.Log("NavVel: " + navAgent.velocity.magnitude);
 
             //Checks if player rammed this ship
             if (collision.gameObject.tag == "Player") {
-                isColliding = true;
-                // Check other player's current speed to see if it should deal damage
+                PlayerMovement pMove = collision.gameObject.GetComponent<PlayerMovement>();
+                pMove.stopShip(rb);
+                // Gets Player Component
                 Player otherShip = collision.gameObject.GetComponent<Player>();
-                //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
-                //var currentSpeed = rb.velocity.magnitude;
 
-                // needs adjustment
-                if (currentSpeed > 1.0f && currentSpeed > otherSpeed)
+                //if (currentSpeed > 1.0f && currentSpeed > otherSpeed)
+                if (otherSpeed > navAgent.velocity.magnitude)
                 {
                     // Add score if rammed ship is not invincible
-                    if (!this.isInvincible && !otherShip.isInvincible)
+                    if (!this.isInvincible)
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
                         otherShip.AddScore(otherShip, 1);
                         TakeDamage(1);
-                        //curState = FSMState.Idle;
+                        curState = FSMState.Idle;
                     }
+                    UnityEngine.Debug.Log("Inside Player Bounce");
                     otherShip.Bounce(-collision.GetContact(0).normal);
                     return;
                 }
+                curState = FSMState.Idle;
+                UnityEngine.Debug.Log("Outside Player Bounce");
                 otherShip.Bounce(-collision.GetContact(0).normal);
+                return;
             }
 
             //Checks if bot rammed this boat
             if (collision.gameObject.tag == "Bot") {
-                isColliding = true;
-                // Check if other bot ship's speed is fast enough to deal damage
+                // Gets the Bot Component
                 BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
-                //UnityEngine.Debug.Log("Magnitude: " + rb.velocity.magnitude);
-                //var currentSpeed = rb.velocity.magnitude;
+                NavMeshAgent otherNavAgent = collision.gameObject.GetComponent<NavMeshAgent>();
 
-                // needs adjustment
-                if (currentSpeed > 5 && currentSpeed > otherSpeed)
+                // Checks nav agent velocity
+                if (otherNavAgent.velocity.magnitude > 25.0f)
                 {
-                    //Damage if other ship is fast enough
+                    //Damage if both bots are vulnerable
                     if (!this.isInvincible && !otherShip.isInvincible)
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
                         TakeDamage(1);
-                        //curState = FSMState.Idle;
+                        curState = FSMState.Idle;
                     }
+                    //Bounce other ship and return
+                    UnityEngine.Debug.Log("Inside Bot Bounce");
                     otherShip.Bounce(-collision.GetContact(0).normal);
                     return;
                 }
+                UnityEngine.Debug.Log("Outside Bot Bounce");
                 otherShip.Bounce(-collision.GetContact(0).normal);
             }
-            //curState = FSMState.Idle;
+        }
+    }
+
+    public void OnCollisionExit(Collision collision)
+    {
+        if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
+        {
+            UnityEngine.Debug.Log("Collision ended with " + collision.gameObject);
+            isColliding = false;
+            navAgent.isStopped = false;
         }
     }
 
@@ -631,7 +666,7 @@ public class BoatFSM : FSM
     public void Bounce(Vector3 push)
     {
         navAgent.isStopped = true;
-        rb.AddForce(push * 2000.0f, ForceMode.Impulse);
+        rb.AddForce(push * 2500.0f, ForceMode.Impulse);
         navAgent.isStopped = false;
     }
 
