@@ -10,7 +10,8 @@ using UnityEngine.AI;
 public class Player : MonoBehaviour
 {
     //For the cannonfire button
-    public GameObject fireButton;
+    //public GameObject fireButton;
+    public ShipFire firingMechanism;
 
     public ParticleSystem SmokeEffect;  // Drag your smoke particle system here in the Inspector
     public ParticleSystem FireEffect; // Drag your fire particle system in the inspector
@@ -49,6 +50,12 @@ public class Player : MonoBehaviour
         {
             ExplosionEffect.Stop();
         }
+        /*
+        if (firingMechanism)
+        {
+            firingMechanism.EnableFiring();  
+        }
+        */
     }
 
     // Update is called once per frame
@@ -125,7 +132,11 @@ public class Player : MonoBehaviour
 
     private IEnumerator SinkAndDestroy()
     {
-        fireButton.SetActive(false);
+        //fireButton.SetActive(false);
+        if (firingMechanism)
+        {
+            firingMechanism.DisableFiring();  
+        }
         // Disable Rigidbody or make it kinematic to avoid interference from physics
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
@@ -212,6 +223,7 @@ public class Player : MonoBehaviour
             {
                 CheckHit(ship);
             }
+            return;
         }
 
         // Hit by bot cannonball
@@ -223,6 +235,7 @@ public class Player : MonoBehaviour
             {
                 TakeDamage(1);
             }
+            return;
         }
 
         // Check if another ship has rammed you
@@ -233,13 +246,14 @@ public class Player : MonoBehaviour
             Rigidbody otherRb = collision.gameObject.transform.GetComponent<Rigidbody>();
             var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
             var otherShipSpeed = otherRb.velocity.magnitude;
-            PlayerMovement pMove = collision.gameObject.GetComponent<PlayerMovement>();
+            //PlayerMovement pMove = collision.gameObject.GetComponent<PlayerMovement>();
 
-            UnityEngine.Debug.Log("[Player] otherShipImpulse: " + collision.impulse);
-            UnityEngine.Debug.Log("[Player] currentSpeed: " + currentSpeed);
-            UnityEngine.Debug.Log("[Player] otherShipSpeed: " + otherShipSpeed);
+            //UnityEngine.Debug.Log("[Player] otherShipImpulse: " + collision.impulse);
+            //UnityEngine.Debug.Log("[Player] currentSpeed: " + currentSpeed);
+            //UnityEngine.Debug.Log("[Player] otherShipSpeed: " + otherShipSpeed);
 
-            pMove.stopShip(GetComponent<Rigidbody>());
+            //pMove.stopShip(GetComponent<Rigidbody>());
+            this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
 
             // Check other player's current speed to see if it should deal damage
             //if (currentSpeed > 1.0f && currentSpeed > otherShipSpeed)
@@ -257,6 +271,7 @@ public class Player : MonoBehaviour
 
         if (collision.gameObject.tag == "Bot")
         {
+            this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
             UnityEngine.Debug.Log("Collision with " + collision.gameObject);
             // Check if other bot ship's speed is fast enough to deal damage
             BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
@@ -279,6 +294,11 @@ public class Player : MonoBehaviour
             }
             UnityEngine.Debug.Log("Outside Bot Bounce");
             otherShip.Bounce(-collision.GetContact(0).normal);
+        }
+
+        if (collision.gameObject.tag == "Terrain" || collision.gameObject.tag == "Barrier")
+        {
+            this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
         }
     }
 

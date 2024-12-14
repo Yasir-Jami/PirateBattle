@@ -102,7 +102,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 2
@@ -209,7 +209,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -1341,7 +1341,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -1555,7 +1555,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -1728,7 +1728,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -14182,7 +14182,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -14322,7 +14322,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -14463,7 +14463,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -14785,7 +14785,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 2
@@ -14940,7 +14940,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -15046,7 +15046,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -15369,7 +15369,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 2
@@ -15476,7 +15476,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 2
@@ -15583,7 +15583,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 2
@@ -27853,7 +27853,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -27993,7 +27993,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -29236,7 +29236,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -29288,6 +29288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f6ea3380f6b12f4eb740de31d89bdf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  firingMechanism: {fileID: 0}
   SmokeEffect: {fileID: 7572139652631518679}
   FireEffect: {fileID: 1271886600946129339}
   ExplosionEffect: {fileID: 2435937239019301037}
@@ -29443,7 +29444,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -41777,7 +41778,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -41832,6 +41833,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 510997194231400369, guid: e0aa773afcc234d1fb343712e1941756, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3464726121896795323, guid: e0aa773afcc234d1fb343712e1941756, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -41895,6 +41900,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3015739174831922727, guid: 51d54fa91dad141808bdb769a125e32f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003705841182209316, guid: 51d54fa91dad141808bdb769a125e32f, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7380142962893523903, guid: 51d54fa91dad141808bdb769a125e32f, type: 3}
@@ -41962,6 +41971,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2135885108983394594, guid: adf742b1bc49542848aaf8dd69b13104, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2221999844425000575, guid: adf742b1bc49542848aaf8dd69b13104, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4997644654813778278, guid: adf742b1bc49542848aaf8dd69b13104, type: 3}
@@ -42035,6 +42048,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8006815129894392918, guid: 94c285f693f53416c97a6f2c623b89b6, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -42098,6 +42115,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4150642222917043972, guid: d806ccfdf01d3490e8d993c2309a9a79, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5845229900904142569, guid: d806ccfdf01d3490e8d993c2309a9a79, type: 3}
       propertyPath: m_Name
       value: RailUL
@@ -42128,6 +42149,10 @@ PrefabInstance:
     - target: {fileID: 163447922428088337, guid: cccd319e9a94046d0a284751a7a23fe0, type: 3}
       propertyPath: m_Name
       value: RailLeftU
+      objectReference: {fileID: 0}
+    - target: {fileID: 688848437457986848, guid: cccd319e9a94046d0a284751a7a23fe0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5871839566936113459, guid: cccd319e9a94046d0a284751a7a23fe0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -42195,6 +42220,10 @@ PrefabInstance:
     - target: {fileID: 4499172211059997592, guid: 724a70961e26e4f74a76192bab989cdb, type: 3}
       propertyPath: m_Name
       value: RailBack
+      objectReference: {fileID: 0}
+    - target: {fileID: 4639140740998166822, guid: 724a70961e26e4f74a76192bab989cdb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7524757211766951443, guid: 724a70961e26e4f74a76192bab989cdb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -42390,6 +42419,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7881445933615723549, guid: ebdd62af1c2f141e38158585254034ad, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7990622536503275040, guid: ebdd62af1c2f141e38158585254034ad, type: 3}
       propertyPath: m_Name
       value: RailURight
@@ -42539,6 +42572,10 @@ PrefabInstance:
     - target: {fileID: 4360215270730976372, guid: bc4e5e6895d174b19bb57f8683285219, type: 3}
       propertyPath: m_Name
       value: RailLeftU (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5123821495797331973, guid: bc4e5e6895d174b19bb57f8683285219, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42698,6 +42735,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6752246373227479974, guid: fb99558815f9f45c98845b0f365e383c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7212326438762027718, guid: fb99558815f9f45c98845b0f365e383c, type: 3}
       propertyPath: m_Name
       value: RailBowR
@@ -42725,6 +42766,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3827891907139614098}
     m_Modifications:
+    - target: {fileID: 427659225643354837, guid: 9d0eb420a53bc420597ed0905a72ba33, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1721011064942104605, guid: 9d0eb420a53bc420597ed0905a72ba33, type: 3}
       propertyPath: m_LocalPosition.x
       value: 33.97501
@@ -42792,6 +42837,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3827891907139614098}
     m_Modifications:
+    - target: {fileID: 1561633687333290055, guid: bd38d2636047449eb8aa147a62413046, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2577451630527698160, guid: bd38d2636047449eb8aa147a62413046, type: 3}
       propertyPath: m_Name
       value: RailRight
@@ -42937,6 +42986,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3827891907139614098}
     m_Modifications:
+    - target: {fileID: 754519779933498673, guid: bca21d20fc10647beab874bc10a65b09, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2636389069411197035, guid: bca21d20fc10647beab874bc10a65b09, type: 3}
       propertyPath: m_LocalPosition.x
       value: 34.042007
@@ -43048,6 +43101,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7861998859281313258, guid: 169fd79de782c420194f60f62e7f728a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43071,6 +43128,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3827891907139614098}
     m_Modifications:
+    - target: {fileID: 2729523815739616774, guid: 8516b32e580794734bd6c0f3753a21fb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5368855793070893784, guid: 8516b32e580794734bd6c0f3753a21fb, type: 3}
       propertyPath: m_Name
       value: RailLeftU (2)
@@ -43138,6 +43199,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3827891907139614098}
     m_Modifications:
+    - target: {fileID: 2356140655851458889, guid: 1239b5ee931c745a3b129471934988e3, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2579382643920382397, guid: 1239b5ee931c745a3b129471934988e3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 33.076008

@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using TouchScript.Gestures;
+//using TouchScript.Gestures;
 using System;
 
 
@@ -12,7 +12,7 @@ public class ShipFire : MonoBehaviour
     public float yForce = 0.0f;
     public float zForce = 300.0f;
     public Player player;
-    private TapGesture tapGesture;
+    //private TapGesture tapGesture;
     public GameObject projectile;
     public Transform rightCannonPoint;
     public Transform leftCannonPoint;
@@ -20,9 +20,15 @@ public class ShipFire : MonoBehaviour
     private CannonballCollision leftCollision;
     public AudioSource cannonFireSound;
     private float cooldown = 1.0f;
-    private float lastPressTime = 0f;
-    private bool firedRecently = false;
-    
+    //private float lastPressTime = 0f;
+    //private bool firedRecently = false;
+
+    //Shooting Values
+    //Cannonball shooting rate
+    public float shootRate = 3.0f;
+    public bool isShooting = false;
+
+/*    
     private void OnEnable()
     {
         tapGesture = GetComponent<TapGesture>();
@@ -41,12 +47,12 @@ public class ShipFire : MonoBehaviour
             fireCannon();
         }
     }
-
+*/
     private void fireCannon()
     {
 
-        lastPressTime = Time.time;
-        firedRecently = true;
+        //lastPressTime = Time.time;
+        //firedRecently = true;
 
         if (cannonFireSound != null)
         {
@@ -65,12 +71,13 @@ public class ShipFire : MonoBehaviour
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * zForce;
 
         // Destroy cannonballs after x seconds
-        Destroy(rightCannonball, 3.0f);
-        Destroy(leftCannonball, 3.0f);
+        Destroy(rightCannonball, 2.0f);
+        Destroy(leftCannonball, 2.0f);
         
-        Debug.Log("Cannon fired!");
+        //Debug.Log("Cannon fired!");
     }
 
+    /*
     // Check if player can fire
     private bool getFiringCooldown()
     {
@@ -85,13 +92,30 @@ public class ShipFire : MonoBehaviour
         }
         return firedRecently;
     }
+    */
 
     // Update is called once per frame
     void Update()
     {
+        /*
         // Check only if flag is true
         if (firedRecently) {
             firedRecently = getFiringCooldown();
-        }
+        }*/
+
+    }
+
+    //Enables the interval firing
+    public void EnableFiring()
+    {
+        InvokeRepeating("fireCannon", shootRate, shootRate);
+        isShooting = true;
+    }
+
+    //Disables the interval firing
+    public void DisableFiring()
+    {
+        CancelInvoke("fireCannon");
+        isShooting = false;
     }
 }

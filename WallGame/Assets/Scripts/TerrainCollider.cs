@@ -12,6 +12,7 @@ public class TerrainCollider : MonoBehaviour
         if (collision.transform.tag == "Player" || collision.transform.tag == "Bot")
         {
             //Debug.Log("Collision at y: " + collision.transform.position);
+            collisionManager(collision);
         }
     }
 

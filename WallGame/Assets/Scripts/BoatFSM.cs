@@ -357,8 +357,8 @@ public class BoatFSM : FSM
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
 
         // Destroy cannonballs after x seconds
-        Destroy(rightCannonball, 4.0f);
-        Destroy(leftCannonball, 4.0f);
+        Destroy(rightCannonball, 2.0f);
+        Destroy(leftCannonball, 2.0f);
     }
 
     /// Find the next patrol point
@@ -583,8 +583,8 @@ public class BoatFSM : FSM
 
             //Checks if player rammed this ship
             if (collision.gameObject.tag == "Player") {
-                PlayerMovement pMove = collision.gameObject.GetComponent<PlayerMovement>();
-                pMove.stopShip(rb);
+                //PlayerMovement pMove = collision.gameObject.GetComponent<PlayerMovement>();
+                //pMove.stopShip(rb);
                 // Gets Player Component
                 Player otherShip = collision.gameObject.GetComponent<Player>();
 

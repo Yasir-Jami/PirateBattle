@@ -70,6 +70,7 @@ public class GameController : MonoBehaviour
             GameStartScreen.SetActive(false);
             GamePlayScreen.SetActive(true);
             PrimaryGameScript.StartScript();
+            EnablePlayerFiring();
             PlayBots();
         }
         if ((GamePlayScreen.activeSelf == true && PrimaryGameScript.remaining == -2) || (GamePlayScreen.activeSelf == true && Players.Length == 0))
@@ -113,5 +114,21 @@ public class GameController : MonoBehaviour
     private void DisplayScores()
     {
 
+    }
+
+    private void EnablePlayerFiring()
+    {
+        for (int i = 0;i < Players.Length;i++)
+        {
+            Players[i].GetComponent<Player>().firingMechanism.EnableFiring();
+        }
+    }
+
+    private void DisablePlayerFiring()
+    {
+        for (int i = 0;i < Players.Length;i++)
+        {
+            Players[i].GetComponent<Player>().firingMechanism.DisableFiring();
+        }
     }
 }
