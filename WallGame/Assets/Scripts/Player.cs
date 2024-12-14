@@ -12,6 +12,7 @@ public class Player : MonoBehaviour
     //For the cannonfire button
     //public GameObject fireButton;
     public ShipFire firingMechanism;
+    public Movement movement;
 
     public ParticleSystem SmokeEffect;  // Drag your smoke particle system here in the Inspector
     public ParticleSystem FireEffect; // Drag your fire particle system in the inspector
@@ -141,7 +142,8 @@ public class Player : MonoBehaviour
             // Destroy rigidbody to prevent score accumulation
             Destroy(rb);
         }
-        Destroy(GetComponent<PlayerMovement>());
+        Destroy(GetComponent<Movement>());
+        Destroy(GetComponent<NavMeshAgent>());
         Destroy(GetComponent<Collider>());
 
         // Rotate the ship to simulate sinking from the back
@@ -240,18 +242,15 @@ public class Player : MonoBehaviour
         {
             UnityEngine.Debug.Log("Collision with " + collision.gameObject);
             Player otherShip = collision.gameObject.GetComponent<Player>();
-            Rigidbody otherRb = collision.gameObject.transform.GetComponent<Rigidbody>();
-            var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
-            var otherShipSpeed = otherRb.velocity.magnitude;
+            //Rigidbody otherRb = collision.gameObject.transform.GetComponent<Rigidbody>();
+            //var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
+            //var otherShipSpeed = otherRb.velocity.magnitude;
             //PlayerMovement pMove = collision.gameObject.GetComponent<PlayerMovement>();
 
-            //UnityEngine.Debug.Log("[Player] otherShipImpulse: " + collision.impulse);
-            //UnityEngine.Debug.Log("[Player] currentSpeed: " + currentSpeed);
-            //UnityEngine.Debug.Log("[Player] otherShipSpeed: " + otherShipSpeed);
-
             //pMove.stopShip(GetComponent<Rigidbody>());
-            this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
+            //this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
 
+            /*
             // Check other player's current speed to see if it should deal damage
             if (currentSpeed < otherShipSpeed)
             {
@@ -261,22 +260,22 @@ public class Player : MonoBehaviour
                 //UnityEngine.Debug.Log("Inside Player Bounce");
                 return;
             }
+            */
             //UnityEngine.Debug.Log("Outside Player Bounce");
             otherShip.Bounce(-collision.GetContact(0).normal);
+            return;
         }
 
         if (collision.gameObject.tag == "Bot")
         {
-            this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
+            //this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
             //UnityEngine.Debug.Log("Collision with " + collision.gameObject);
             // Check if other bot ship's speed is fast enough to deal damage
             BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
-            var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
-            NavMeshAgent otherAgent = collision.gameObject.GetComponent<NavMeshAgent>();
-
-            //UnityEngine.Debug.Log("[Player] currentSpeed: " + currentSpeed);
-            //UnityEngine.Debug.Log("NavVel: " + otherAgent.velocity.magnitude);
+            //var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
+            //NavMeshAgent otherAgent = collision.gameObject.GetComponent<NavMeshAgent>();
             
+            /*
             if (currentSpeed < otherAgent.velocity.magnitude)
             {
                 // Take damage if rammed ship is not invincible
@@ -288,26 +287,85 @@ public class Player : MonoBehaviour
                 //UnityEngine.Debug.Log("Inside Bot Bounce");
                 return;
             }
+            */
             //UnityEngine.Debug.Log("Outside Bot Bounce");
             otherShip.Bounce(-collision.GetContact(0).normal);
+            return;
         }
 
         if (collision.gameObject.tag == "Terrain" || collision.gameObject.tag == "Barrier")
         {
-            this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
+            movement.stopShip();
         }
     }
 
+    
+    //Determines if this ship rammed other ship
+    public void OnTriggerEnter(Collider collider)
+    {
+        if (collider.gameObject.tag == "Player" || collider.gameObject.tag == "Bot")
+        {
+            //UnityEngine.Debug.Log("Trigger with " + collider.gameObject);
+            //NavMeshAgent otherNavAgent = collider.GetComponent<NavMeshAgent>();
+
+            //Checks if player rammed this ship
+            if (collider.gameObject.tag == "Player") {
+                Player otherShip = collider.gameObject.GetComponent<Player>();
+
+                if (movement.navAgent && movement.navAgent.velocity.magnitude > 25.0f)
+                {
+                    // Add score if rammed ship is not invincible
+                    if (!this.isInvincible)
+                    {
+                        this.AddScore(this, 1);
+                        otherShip.TakeDamage(1);
+                    }
+                    movement.stopShip();
+                    UnityEngine.Debug.Log("Inside Player Trigger");
+                    return;
+                }
+                movement.stopShip();
+                UnityEngine.Debug.Log("Outside Player Trigger");
+                return;
+            }
+
+            //Checks if bot rammed this boat
+            if (collider.gameObject.tag == "Bot") {
+                // Gets the Bot Components
+                BoatFSM otherShip = collider.gameObject.GetComponent<BoatFSM>();
+                //NavMeshAgent otherNavAgent = collider.gameObject.GetComponent<NavMeshAgent>();
+
+                // Checks nav agent velocity
+                //UnityEngine.Debug.Log("OtherVel: " + otherNavAgent.velocity);
+                if (movement.navAgent && movement.navAgent.velocity.magnitude > 25.0f)
+                {
+                    this.AddScore(this, 1);
+                    otherShip.TakeDamage(1);
+                    movement.stopShip();
+
+                    UnityEngine.Debug.Log("Inside Bot Trigger");
+                    return;
+                }
+                movement.stopShip();
+                UnityEngine.Debug.Log("Outside Bot Trigger");
+            }
+
+        }
+    }
+
+    //Sets the colour of the ship
     public void SetShipColour(Color shipColor)
     {
         Ship.AlterColor(shipColor);
     }
 
+    // Sets the name of the ship
     public void setShipName(string name)
     {
         ShipName = name;
     }
 
+    //Bounces the ship away from whatever collided with it
     public void Bounce(Vector3 push)
     {
         Rigidbody rb = GetComponent<Rigidbody>();

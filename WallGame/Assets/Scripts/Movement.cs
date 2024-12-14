@@ -11,12 +11,12 @@ public class Movement : MonoBehaviour
     private TransformGesture transformGesture;
     private bool isDragging = false; // Flag to indicate if the object is being dragged
     private bool moveToTarget = false; // Flag for when the object should start moving
-    private Rigidbody rb;
+    //private Rigidbody rb;
     private Vector3 targetPosition;
     public Player playerShip;
     
-    NavMeshAgent agent;
-    public float stoppingDistance = 0.0f;
+    public NavMeshAgent navAgent;
+    public float stoppingDistance = 15.0f;
     
     
     [Header("Crosshair Settings")]
@@ -27,10 +27,11 @@ public class Movement : MonoBehaviour
 
     void Start()
     {
-        rb = playerShip.GetComponent<Rigidbody>();
-        agent = GetComponent<NavMeshAgent> ();
-        agent.speed = 350.0f;
-        agent.stoppingDistance = stoppingDistance;
+        //rb = playerShip.GetComponent<Rigidbody>();
+        navAgent = GetComponent<NavMeshAgent> ();
+        navAgent.speed = 70.0f;
+        navAgent.acceleration = 55.0f;
+        navAgent.stoppingDistance = stoppingDistance;
 
         // Instantiate the crosshair prefab
         if (crosshairPrefab != null)
@@ -55,10 +56,10 @@ public class Movement : MonoBehaviour
         transformGesture.TransformCompleted -= OnDragEnd;
 
         // ensure the agent is stopped when disabled
-        if (agent != null)
+        if (navAgent != null)
         {
-            agent.isStopped = true;
-            agent.ResetPath();
+            navAgent.isStopped = true;
+            navAgent.ResetPath();
         }
     }
 
@@ -67,8 +68,8 @@ public class Movement : MonoBehaviour
 
         isDragging = true;
         moveToTarget = false; //stop any previous movement, so you can change direction even during move
-        agent.isStopped = true;
-        agent.ResetPath();
+        navAgent.isStopped = true;
+        navAgent.ResetPath();
         
         // Show and position the crosshair at the ship's current position
         if (crosshairInstance != null)
@@ -92,8 +93,8 @@ public class Movement : MonoBehaviour
             NavMeshHit navHit;
             if (NavMesh.SamplePosition(hitInfo.point, out navHit, 1.0f, NavMesh.AllAreas))
             {
-                agent.isStopped = false;
-                agent.SetDestination(navHit.position);
+                navAgent.isStopped = false;
+                navAgent.SetDestination(navHit.position);
                 moveToTarget = true;
                 // Move the crosshair to the final target position
                 if (crosshairInstance != null)
@@ -122,17 +123,16 @@ public class Movement : MonoBehaviour
         
     }
 
-    public void stopShip(Rigidbody rb)
+    public void stopShip()
     {
         // Stop the NavMeshAgent
-        agent.isStopped = true;
-        agent.ResetPath();
-        
-        // Reset velocity on the Rigidbody
-        if (rb != null)
-        {
-            rb.velocity = Vector3.zero;
-        }
+        navAgent.isStopped = true;
+        navAgent.ResetPath();
+
+        if (crosshairInstance != null)
+            {
+                crosshairInstance.SetActive(false);
+            }
         
         // Disable movement
         moveToTarget = false;       
@@ -164,14 +164,9 @@ public class Movement : MonoBehaviour
             
         }
         // If we are moving to the target, check if we have arrived
-        if (moveToTarget && !isDragging && !agent.pathPending && agent.remainingDistance <= stoppingDistance)
+        if (moveToTarget && !isDragging && !navAgent.pathPending && navAgent.remainingDistance <= stoppingDistance)
         {
-            stopShip(GetComponent<Rigidbody>());
-            // Hide the crosshair once we've reached the destination
-            if (crosshairInstance != null)
-            {
-                crosshairInstance.SetActive(false);
-            }
+            stopShip();
         }
     
     }

@@ -308,6 +308,7 @@ public class BoatFSM : FSM
             navAgent.isStopped = false;
             isDelay = false;
             isColliding = false;
+            FindNextPoint();
             curState = FSMState.Patrol;
             return;
         }
@@ -590,10 +591,6 @@ public class BoatFSM : FSM
             //var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
             isColliding = true;
 
-            UnityEngine.Debug.Log("otherSpeed: " + otherSpeed);
-            //UnityEngine.Debug.Log("currentSpeed: " + currentSpeed);
-            UnityEngine.Debug.Log("NavVel: " + navAgent.velocity.magnitude);
-
             //Checks if player rammed this ship
             if (collision.gameObject.tag == "Player") {
                 //PlayerMovement pMove = collision.gameObject.GetComponent<PlayerMovement>();
@@ -601,21 +598,23 @@ public class BoatFSM : FSM
                 // Gets Player Component
                 Player otherShip = collision.gameObject.GetComponent<Player>();
 
+                /*
                 //if (currentSpeed > 1.0f && currentSpeed > otherSpeed)
-                if (otherSpeed > navAgent.velocity.magnitude)
+                if (otherShip.movement.navAgent.velocity.magnitude > movement.navAgent.velocity.magnitude)
                 {
                     // Add score if rammed ship is not invincible
                     if (!this.isInvincible)
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
-                        otherShip.AddScore(otherShip, 1);
-                        TakeDamage(1);
+                        //otherShip.AddScore(otherShip, 1);
+                        //TakeDamage(1);
                         curState = FSMState.Idle;
                     }
                     UnityEngine.Debug.Log("Inside Player Bounce");
                     otherShip.Bounce(-collision.GetContact(0).normal);
                     return;
                 }
+                */
                 curState = FSMState.Idle;
                 UnityEngine.Debug.Log("Outside Player Bounce");
                 otherShip.Bounce(-collision.GetContact(0).normal);
@@ -626,16 +625,17 @@ public class BoatFSM : FSM
             if (collision.gameObject.tag == "Bot") {
                 // Gets the Bot Component
                 BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
+                /*
                 NavMeshAgent otherNavAgent = collision.gameObject.GetComponent<NavMeshAgent>();
 
                 // Checks nav agent velocity
                 if (otherNavAgent.velocity.magnitude > 25.0f)
                 {
                     //Damage if both bots are vulnerable
-                    if (!this.isInvincible && !otherShip.isInvincible)
+                    if (!this.isInvincible)
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
-                        TakeDamage(1);
+                        //TakeDamage(1);
                         curState = FSMState.Idle;
                     }
                     //Bounce other ship and return
@@ -643,9 +643,58 @@ public class BoatFSM : FSM
                     otherShip.Bounce(-collision.GetContact(0).normal);
                     return;
                 }
+                */
+                curState = FSMState.Idle;
                 UnityEngine.Debug.Log("Outside Bot Bounce");
                 otherShip.Bounce(-collision.GetContact(0).normal);
             }
+        }
+    }
+
+    //Determines if this ship rammed other ship
+    public void OnTriggerEnter(Collider collider)
+    {
+        if (collider.gameObject.tag == "Player" || collider.gameObject.tag == "Bot")
+        {
+            //UnityEngine.Debug.Log("Trigger by " + collider.gameObject);
+
+            //Checks if player rammed this ship
+            if (collider.gameObject.tag == "Player") {
+                Player otherShip = collider.gameObject.GetComponent<Player>();
+
+                if (navAgent && navAgent.velocity.magnitude > 25.0f)
+                {
+                    // Damages other ship if this ship is vulnerable
+                    if (!this.isInvincible)
+                    {
+                        otherShip.TakeDamage(1);
+                    }
+                    //UnityEngine.Debug.Log("Inside Player Trigger");
+                    return;
+                }
+                //UnityEngine.Debug.Log("Outside Player Trigger");
+                return;
+            }
+
+            //Checks if bot rammed this boat
+            if (collider.gameObject.tag == "Bot") {
+                // Gets the Bot Components
+                BoatFSM otherShip = collider.gameObject.GetComponent<BoatFSM>();
+
+                //Checks the speed of this ship
+                if (navAgent && navAgent.velocity.magnitude > 25.0f)
+                {
+                    // Damages other ship if this ship is vulnerable
+                    if (!this.isInvincible)
+                    {
+                        otherShip.TakeDamage(1);
+                    }
+                    //UnityEngine.Debug.Log("Inside Bot Trigger");
+                    return;
+                }
+                //UnityEngine.Debug.Log("Outside Bot Trigger");
+            }
+
         }
     }
 
@@ -653,7 +702,7 @@ public class BoatFSM : FSM
     {
         if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
         {
-            UnityEngine.Debug.Log("Collision ended with " + collision.gameObject);
+            //UnityEngine.Debug.Log("Collision ended with " + collision.gameObject);
             isColliding = false;
             navAgent.isStopped = false;
         }

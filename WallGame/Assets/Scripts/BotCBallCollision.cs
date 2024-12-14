@@ -21,21 +21,8 @@ public class BotCBallCollision : MonoBehaviour
     //Checks collision of the cannonball
     void OnCollisionEnter(Collision collision)
     {
-        // Same behavior for hitting a player or bot
-        if (collision.gameObject.tag == "Player" || collision.gameObject.tag == "Bot")
+        if (collision.gameObject.name != "Water" || collision.gameObject.tag != "BotCannonBall" || collision.gameObject.tag != "Cannonball")
         {
-            if (collision != null && owner != null) {
-                if (collision.gameObject.transform != owner.transform)
-                {
-                    destroyCannonball();
-                }
-            }
-        }
-
-        // Explode on terrain
-        else if (collision.gameObject.tag == "Terrain" || collision.gameObject.tag == "Barrier")
-        {
-            //Debug.Log(collision.gameObject.tag);
             destroyCannonball();
         }
     }
@@ -43,9 +30,10 @@ public class BotCBallCollision : MonoBehaviour
     //Destroys the cannonball
     void destroyCannonball()
     {
-        this.GetComponent<Renderer>().enabled = !GetComponent<Renderer>().enabled;
-        activateEffects();
         Destroy(this.GetComponent<Rigidbody>());
+        Destroy(this.GetComponent<Collider>());
+        this.GetComponent<Renderer>().enabled = false;
+        activateEffects();
         Destroy(this.gameObject, 0.50f);
     }
 

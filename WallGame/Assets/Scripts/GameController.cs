@@ -75,6 +75,7 @@ public class GameController : MonoBehaviour
         }
         if ((GamePlayScreen.activeSelf == true && PrimaryGameScript.remaining == -2) || (GamePlayScreen.activeSelf == true && Players.Length == 0))
         {
+            DisablePlayerFiring();
             PauseBots();
             GamePlayScreen.SetActive(false);
             GameOverScreen.SetActive(true);

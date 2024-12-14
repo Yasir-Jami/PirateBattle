@@ -10544,7 +10544,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   GamePlay: {fileID: 1373562225}
-  spawnTime: 5
+  spawnTime: 3
   countdown: 0
   BotShip: {fileID: 5871428929265222365, guid: f07b10c416697ff4383d5984da984eb6, type: 3}
   botList: []
