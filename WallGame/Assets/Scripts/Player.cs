@@ -69,7 +69,7 @@ public class Player : MonoBehaviour
 
     public void AddScore(Player player, int score)
     {
-        if (!player.scoredRecently && !this.isInvincible)
+        if (!player.scoredRecently)
         {
             player.scoredRecently = true;
             player.lastScoredTime = Time.time;
@@ -92,23 +92,22 @@ public class Player : MonoBehaviour
     public void TakeDamage(int health)
     {
         // Check if the ship is invincible; if so, ignore damage
-        if (isInvincible) return;
+        if (this.isInvincible) return;
 
         this.health -= 1;
+        StartCoroutine(InvincibilityCooldown());
         //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
 
         if (this.health == 4)
         {
             //UnityEngine.Debug.Log("Playing smoke effect");
             SmokeEffect.Play();
-            StartCoroutine(InvincibilityCooldown());
         }
 
         if (this.health == 2)
         {
             //UnityEngine.Debug.Log("Playing fire effect");
             FireEffect.Play();
-            StartCoroutine(InvincibilityCooldown());
         }
 
         if (this.health <= 0)
@@ -179,10 +178,11 @@ public class Player : MonoBehaviour
     }
 
     // Increments stats for attacking ship and checks if the hit player has been sunk
-    private void CheckHit(Player ship)
+    private void CheckHitOnSelf(Player ship)
     {
-        if (this.isInvincible) { return; }
+        if (this.isInvincible) return;
         TakeDamage(1);
+
         // Add score based on if ship has been sunk or just hit
         if (this.isSunk)
         {
@@ -216,12 +216,11 @@ public class Player : MonoBehaviour
         {
             CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
             Player ship = cannonball.owner;
-            UnityEngine.Debug.Log(ship);
 
             // Check if the cannonball's shooter is not this player
             if (cannonball != null && cannonball.owner != this)
             {
-                CheckHit(ship);
+                CheckHitOnSelf(ship);
             }
             return;
         }
@@ -256,30 +255,29 @@ public class Player : MonoBehaviour
             this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
 
             // Check other player's current speed to see if it should deal damage
-            //if (currentSpeed > 1.0f && currentSpeed > otherShipSpeed)
             if (currentSpeed < otherShipSpeed)
             {
                 // Take damage and add score to ramming ship if this ship is not invincible
-                CheckHit(otherShip);
+                CheckHitOnSelf(otherShip);
                 otherShip.Bounce(-collision.GetContact(0).normal);
-                UnityEngine.Debug.Log("Inside Player Bounce");
+                //UnityEngine.Debug.Log("Inside Player Bounce");
                 return;
             }
-            UnityEngine.Debug.Log("Outside Player Bounce");
+            //UnityEngine.Debug.Log("Outside Player Bounce");
             otherShip.Bounce(-collision.GetContact(0).normal);
         }
 
         if (collision.gameObject.tag == "Bot")
         {
             this.GetComponent<PlayerMovement>().stopShip(this.GetComponent<Rigidbody>());
-            UnityEngine.Debug.Log("Collision with " + collision.gameObject);
+            //UnityEngine.Debug.Log("Collision with " + collision.gameObject);
             // Check if other bot ship's speed is fast enough to deal damage
             BoatFSM otherShip = collision.gameObject.GetComponent<BoatFSM>();
             var currentSpeed = this.GetComponent<Rigidbody>().velocity.magnitude;
             NavMeshAgent otherAgent = collision.gameObject.GetComponent<NavMeshAgent>();
 
-            UnityEngine.Debug.Log("[Player] currentSpeed: " + currentSpeed);
-            UnityEngine.Debug.Log("NavVel: " + otherAgent.velocity.magnitude);
+            //UnityEngine.Debug.Log("[Player] currentSpeed: " + currentSpeed);
+            //UnityEngine.Debug.Log("NavVel: " + otherAgent.velocity.magnitude);
             
             if (currentSpeed < otherAgent.velocity.magnitude)
             {
@@ -289,10 +287,10 @@ public class Player : MonoBehaviour
                     TakeDamage(1);
                 }
                 otherShip.Bounce(-collision.GetContact(0).normal);
-                UnityEngine.Debug.Log("Inside Bot Bounce");
+                //UnityEngine.Debug.Log("Inside Bot Bounce");
                 return;
             }
-            UnityEngine.Debug.Log("Outside Bot Bounce");
+            //UnityEngine.Debug.Log("Outside Bot Bounce");
             otherShip.Bounce(-collision.GetContact(0).normal);
         }
 
