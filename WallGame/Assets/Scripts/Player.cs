@@ -78,14 +78,12 @@ public class Player : MonoBehaviour
             if (score == sinkScore)
             {
                 player.shipsSunk += 1;
-                //UnityEngine.Debug.Log($"{this.name} ships sunk: {player.shipsSunk}");
+                player.shipsHit -= 1;
             }
 
             // Add score and ships hit
-            player.score += score;
             player.shipsHit += 1;
-            //UnityEngine.Debug.Log($"{this.name}'s score: {player.score}");
-            //UnityEngine.Debug.Log($"{this.name} ships hit: {player.shipsHit}");
+            player.score = (shipsSunk * sinkScore) + shipsHit;
         }
     }
 
