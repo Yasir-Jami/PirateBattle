@@ -41,7 +41,7 @@ public class PlayerInfoScreen : MonoBehaviour
     {
         //PlayerShipColor.GetComponent<Image>().color = PlayerData.GetShipColor();
         Color shipColor = PlayerData.GetShipColor();
-        Debug.Log("R: " + shipColor.r + " G: " + shipColor.g + " B: " + shipColor.b);
+        //Debug.Log("R: " + shipColor.r + " G: " + shipColor.g + " B: " + shipColor.b);
 
         Ship.AlterColor(shipColor);
         if (shipColor.r == 255 && shipColor.g == 0 && shipColor.b == 0)

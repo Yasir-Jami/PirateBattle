@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class PlayersData : MonoBehaviour
 {
-    private List<string> ShipNames = new List<string> {"The Creaking Galleon", "The Raging Shark", "The Tardy Guppy", "The Groggy Barge", "The Ghostly Brig"};
+    private List<string> ShipNames = new List<string> {"The Creaking Galleon", "The Raging Shark", "The Tardy Guppy", "The Groggy Barge", "The Ghostly Brig", "The Flying Tuna", "The Mangled Kraken"};
     private List<Color> ShipColors = new List<Color> {new Color(255,0,0), new Color(0,255,0), new Color(0,0,255), new Color(255,255,0), new Color(255, 105, 0), new Color(160, 32, 240), new Color(253, 61, 181)};
     private List<PlayerData> PlayersInfo = new List<PlayerData>();
 
@@ -38,9 +38,9 @@ public class PlayersData : MonoBehaviour
     public string SwapName(string NameToSwap, int code) 
     {
         if (code == 0) {
-            Debug.Log("ShipName: " + ShipNames[ShipNames.Count-1]);
+            //Debug.Log("ShipName: " + ShipNames[ShipNames.Count-1]);
             string newName = ShipNames[ShipNames.Count-1];
-            Debug.Log("New name: " + newName);
+            //Debug.Log("New name: " + newName);
             ShipNames.Insert(0, NameToSwap);
             ShipNames.RemoveAt(ShipNames.Count-1);
             return newName;

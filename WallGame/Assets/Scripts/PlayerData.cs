@@ -116,7 +116,7 @@ public class PlayerData : MonoBehaviour
         SetShipName(ShipName);
         SetPlayerColor(ShipColor);
         PlayerInfoScreen.UpdateData();
-        Debug.Log("ShipName: " + ShipName + " ShipColor: " + ShipColor + " Status: " + status);
+        //Debug.Log("ShipName: " + ShipName + " ShipColor: " + ShipColor + " Status: " + status);
     }
 
     public void DeactivatePlayer()

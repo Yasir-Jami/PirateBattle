@@ -595,7 +595,7 @@ public class BoatFSM : FSM
                     if (!this.isInvincible)
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
-                        otherShip.AddScore(otherShip, 1);
+                        //otherShip.AddScore(otherShip, 1);
                         TakeDamage(1);
                         curState = FSMState.Idle;
                     }
