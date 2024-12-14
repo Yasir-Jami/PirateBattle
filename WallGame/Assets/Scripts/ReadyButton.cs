@@ -17,6 +17,7 @@ public class ReadyButton : MonoBehaviour
         {
             canvasSoundManager.PlayButtonClickSound();
         }
+        Game.resetTimer();
         Game.LoadGame();
 
     }
@@ -45,7 +46,7 @@ public class ReadyButton : MonoBehaviour
     }
 
     private void tappedHandler(object sender, EventArgs e)
-        {
-            Play();
-        }
+    {
+        Play();
+    }
 }

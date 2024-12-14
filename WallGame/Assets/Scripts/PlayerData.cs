@@ -75,6 +75,7 @@ public class PlayerData : MonoBehaviour
     public void SetReady(bool ready)
     {
         isReady = ready;
+        PlayersData.resetTimer();
     }
 
     public void RemovePlayer()
@@ -82,6 +83,7 @@ public class PlayerData : MonoBehaviour
         DeactivatePlayer();
         PlayerPanel.SetActive(false);
         AddButton.SetActive(true);
+        PlayersData.resetTimer();
     }
 
     public void AddPlayer() 
@@ -90,24 +92,28 @@ public class PlayerData : MonoBehaviour
         PlayerPanel.SetActive(true);
         //Debug.Log(PlayerNum);
         PlayersData.GiveValues(PlayerNum);
+        PlayersData.resetTimer();
     }
 
     public void NextShipName()
     {
         ShipName = PlayersData.SwapName(ShipName, 1);
         PlayerInfoScreen.UpdateName();
+        PlayersData.resetTimer();
     }
 
     public void PrevShipName() 
     {
         ShipName = PlayersData.SwapName(ShipName, 0);
         PlayerInfoScreen.UpdateName();
+        PlayersData.resetTimer();
     }
 
     public void ChangeColor()
     {
         ShipColor = PlayersData.SwapColor(ShipColor);
         PlayerInfoScreen.UpdateColor();
+        PlayersData.resetTimer();
     }
 
     public void InitializePlayer(bool status, string ShipName, Color ShipColor)

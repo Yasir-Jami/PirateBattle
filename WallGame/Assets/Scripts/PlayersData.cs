@@ -3,9 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TouchScript.Gestures;
+using System;
 
 public class PlayersData : MonoBehaviour
 {
+    private TapGesture gesture;
+
     private List<string> ShipNames = new List<string> {"The Creaking Galleon", "The Raging Shark", "The Tardy Guppy", "The Groggy Barge", "The Ghostly Brig", "The Flying Tuna", "The Mangled Kraken"};
     private List<Color> ShipColors = new List<Color> {new Color(255,0,0), new Color(0,255,0), new Color(0,0,255), new Color(255,255,0), new Color(255, 105, 0), new Color(160, 32, 240), new Color(253, 61, 181)};
     private List<PlayerData> PlayersInfo = new List<PlayerData>();
@@ -15,7 +19,7 @@ public class PlayersData : MonoBehaviour
     [SerializeField] public PlayerData Player3;
 
     //Variables for timer
-    private int timerTime;
+    public int timerTime;
     [SerializeField] private int startTime;
 
     // Start is called before the first frame update
@@ -47,7 +51,7 @@ public class PlayersData : MonoBehaviour
         }
         else if (code == 1) {
             string newName = ShipNames[0];
-            Debug.Log(newName);
+            //Debug.Log(newName);
             ShipNames.Insert(ShipNames.Count, NameToSwap);
             ShipNames.RemoveAt(0);
             return newName;
@@ -58,7 +62,7 @@ public class PlayersData : MonoBehaviour
     public Color SwapColor(Color ColorToSwap) 
     {
         Color newColor = ShipColors[0];
-        Debug.Log(newColor);
+        //Debug.Log(newColor);
         ShipColors.Insert(ShipColors.Count, ColorToSwap);
         ShipColors.RemoveAt(0);
         return newColor;
@@ -72,7 +76,7 @@ public class PlayersData : MonoBehaviour
 
     public void GiveValues(int playerID)
     {
-        Debug.Log(playerID);
+        //Debug.Log(playerID);
         if (playerID == 1)
         {
             Player1.InitializePlayer(true, ShipNames[0], ShipColors[0]);
@@ -155,8 +159,38 @@ public class PlayersData : MonoBehaviour
 
         //When timer ends, it returns to main menu
         SceneManager.LoadScene("MainMenu");
-        //LoadGame();
 
+    }
+
+    private void OnEnable()
+    {
+        gesture = GetComponent<TapGesture>();
+        if (gesture != null)
+        {
+            gesture.Tapped += tappedHandler;
+        }
+        else
+        {
+            Debug.LogError("TapGesture component not found!");
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (gesture != null)
+        {
+            gesture.Tapped -= tappedHandler;
+        }
+    }
+
+    private void tappedHandler(object sender, EventArgs e)
+    {
+        resetTimer();
+    }
+
+    public void resetTimer()
+    {
+        timerTime = startTime;
     }
 
 }

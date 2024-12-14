@@ -49,7 +49,7 @@ public class CreditsBack : MonoBehaviour
         {
             CreditsMenu.SetActive(false);
             CreditsButton.SetActive(true);
-            Debug.Log("Credits Hidden.");
+            //Debug.Log("Credits Hidden.");
         }
         else
         {

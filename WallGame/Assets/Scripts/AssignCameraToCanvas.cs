@@ -13,14 +13,14 @@ public class AssignCameraToCanvas : MonoBehaviour
 
         if (canvas != null)
         {
-            Debug.Log("Canvas found: " + canvas.name);
+            //Debug.Log("Canvas found: " + canvas.name);
             if (canvas.renderMode == RenderMode.WorldSpace)
             {
                 Camera mainCamera = Camera.main;
                 if (mainCamera != null)
                 {
                     canvas.worldCamera = mainCamera;
-                    Debug.Log("Assigned camera: " + mainCamera.name);
+                    //Debug.Log("Assigned camera: " + mainCamera.name);
                 }
                 else
                 {

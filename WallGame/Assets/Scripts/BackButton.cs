@@ -55,7 +55,7 @@ public class BackButton : MonoBehaviour
             HowToMove.SetActive(false);
             HowToShoot.SetActive(false);
             HowToWin.SetActive(false);
-            Debug.Log("HowToMenu hidden.");
+            //Debug.Log("HowToMenu hidden.");
         }
         else
         {

@@ -29,7 +29,7 @@ public class SpawnPlayers : MonoBehaviour
         {
             count = PlayerList.Count;
         }
-        Debug.Log("PlayerList Count: " + count);
+        //Debug.Log("PlayerList Count: " + count);
         for (int i = 0;i < count;i++)
         {
             PlayerData newPlayerData = PlayerList[i];
