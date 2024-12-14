@@ -372,6 +372,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6871326509175965221}
+    - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3683313100976225676}
+    - targetCorrespondingSourceObject: {fileID: 7449943554245990465, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8445252308940676480}
   m_SourcePrefab: {fileID: 100100000, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
 --- !u!114 &1779729923354153663 stripped
 MonoBehaviour:
@@ -466,7 +472,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2329459490002023828}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7ee189ecd2e0d4ed6ba38cb69380c319, type: 3}
   m_Name: 
@@ -481,7 +487,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2329459490002023828}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94b219fd12d1541a799ef1e8c5465dfa, type: 3}
   m_Name: 
@@ -529,6 +535,7 @@ MonoBehaviour:
   leftCannonPoint: {fileID: 6193856673414089957}
   cannonFireSound: {fileID: 6871326509175965221}
   shootRate: 3
+  isShooting: 0
 --- !u!82 &6871326509175965221
 AudioSource:
   m_ObjectHideFlags: 0
@@ -625,6 +632,44 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!195 &3683313100976225676
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2329459490002023828}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &8445252308940676480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2329459490002023828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77a77567587f14f4eb864809fa534234, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerShip: {fileID: 8340326969902468115}
+  stoppingDistance: 0
+  crosshairPrefab: {fileID: 7433163142544403274, guid: eb8d9213ea43e4259991c57f70542772, type: 3}
+  crosshairHeightOffset: 4
 --- !u!4 &4084788849847327874 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9187474019946918231, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
@@ -813,6 +858,7 @@ MonoBehaviour:
   leftCannonPoint: {fileID: 6193856673414089957}
   cannonFireSound: {fileID: 6083092859618522057}
   shootRate: 3
+  isShooting: 0
 --- !u!82 &6083092859618522057
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1067,6 +1113,7 @@ MonoBehaviour:
   leftCannonPoint: {fileID: 6193856673414089957}
   cannonFireSound: {fileID: 7428445587350890386}
   shootRate: 3
+  isShooting: 0
 --- !u!82 &7428445587350890386
 AudioSource:
   m_ObjectHideFlags: 0
