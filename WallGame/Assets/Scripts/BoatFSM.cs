@@ -34,6 +34,7 @@ public class BoatFSM : FSM
     private bool bDead = false;
     public int health = 3;
     public bool isInvincible = false; // Tracks if the ship is invincible
+    public bool isSunk = false;
     private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
     public bool isColliding = false;
 
@@ -459,7 +460,7 @@ public class BoatFSM : FSM
     public void TakeDamage(int health)
     {
         // Check if the ship is invincible; if so, ignore the damage
-        if (isInvincible) return;
+        if (this.isInvincible) return;
 
         this.health -= 1;
         //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
@@ -485,8 +486,9 @@ public class BoatFSM : FSM
             FireEffect.Stop();
             SmokeEffect.Stop();
             ExplosionEffect.Play();
-            
+
             //Switches to Dead
+            this.isSunk = true;
             curState = FSMState.Dead;
         }
     }
@@ -541,29 +543,40 @@ public class BoatFSM : FSM
     // Detect collisions between the GameObjects with Colliders attached
     void OnCollisionEnter(Collision collision)
     {
-        //UnityEngine.Debug.Log("Collision with " + collision.gameObject);
-        if (collision.gameObject.tag == "Cannonball" || collision.gameObject.tag == "BotCannonBall")
+        // Hit by player cannonball
+        if (collision.gameObject.tag == "Cannonball")
         {
-            //Checks if a player cannonball collides
-            if (collision.gameObject.tag == "Cannonball")
-            {
-                CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
-                // Check if the cannonball's shooter is not this player
-                if (cannonball != null && cannonball.owner != this)
-                {
-                    TakeDamage(1);
-                }
-            }
+            CannonballCollision cannonball = collision.gameObject.GetComponent<CannonballCollision>();
+            Player ship = cannonball.owner;
 
-            //Checks if a bot cannonball collides
-            if (collision.gameObject.tag == "BotCannonBall")
+            // Check if the cannonball's shooter is not this player
+            if (cannonball != null && cannonball.owner != this)
             {
-                BotCBallCollision cannonball = collision.gameObject.GetComponent<BotCBallCollision>();
-                // Check if the cannonball's shooter is not this player
-                if (cannonball != null && cannonball.owner != this)
+                if (this.isInvincible) return;
+
+                TakeDamage(1);
+
+                if (this.isSunk)
                 {
-                    TakeDamage(1);
+                    ship.AddScore(ship, 3);
                 }
+                else
+                {
+                    ship.AddScore(ship, 1);
+                }
+                
+            }
+            return;
+        }
+
+        // Hit by bot cannonball
+        if (collision.gameObject.tag == "BotCannonBall")
+        {
+            BotCBallCollision cannonball = collision.gameObject.GetComponent<BotCBallCollision>();
+            // Check if the cannonball's shooter is not this player
+            if (cannonball != null && cannonball.owner != this)
+            {
+                TakeDamage(1);
             }
             return;
         }
@@ -595,7 +608,7 @@ public class BoatFSM : FSM
                     if (!this.isInvincible)
                     {
                         //UnityEngine.Debug.Log("Rammed by " + collision.gameObject);
-                        //otherShip.AddScore(otherShip, 1);
+                        otherShip.AddScore(otherShip, 1);
                         TakeDamage(1);
                         curState = FSMState.Idle;
                     }
