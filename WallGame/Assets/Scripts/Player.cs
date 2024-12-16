@@ -13,11 +13,11 @@ public class Player : MonoBehaviour
     //public GameObject fireButton;
     public ShipFire firingMechanism;
     public Movement movement;
-
+    [Header("Ship Visual Effects")]
     public ParticleSystem SmokeEffect;  // Drag your smoke particle system here in the Inspector
     public ParticleSystem FireEffect; // Drag your fire particle system in the inspector
     public ParticleSystem ExplosionEffect;
-    // Player statistics
+    [Header("Player Statistics")]
     public int health;
     public int score;
     public int shipsHit;
@@ -70,6 +70,7 @@ public class Player : MonoBehaviour
 
     public void AddScore(Player player, int score)
     {
+        // Prevent rapid accumulation of score
         if (!player.scoredRecently)
         {
             player.scoredRecently = true;
@@ -92,31 +93,32 @@ public class Player : MonoBehaviour
     {
         // Check if the ship is invincible; if so, ignore damage
         if (this.isInvincible) return;
-
         this.health -= 1;
-        StartCoroutine(InvincibilityCooldown());
-        //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
 
+        // When ship is not being sunk
+        if (this.health > 0)
+        {
+            StartCoroutine(InvincibilityCooldown());
+        }
+        
         if (this.health == 4)
         {
-            //UnityEngine.Debug.Log("Playing smoke effect");
             SmokeEffect.Play();
         }
 
-        if (this.health == 2)
+        else if (this.health == 2)
         {
-            //UnityEngine.Debug.Log("Playing fire effect");
             FireEffect.Play();
         }
 
-        if (this.health <= 0)
+        else if (this.health <= 0)
         {
             FireEffect.Stop();
             SmokeEffect.Stop();
             ExplosionEffect.Play();
             this.isSunk = true;
 
-            // Start sinking animation and destroy the ship after it
+            // Start sinking animation and destroy the ship afterwards
             StartCoroutine(SinkAndDestroy());
         }
     }
@@ -130,6 +132,7 @@ public class Player : MonoBehaviour
 
     private IEnumerator SinkAndDestroy()
     {
+        isInvincible = true;
         //fireButton.SetActive(false);
         if (firingMechanism)
         {
@@ -182,7 +185,7 @@ public class Player : MonoBehaviour
     }
 
     // Increments stats for attacking ship and checks if the hit player has been sunk
-    private void CheckHitOnSelf(Player ship)
+    private void CheckHitOnSelf(Player attackingShip)
     {
         if (this.isInvincible) return;
         TakeDamage(1);
@@ -190,11 +193,11 @@ public class Player : MonoBehaviour
         // Add score based on if ship has been sunk or just hit
         if (this.isSunk)
         {
-            ship.AddScore(ship, sinkScore);
+            attackingShip.AddScore(attackingShip, sinkScore);
         }
         else
         {
-            ship.AddScore(ship, hitScore);
+            attackingShip.AddScore(attackingShip, hitScore);
         }
     }
 

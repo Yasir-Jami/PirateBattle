@@ -463,29 +463,26 @@ public class BoatFSM : FSM
     //GameObject takes damage when called
     public void TakeDamage(int health)
     {
-        // Check if the ship is invincible; if so, ignore the damage
+        // Check if the ship is invincible; if so, ignore damage
         if (this.isInvincible) return;
-
         this.health -= 1;
-        //UnityEngine.Debug.Log(this.name + "'s health: " + this.health);
 
-        // Start the invincibility period
-        //StartCoroutine(InvincibilityCooldown());
-
-        if (this.health == 2)
+        // When ship is not being sunk
+        if (this.health > 0)
         {
-            //UnityEngine.Debug.Log("Playing smoke effect");
+            StartCoroutine(InvincibilityCooldown());
+        }
+
+        if (this.health == 4)
+        {
             SmokeEffect.Play();
-            StartCoroutine(InvincibilityCooldown());
         }
 
-        if (this.health == 1)
+        else if (this.health == 2)
         {
-            //UnityEngine.Debug.Log("Playing fire effect");
             FireEffect.Play();
-            StartCoroutine(InvincibilityCooldown());
         }
-        
+
         if (this.health <= 0) {
             FireEffect.Stop();
             SmokeEffect.Stop();
@@ -508,6 +505,7 @@ public class BoatFSM : FSM
     //Enumerator sinks and destroys the ship
     private IEnumerator SinkAndDestroy()
     {
+        isInvincible = true;
         //Destroys NavMeshAgent and rigidbody preventing unnecessary movement and collisions
         Destroy(GetComponent<NavMeshAgent>());
         Destroy(GetComponent<Rigidbody>());
