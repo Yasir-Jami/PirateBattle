@@ -130,6 +130,10 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 9709
       objectReference: {fileID: 0}
+    - target: {fileID: 1124685953275715841, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_Name
+      value: RightCannonFireEffect
+      objectReference: {fileID: 0}
     - target: {fileID: 1332453830103703191, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Convex
       value: 1
@@ -173,6 +177,10 @@ PrefabInstance:
     - target: {fileID: 3343786355027668363, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_VersionIndex
       value: 1410
+      objectReference: {fileID: 0}
+    - target: {fileID: 3435516141010487804, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+      propertyPath: m_Name
+      value: LeftCannonFireEffect
       objectReference: {fileID: 0}
     - target: {fileID: 3776507345081058282, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
       propertyPath: m_Convex
@@ -386,6 +394,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8445252308940676480}
   m_SourcePrefab: {fileID: 100100000, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+--- !u!198 &1566578368058521875 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5948685119479928006, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 5129708966941601237}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1779729923354153663 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6882271877635047274, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
@@ -566,6 +579,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 31dbe1f047a081845bd95a5b256ee829, type: 3}
   - {fileID: 8300000, guid: b57a5b81c8663e14bbf70a3cc6ff01ad, type: 3}
   - {fileID: 8300000, guid: 222141dd968fb6447b5c790b6d87a27b, type: 3}
+  rightCannonFireEffect: {fileID: 1566578368058521875}
+  leftCannonFireEffect: {fileID: 3858268669828370926}
   shootRate: 3
   isShooting: 0
 --- !u!82 &6871326509175965221
@@ -704,6 +719,11 @@ MonoBehaviour:
   sailRenderer: {fileID: 7036726455745028935}
   crosshairPrefab: {fileID: 7433163142544403274, guid: eb8d9213ea43e4259991c57f70542772, type: 3}
   crosshairHeightOffset: 4
+--- !u!198 &3858268669828370926 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8267256281645136955, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 5129708966941601237}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4084788849847327874 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9187474019946918231, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
@@ -897,6 +917,8 @@ MonoBehaviour:
   leftCannonPoint: {fileID: 6193856673414089957}
   cannonFireSound: {fileID: 6083092859618522057}
   cannonFireClips: []
+  rightCannonFireEffect: {fileID: 0}
+  leftCannonFireEffect: {fileID: 0}
   shootRate: 3
   isShooting: 0
 --- !u!82 &6083092859618522057
@@ -1153,6 +1175,8 @@ MonoBehaviour:
   leftCannonPoint: {fileID: 6193856673414089957}
   cannonFireSound: {fileID: 7428445587350890386}
   cannonFireClips: []
+  rightCannonFireEffect: {fileID: 0}
+  leftCannonFireEffect: {fileID: 0}
   shootRate: 3
   isShooting: 0
 --- !u!82 &7428445587350890386

@@ -18,10 +18,10 @@ public class ShipFire : MonoBehaviour
     public GameObject projectile;
     public Transform rightCannonPoint;
     public Transform leftCannonPoint;
-    private CannonballCollision rightCollision;
-    private CannonballCollision leftCollision;
     public AudioSource cannonFireSound;
     public AudioClip[] cannonFireClips;
+    public ParticleSystem rightCannonFireEffect;
+    public ParticleSystem leftCannonFireEffect;
     private float cooldown = 1.0f;
     //private float lastPressTime = 0f;
     //private bool firedRecently = false;
@@ -74,6 +74,10 @@ public class ShipFire : MonoBehaviour
         // Shoot cannonballs
         rightCannonball.GetComponent<Rigidbody>().velocity = transform.right * -zForce;
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * zForce;
+
+        // Play shooting effect
+        leftCannonFireEffect.Play();
+        rightCannonFireEffect.Play();
 
         // Destroy cannonballs after x seconds
         Destroy(rightCannonball, 2.0f);

@@ -305,7 +305,7 @@ public class Player : MonoBehaviour
                 {
                     //this.AddScore(this, 1);
                     //otherShip.TakeDamage(1);
-                    otherShip.checkHit(this);
+                    otherShip.checkHitOnSelf(this);
                     movement.stopShip();
 
                     UnityEngine.Debug.Log("Inside Bot Trigger");
