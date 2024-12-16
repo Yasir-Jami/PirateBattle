@@ -6,6 +6,7 @@ using System;
 
 public class HowToButton : MonoBehaviour
 {
+
     public GameObject HowToMenu;
     private TapGesture gesture;
     public GameObject HowToMove;
@@ -52,4 +53,5 @@ public class HowToButton : MonoBehaviour
     {
         ShowHowToPanel(); // You can call your Play function here or another action
     }
+
 }
