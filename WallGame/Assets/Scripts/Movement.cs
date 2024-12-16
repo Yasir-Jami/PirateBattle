@@ -113,6 +113,14 @@ public class Movement : MonoBehaviour
         RaycastHit hitInfo;
         if (Physics.Raycast(ray, out hitInfo, Mathf.Infinity))
         {
+            // Check if the hit object is Terrain (using a tag or layer check)
+            if (hitInfo.collider.CompareTag("Terrain")) 
+            {
+                Debug.Log("Crosshair dropped on terrain. Path not allowed.");
+                stopShip();
+                crosshairInstance.SetActive(false);
+                return; // Exit method to prevent path movement
+            }
             // If you're unsure the hit point is on a NavMesh, you can sample:
             NavMeshHit navHit;
             
