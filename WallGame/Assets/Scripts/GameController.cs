@@ -24,6 +24,7 @@ public class GameController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        resetPlayerStats();
         NPCs = GameObject.FindGameObjectsWithTag("Bot");
         Players = GameObject.FindGameObjectsWithTag("Player");
         PlayerList = PlayerDataController.players;
@@ -111,6 +112,11 @@ public class GameController : MonoBehaviour
     public static List<PlayerStats> getPlayerStats()
     {
         return GlobalPlayerStats;
+    }
+
+    public static void resetPlayerStats()
+    {
+        GlobalPlayerStats = new List<PlayerStats>();
     }
 
     private void DisplayScores()

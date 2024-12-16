@@ -161,12 +161,18 @@ public class Movement : MonoBehaviour
     public void stopShip()
     {
         // Stop the NavMeshAgent
-        navAgent.isStopped = true;
-        navAgent.ResetPath();
+        if (navAgent)
+        {
+            navAgent.isStopped = true;
+            navAgent.ResetPath();
+        }
 
         if (crosshairInstance != null)
             {
-                crosshairInstance.SetActive(false);
+                if (isDragging == false)
+                {
+                    crosshairInstance.SetActive(false);
+                }
             }
         
         // Disable movement
@@ -213,5 +219,10 @@ public class Movement : MonoBehaviour
             stopShip();
         }
     
+    }
+
+    public void destroyMarker()
+    {
+        crosshairInstance.SetActive(false);
     }
 }

@@ -138,15 +138,8 @@ public class Player : MonoBehaviour
         {
             firingMechanism.DisableFiring();  
         }
-        /*
-        // Disable Rigidbody or make it kinematic to avoid interference from physics
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            // Destroy rigidbody to prevent score accumulation
-            Destroy(rb);
-        }*/
         Destroy(GetComponent<Rigidbody>());
+        movement.destroyMarker();
         Destroy(GetComponent<Movement>());
         Destroy(GetComponent<NavMeshAgent>());
         //Destroys both colliders
