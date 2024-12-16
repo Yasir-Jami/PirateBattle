@@ -554,10 +554,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bfea7c8d3ba75643b9d07e914f0cac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 8340326969902468115}
   xForce: 0
   yForce: 0
   zForce: 300
-  player: {fileID: 8340326969902468115}
   projectile: {fileID: 2812975398061738519, guid: a1f8a4812d3da4f11a2bde3627cb026b, type: 3}
   rightCannonPoint: {fileID: 8732894709594833857}
   leftCannonPoint: {fileID: 6193856673414089957}
@@ -701,6 +701,7 @@ MonoBehaviour:
   playerShip: {fileID: 8340326969902468115}
   navAgent: {fileID: 0}
   stoppingDistance: 10
+  sailRenderer: {fileID: 7036726455745028935}
   crosshairPrefab: {fileID: 7433163142544403274, guid: eb8d9213ea43e4259991c57f70542772, type: 3}
   crosshairHeightOffset: 4
 --- !u!4 &4084788849847327874 stripped
@@ -711,6 +712,11 @@ Transform:
 --- !u!4 &6193856673414089957 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1352378357743296816, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 5129708966941601237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7036726455745028935 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2780720214817771154, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
   m_PrefabInstance: {fileID: 5129708966941601237}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7725377153020564828 stripped
@@ -882,10 +888,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bfea7c8d3ba75643b9d07e914f0cac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 8340326969902468115}
   xForce: 0
   yForce: 0
   zForce: 300
-  player: {fileID: 8340326969902468115}
   projectile: {fileID: 2812975398061738519, guid: a1f8a4812d3da4f11a2bde3627cb026b, type: 3}
   rightCannonPoint: {fileID: 8732894709594833857}
   leftCannonPoint: {fileID: 6193856673414089957}
@@ -1138,10 +1144,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bfea7c8d3ba75643b9d07e914f0cac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 8340326969902468115}
   xForce: 0
   yForce: 0
   zForce: 300
-  player: {fileID: 8340326969902468115}
   projectile: {fileID: 2812975398061738519, guid: a1f8a4812d3da4f11a2bde3627cb026b, type: 3}
   rightCannonPoint: {fileID: 8732894709594833857}
   leftCannonPoint: {fileID: 6193856673414089957}

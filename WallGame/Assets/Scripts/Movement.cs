@@ -17,6 +17,7 @@ public class Movement : MonoBehaviour
 
     public NavMeshAgent navAgent;
     public float stoppingDistance = 15.0f;
+    public Renderer sailRenderer;
     
     
     [Header("Crosshair Settings")]
@@ -79,7 +80,29 @@ public class Movement : MonoBehaviour
             crosshairInstance.transform.rotation = Quaternion.Euler(-90, 0, 0);
             adjustedPosition.y = movementPlane.normal.y * crosshairHeightOffset; // Lock height
             crosshairInstance.transform.position = adjustedPosition;
-        }
+
+            
+                if (sailRenderer != null)
+                {
+                    // Get the current material on the Sails
+                    Material currentMaterial = sailRenderer.material;
+                    
+                    // Pass the material to the crosshair's script
+                    CrosshairScript crosshairScript = crosshairInstance.GetComponent<CrosshairScript>();
+                    if (crosshairScript != null)
+                    {
+                        crosshairScript.SetMaterial(currentMaterial);
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Crosshair instance does not have a CrosshairScript component.");
+                    }
+                }
+                else
+                {
+                    Debug.LogWarning("No Renderer found on the 'Sails' child object.");
+                }
+            }
 
     }
 

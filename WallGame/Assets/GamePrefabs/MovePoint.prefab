@@ -297,6 +297,7 @@ GameObject:
   - component: {fileID: 4950668582978874165}
   - component: {fileID: 6002720765936267767}
   - component: {fileID: 3386933006726869057}
+  - component: {fileID: 7734565762769143358}
   m_Layer: 0
   m_Name: MovePoint
   m_TagString: Untagged
@@ -436,3 +437,16 @@ MonoBehaviour:
   projectionProps: 0
   projection: 1
   projectionPlaneNormal: {x: 0, y: 1, z: 0}
+--- !u!114 &7734565762769143358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7433163142544403274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e1f9fd4d450741e8a79afce1632c05f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sphereRenderer: {fileID: 7544278231548419647}
