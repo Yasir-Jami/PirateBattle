@@ -35,7 +35,7 @@ public class BoatFSM : FSM
     public int health = 3;
     public bool isInvincible = false; // Tracks if the ship is invincible
     public bool isSunk = false;
-    private float invincibilityDuration = 2f; // Duration for invincibility after taking a hit
+    private float invincibilityDuration = 1.5f; // Duration for invincibility after taking a hit
     public bool isColliding = false;
 
     //Player List
@@ -69,15 +69,17 @@ public class BoatFSM : FSM
     [SerializeField] bool autoBrake;
     [SerializeField] float agentRadius;
 
-    //Delay Effect values
+    [Header("Delay Effect Values")]
     public int startDelayTime = 2;
     public int delayTime = 0;
     public bool isDelay = false;
 
-    //Particle Effects
+    [Header("Particle Effects")]
     public ParticleSystem SmokeEffect;
     public ParticleSystem FireEffect; 
     public ParticleSystem ExplosionEffect;
+    public ParticleSystem leftCannonEffect;
+    public ParticleSystem rightCannonEffect;
 
     //Sound for the cannons
     public AudioSource cannonFireSound;
@@ -361,6 +363,9 @@ public class BoatFSM : FSM
         rightCannonball.GetComponent<Rigidbody>().velocity = transform.right * -shotForce;
         leftCannonball.GetComponent<Rigidbody>().velocity = transform.right * shotForce;
 
+        leftCannonEffect.Play();
+        rightCannonEffect.Play();
+
         // Destroy cannonballs after x seconds
         Destroy(rightCannonball, 2.0f);
         Destroy(leftCannonball, 2.0f);
@@ -473,12 +478,12 @@ public class BoatFSM : FSM
             StartCoroutine(InvincibilityCooldown());
         }
 
-        if (this.health == 4)
+        if (this.health == 2)
         {
             SmokeEffect.Play();
         }
 
-        else if (this.health == 2)
+        else if (this.health == 1)
         {
             FireEffect.Play();
         }
@@ -528,7 +533,7 @@ public class BoatFSM : FSM
         transform.rotation = targetRotation;
 
         // Continuously move the ship downward to simulate sinking
-        float sinkSpeed = 1.5f; // Adjust to control the sinking speed
+        float sinkSpeed = 0.2f; // Adjust to control the sinking speed
         float destroyDelay = 2.5f; // Time to wait before destroying
 
         // Sinking loop
@@ -544,20 +549,20 @@ public class BoatFSM : FSM
         Destroy(gameObject);
     }
 
-    public void checkHit(Player ship)
+    public void checkHitOnSelf(Player attackingShip)
     {
         if (this.isInvincible) return;
 
-                TakeDamage(1);
+            TakeDamage(1);
 
-                if (this.isSunk)
-                {
-                    ship.AddScore(ship, 3);
-                }
-                else
-                {
-                    ship.AddScore(ship, 1);
-                }
+            if (this.isSunk)
+            {
+                attackingShip.AddScore(attackingShip, 3);
+            }
+            else
+            {
+                attackingShip.AddScore(attackingShip, 1);
+            }
     }
 
     // Detect collisions between the GameObjects with Colliders attached
@@ -572,7 +577,7 @@ public class BoatFSM : FSM
             // Check if the cannonball's shooter is not this player
             if (cannonball != null && cannonball.owner != this)
             {
-                checkHit(ship);
+                checkHitOnSelf(ship);
             }
             return;
         }

@@ -274,6 +274,8 @@ MonoBehaviour:
   SmokeEffect: {fileID: 4889988627144575686}
   FireEffect: {fileID: 4282844378749095594}
   ExplosionEffect: {fileID: 834888867219333548}
+  leftCannonEffect: {fileID: 6373208734897040170}
+  rightCannonEffect: {fileID: 8666306411684660183}
   cannonFireSound: {fileID: 7921641358572322575}
   Ship: {fileID: 8452028989232359547}
 --- !u!54 &2279263958264696352
@@ -463,6 +465,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 4, z: 1.5}
   m_Center: {x: 0, y: 2.1, z: 3}
+--- !u!198 &6373208734897040170 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 8267256281645136955, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 3083028794700158737}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8452028989232359547 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6882271877635047274, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
@@ -474,6 +481,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89df4d651edfb4fef862fd12a6b11455, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!198 &8666306411684660183 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5948685119479928006, guid: e7c328a62ea7848c2ac083652494a6f9, type: 3}
+  m_PrefabInstance: {fileID: 3083028794700158737}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5834207085545447581
 PrefabInstance:
   m_ObjectHideFlags: 0
