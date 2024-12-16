@@ -57,7 +57,7 @@ public class Movement : MonoBehaviour
         transformGesture.TransformCompleted -= OnDragEnd;
 
         // ensure the agent is stopped when disabled
-        if (navAgent != null)
+        if (navAgent != null || navAgent.isOnNavMesh)
         {
             navAgent.isStopped = true;
             navAgent.ResetPath();
@@ -161,7 +161,7 @@ public class Movement : MonoBehaviour
     public void stopShip()
     {
         // Stop the NavMeshAgent
-        if (navAgent)
+        if (navAgent != null || navAgent.isOnNavMesh)
         {
             navAgent.isStopped = true;
             navAgent.ResetPath();

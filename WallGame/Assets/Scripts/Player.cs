@@ -140,11 +140,12 @@ public class Player : MonoBehaviour
         }
         Destroy(GetComponent<Rigidbody>());
         movement.destroyMarker();
-        Destroy(GetComponent<Movement>());
-        Destroy(GetComponent<NavMeshAgent>());
         //Destroys both colliders
         Destroy(GetComponent<Collider>());
         Destroy(GetComponent<Collider>());
+
+        Destroy(GetComponent<NavMeshAgent>());
+        Destroy(GetComponent<Movement>());
 
         // Rotate the ship to simulate sinking from the back
         Quaternion targetRotation = Quaternion.Euler(90f, transform.rotation.eulerAngles.y, transform.rotation.eulerAngles.z);
