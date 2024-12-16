@@ -14,7 +14,7 @@ public class Movement : MonoBehaviour
     //private Rigidbody rb;
     private Vector3 targetPosition;
     public Player playerShip;
-    
+
     public NavMeshAgent navAgent;
     public float stoppingDistance = 15.0f;
     
@@ -80,6 +80,7 @@ public class Movement : MonoBehaviour
             adjustedPosition.y = movementPlane.normal.y * crosshairHeightOffset; // Lock height
             crosshairInstance.transform.position = adjustedPosition;
         }
+
     }
 
     private void OnDragEnd(object sender, System.EventArgs e)
@@ -91,11 +92,14 @@ public class Movement : MonoBehaviour
         {
             // If you're unsure the hit point is on a NavMesh, you can sample:
             NavMeshHit navHit;
-            if (NavMesh.SamplePosition(hitInfo.point, out navHit, 1.0f, NavMesh.AllAreas))
+            
+            if (NavMesh.SamplePosition(hitInfo.point, out navHit, 50.0f, NavMesh.AllAreas))
             {
+                Debug.Log($"NavMeshHit Position: {navHit.position}, Distance: {navHit.distance}, Hit: {navHit.hit}");
                 navAgent.isStopped = false;
-                navAgent.SetDestination(navHit.position);
+                navAgent.destination = navHit.position;
                 moveToTarget = true;
+                
                 // Move the crosshair to the final target position
                 if (crosshairInstance != null)
                 {
@@ -160,6 +164,15 @@ public class Movement : MonoBehaviour
             if (isDragging)
             {
                 DragCrosshair();
+                // Calculate the direction to the crosshair
+                Vector3 direction = (crosshairInstance.transform.position - transform.position).normalized;
+
+                // Smoothly rotate the ship to face the crosshair
+                if (direction != Vector3.zero)
+                {
+                    Quaternion targetRotation = Quaternion.LookRotation(direction);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 10f * Time.deltaTime);
+                }
             }
             
         }
