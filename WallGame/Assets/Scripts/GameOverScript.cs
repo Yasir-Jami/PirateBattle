@@ -36,6 +36,7 @@ public class GameOverScript : MonoBehaviour
 
     public void BackToMenu()
     {
+        PlayerDataController.players = new List<PlayerData>();
         SceneManager.LoadScene("MainMenu");
     }
 }

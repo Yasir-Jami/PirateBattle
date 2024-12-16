@@ -8,6 +8,7 @@ public class CreditsButton : MonoBehaviour
 {
     public GameObject CreditsMenu;
     public GameObject CreditButton;
+    public GameObject HowToMenu;
     private TapGesture gesture;
     public CanvasSoundManager canvasSoundManager;
 
@@ -45,7 +46,7 @@ public class CreditsButton : MonoBehaviour
             canvasSoundManager.PlayButtonClickSound();
         }
 
-        if (CreditsMenu != null)
+        if (CreditsMenu != null && HowToMenu.activeSelf == false)
         {
             CreditsMenu.SetActive(true);
             CreditButton.SetActive(false);
