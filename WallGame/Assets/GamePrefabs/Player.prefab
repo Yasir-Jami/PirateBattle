@@ -562,6 +562,10 @@ MonoBehaviour:
   rightCannonPoint: {fileID: 8732894709594833857}
   leftCannonPoint: {fileID: 6193856673414089957}
   cannonFireSound: {fileID: 6871326509175965221}
+  cannonFireClips:
+  - {fileID: 8300000, guid: 31dbe1f047a081845bd95a5b256ee829, type: 3}
+  - {fileID: 8300000, guid: b57a5b81c8663e14bbf70a3cc6ff01ad, type: 3}
+  - {fileID: 8300000, guid: 222141dd968fb6447b5c790b6d87a27b, type: 3}
   shootRate: 3
   isShooting: 0
 --- !u!82 &6871326509175965221
@@ -574,7 +578,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: b57a5b81c8663e14bbf70a3cc6ff01ad, type: 3}
+  m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 0.3
   m_Pitch: 1
@@ -886,6 +890,7 @@ MonoBehaviour:
   rightCannonPoint: {fileID: 8732894709594833857}
   leftCannonPoint: {fileID: 6193856673414089957}
   cannonFireSound: {fileID: 6083092859618522057}
+  cannonFireClips: []
   shootRate: 3
   isShooting: 0
 --- !u!82 &6083092859618522057
@@ -1141,6 +1146,7 @@ MonoBehaviour:
   rightCannonPoint: {fileID: 8732894709594833857}
   leftCannonPoint: {fileID: 6193856673414089957}
   cannonFireSound: {fileID: 7428445587350890386}
+  cannonFireClips: []
   shootRate: 3
   isShooting: 0
 --- !u!82 &7428445587350890386
