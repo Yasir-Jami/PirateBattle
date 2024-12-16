@@ -576,7 +576,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: b57a5b81c8663e14bbf70a3cc6ff01ad, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -695,6 +695,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerShip: {fileID: 8340326969902468115}
+  navAgent: {fileID: 0}
   stoppingDistance: 10
   crosshairPrefab: {fileID: 7433163142544403274, guid: eb8d9213ea43e4259991c57f70542772, type: 3}
   crosshairHeightOffset: 4
