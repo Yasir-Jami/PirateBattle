@@ -22,7 +22,7 @@ public class Scoreboard : MonoBehaviour
         playerDisplays = new GameObject[] {player1Display, player2Display, player3Display};
         PlayerList = PlayerDataController.players;
         GlobalPlayerStats = GameController.getPlayerStats();
-        Debug.Log(PlayerList.Count);
+        //Debug.Log(PlayerList.Count);
         Initialize();
     }
 

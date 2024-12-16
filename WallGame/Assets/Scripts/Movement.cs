@@ -116,7 +116,7 @@ public class Movement : MonoBehaviour
             // Check if the hit object is Terrain (using a tag or layer check)
             if (hitInfo.collider.CompareTag("Terrain")) 
             {
-                Debug.Log("Crosshair dropped on terrain. Path not allowed.");
+                //Debug.Log("Crosshair dropped on terrain. Path not allowed.");
                 stopShip();
                 crosshairInstance.SetActive(false);
                 return; // Exit method to prevent path movement
@@ -126,7 +126,7 @@ public class Movement : MonoBehaviour
             
             if (NavMesh.SamplePosition(hitInfo.point, out navHit, 50.0f, NavMesh.AllAreas))
             {
-                Debug.Log($"NavMeshHit Position: {navHit.position}, Distance: {navHit.distance}, Hit: {navHit.hit}");
+                //Debug.Log($"NavMeshHit Position: {navHit.position}, Distance: {navHit.distance}, Hit: {navHit.hit}");
                 navAgent.isStopped = false;
                 navAgent.destination = navHit.position;
                 moveToTarget = true;

@@ -287,11 +287,11 @@ public class Player : MonoBehaviour
                         otherShip.CheckHitOnSelf(this);
                     }
                     movement.stopShip();
-                    UnityEngine.Debug.Log("Inside Player Trigger");
+                    //UnityEngine.Debug.Log("Inside Player Trigger");
                     return;
                 }
                 movement.stopShip();
-                UnityEngine.Debug.Log("Outside Player Trigger");
+                //UnityEngine.Debug.Log("Outside Player Trigger");
                 return;
             }
 
@@ -308,11 +308,11 @@ public class Player : MonoBehaviour
                     otherShip.checkHitOnSelf(this);
                     movement.stopShip();
 
-                    UnityEngine.Debug.Log("Inside Bot Trigger");
+                    //UnityEngine.Debug.Log("Inside Bot Trigger");
                     return;
                 }
                 movement.stopShip();
-                UnityEngine.Debug.Log("Outside Bot Trigger");
+                //UnityEngine.Debug.Log("Outside Bot Trigger");
             }
 
         }
